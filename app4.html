@@ -1,9 +1,839 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>外食・ランチ</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　外食・ランチ</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/zha-huang-shi-yin-shi-dian-ad6103ce-xyxd6xnxewxzxpdpxy/-0LyrsXFYjRVMMfI0xrcS4FbSpo4JXnLlDC0zcRGAN4?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>札幌市 飲食店検索（共有用）</title>
+<style>
+  :root{
+    --bg:#fff6ea; --card:#fffdf9; --ink:#331a12; --sub:#7a5a4d; --line:#f0ddd0;
+    --navy:#b91c1c; --navy-ink:#ffffff; --accent:#b91c1c; --accent-soft:#fde8e0;
+    --chip:#fffdf9; --chip-on:#b91c1c; --chip-on-ink:#ffffff;
+    --open:#16794c; --open-soft:#e2f3ea; --closed:#8a7a72; --star:#d97706;
+    --input:#fffdf9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1e120e; --card:#2a1a14; --ink:#fdecea; --sub:#d3afa2; --line:#4d2f24;
+      --navy:#991b1b; --accent:#f87171; --accent-soft:#451a12;
+      --chip:#2a1a14; --chip-on:#b91c1c; --chip-on-ink:#ffffff;
+      --open:#4ade80; --open-soft:#173527; --closed:#b09a90; --star:#fbbf24;
+      --input:#221510;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,select,input{min-height:2.25rem;font:inherit}
+  .hero{background:var(--navy);color:var(--navy-ink);padding:20px 16px 16px}
+  .hero-inner{max-width:1080px;margin:0 auto}
+  .hero h1{font-size:1.35rem;margin:0 0 6px;letter-spacing:.02em}
+  .hero p{margin:0;font-size:.88rem;line-height:1.6;opacity:.92}
+  .hero .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:3px 10px;font-size:.78rem}
+  main{max-width:1080px;margin:0 auto;padding:14px 12px 28px}
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .filters h2{font-size:.82rem;margin:0 0 8px;color:var(--sub);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:999px;padding:6px 13px;font-size:.86rem;cursor:pointer;min-height:36px}
+  .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .field label{display:block;font-size:.78rem;color:var(--sub);font-weight:700;margin-bottom:4px}
+  .field select,.field input{width:100%;border:1px solid var(--line);border-radius:9px;
+    background:var(--input);color:var(--ink);padding:7px 9px;font-size:.92rem}
+  .field.wide{grid-column:1/-1}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{border:1px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:9px;padding:6px 12px;font-size:.86rem;cursor:pointer;min-height:36px}
+  .seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on);font-weight:700}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 2px 12px}
+  .count{font-weight:800;font-size:1.02rem}
+  .count small{font-weight:400;color:var(--sub);font-size:.8rem}
+  .toolbar .spacer{flex:1}
+  .toolbar label{font-size:.8rem;color:var(--sub);font-weight:700}
+  .toolbar select{border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--ink);padding:6px 8px}
+  .reset{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;
+    padding:6px 12px;cursor:pointer;font-size:.86rem}
+  .notice{display:none;background:var(--accent-soft);color:var(--ink);border-radius:10px;
+    padding:10px 12px;font-size:.86rem;margin-bottom:12px;line-height:1.6}
+  .notice.show{display:block}
+  .cards{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.cards{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+    display:flex;flex-direction:column;gap:7px}
+  .card-top{display:flex;gap:10px;align-items:flex-start}
+  .city-badge{display:inline-block;vertical-align:middle;margin-left:8px;background:#fff;color:#b91c1c;
+    border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800;letter-spacing:.08em}
+  .card h3{margin:0;font-size:1.02rem;line-height:1.4;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:5px}
+  .badge{font-size:.72rem;border-radius:999px;padding:2px 8px;background:var(--bg);
+    border:1px solid var(--line);color:var(--sub);font-weight:700}
+  .badge.area{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .source-row{font-size:.84rem;line-height:1.55;color:var(--sub)}
+  .source-row .k{font-weight:700;font-size:.76rem;margin-right:6px;white-space:nowrap}
+  .source-row a{color:var(--accent);font-weight:700}
+  .row{font-size:.86rem;line-height:1.55;color:var(--ink)}
+  .row .k{color:var(--sub);font-weight:700;font-size:.76rem;margin-right:6px;white-space:nowrap}
+  .open-badge{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+  .open-badge.open{background:var(--open-soft);color:var(--open)}
+  .open-badge.closed{background:var(--bg);color:var(--closed);border:1px solid var(--line)}
+  .offerings{font-size:.82rem;color:var(--sub);line-height:1.55}
+  .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+  .actions a{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line);
+    border-radius:9px;padding:5px 12px;font-size:.84rem;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+  .actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){.actions a.primary{background:#b91c1c;border-color:#b91c1c}}
+  .about-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .about-panel h2{font-size:1.05rem;margin:0 0 6px}
+  .about-panel p{margin:0 0 6px;font-size:.86rem;line-height:1.7;color:var(--ink)}
+  .about-panel p:last-child{margin-bottom:0}
+  .scene-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .scene-panel h2{font-size:1.05rem;margin:0 0 4px}
+  .scene-panel .scene-lead{margin:0 0 10px;font-size:.8rem;line-height:1.6;color:var(--sub)}
+  .scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  @media(min-width:760px){.scene-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+  .scene-btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:11px;
+    padding:9px 3px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;min-width:0}
+  .scene-btn .s-label{font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere;max-width:100%}
+  .scene-btn .s-count{font-size:.76rem;color:var(--sub);line-height:1.2}
+  .scene-btn[aria-pressed="true"]{background:#b91c1c;border-color:#b91c1c;color:#fff}
+  .scene-btn[aria-pressed="true"] .s-count{color:#fff;opacity:.92}
+  .scene-active{display:none;align-items:flex-start;gap:10px;margin-top:10px;border:1px solid var(--accent);
+    border-radius:11px;padding:10px 12px;font-size:.88rem;line-height:1.6}
+  .scene-active.show{display:flex}
+  .scene-active .grow{flex:1;min-width:0}
+  .scene-active .desc{color:var(--sub)}
+  .scene-clear{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:5px 14px;cursor:pointer;font-size:.86rem;font-weight:700}
+  .share-note{margin:10px 0 0;font-size:.78rem;line-height:1.65;color:var(--sub)}
+  .save-note{margin:12px 0 0;font-size:.78rem;line-height:1.65;color:var(--sub)}
+  .save-status{margin:4px 0 0;font-size:.8rem;line-height:1.6;color:var(--open);font-weight:700}
+  .save-status.error{color:var(--accent)}
+  .fav-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:999px;min-width:44px;min-height:44px;padding:6px 10px;cursor:pointer;font-size:1rem;line-height:1}
+  .fav-btn[aria-pressed="true"]{background:#fef3c7;color:#92400e;border-color:#f59e0b;font-weight:800}
+  @media (prefers-color-scheme: dark){.fav-btn[aria-pressed="true"]{background:#451a03;color:#fcd34d;border-color:#b45309}}
+  .fav-filter{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;
+    padding:6px 12px;cursor:pointer;font-size:.86rem}
+  .fav-filter[aria-pressed="true"]{background:#b45309;color:#fff;border-color:#b45309;font-weight:700}
+  .clear-saved{margin-top:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);
+    border-radius:9px;padding:7px 14px;cursor:pointer;font-size:.86rem;font-weight:700}
+  .update-line{margin-top:10px;font-size:.82rem;line-height:1.6;opacity:.96}
+  .scene-reason{font-size:.84rem;line-height:1.55;border-radius:9px;padding:7px 10px;background:var(--bg)}
+  .scene-reason.confirmed{color:var(--open);font-weight:700;background:var(--open-soft)}
+  .scene-reason.candidate{color:var(--sub)}
+  .empty .relax{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .empty .relax button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.86rem;min-height:36px}
+  .empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 16px;
+    text-align:center;color:var(--sub);line-height:1.7}
+  footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--sub);font-size:.8rem;line-height:1.8}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>札幌市 飲食店検索<span class="city-badge">札幌</span></h1>
+    <p>食べたいカテゴリー・距離・時間帯・区などで絞り込んで、基準地点から近い順・区エリア順・店名順で表示します。表示順は店舗の優劣を示すものではありません。</p>
+    <div class="meta">
+      <span id="metaTotal">掲載 255件</span><span>10カテゴリー</span><span>データ時点：2026年12月12日</span><span>自動更新なし</span>
+    </div>
+    <p class="update-line"><strong>最終更新：2026年12月12日 20:31</strong>（このページの更新時刻）／データ時点：2026年12月12日（時刻は未確認のため日付のみ表示）</p>
+  </div>
+</header>
+<main>
+  <section class="about-panel" aria-label="掲載について">
+    <h2>掲載について</h2>
+    <p>掲載店は、ラーメン・寿司・海鮮・スープカレーなど10カテゴリーについて、札幌市内の店舗情報を収集できた店から選定した255店です。市内の全飲食店を網羅するものではなく、掲載の有無や表示順は店舗の優劣を示しません。</p>
+    <p>数値評価・口コミ数はこのページには掲載せず、各店のカードから出典サービス（Googleマップ・食べログ等）でご確認いただく形にしています。リンクは、店舗の公式サイトと確認できた場合のみ「公式サイト」と表示し、それ以外は「店舗サイト」またはサービス名（食べログ、ホットペッパーグルメ、Instagramなど）で表示します。携帯電話番号は、公式に公開されていると確認できた場合を除き掲載していません。</p>
+  </section>
+
+  <section class="scene-panel" aria-label="シーンで探す">
+    <h2>シーンで探す</h2>
+    <p class="scene-lead">件数は、いまの絞り込み条件での該当数です。「確認済み」は営業時間や公式・店舗情報で確認できた店、「候補」はジャンルからの目安で設備は未確認です。駐車場・テイクアウト・ランチ価格は、確認できた店だけを表示します。</p>
+    <div class="scene-grid" id="sceneGrid" role="group" aria-label="シーン"></div>
+    <div class="scene-active" id="sceneActive">
+      <div class="grow"><strong id="sceneActiveLabel"></strong><span class="desc" id="sceneActiveDesc"></span></div>
+      <button type="button" class="scene-clear" id="sceneClear">解除</button>
+    </div>
+    <p class="share-note">この共有用ページは、2026年12月12日時点の固定データです。店舗情報は自動更新されません。お気に入り・基準地点・区・エリア・検索条件は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。シーンの「確認済み」設備情報は、元アプリで公式・店舗情報から確認した内容を反映しています。</p>
+  </section>
+
+  <section class="filters" aria-label="絞り込み">
+    <h2>カテゴリー</h2>
+    <div class="chips" id="catChips"></div>
+    <h2>時間帯（本日）</h2>
+    <div class="seg" id="timeSeg" style="margin-bottom:14px"></div>
+    <div class="grid">
+      <div class="field wide">
+        <label for="keyword">キーワード（店名・住所・メニュー）</label>
+        <input id="keyword" type="search" placeholder="例：味噌、すすきの、海鮮丼" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="ward">区・エリア</label>
+        <select id="ward"></select>
+      </div>
+      <div class="field">
+        <label for="base">距離の基準地点</label>
+        <select id="base">
+          <option value="sapporo">札幌駅</option>
+          <option value="odori">大通</option>
+          <option value="susukino">すすきの</option>
+          <option value="shinoro">篠路駅</option>
+          <option value="current">現在地</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="radius">基準地点からの距離</label>
+        <select id="radius">
+          <option value="0">指定なし</option>
+          <option value="0.5">500m以内</option>
+          <option value="1">1km以内</option>
+          <option value="2">2km以内</option>
+          <option value="3">3km以内</option>
+          <option value="5">5km以内</option>
+          <option value="10">10km以内</option>
+        </select>
+      </div>
+    </div>
+    <p class="save-note">お気に入り、カテゴリー、時間帯、キーワード、区・エリア、距離の基準地点、距離、並び順、シーン、お気に入りのみ表示は、この端末内に保存されます。外部には送信されません。保存先はこの端末のブラウザ内（localStorage）です。「現在地」を選んだ場合はその選択だけを保存し、現在地の座標は保存しません（次回開いたときに改めて取得します）。現在地は距離計算のためこの端末内でのみ使います。端末・ブラウザごとに保存されるため、別のブラウザで開いた場合は改めて選択が必要です。</p>
+    <button type="button" class="clear-saved" id="clearSaved">保存データを消去</button>
+    <p class="save-status" id="saveStatus" role="status"></p>
+  </section>
+
+  <div class="notice" id="notice" role="status"></div>
+
+  <div class="toolbar">
+    <div class="count"><span id="countNum">255</span>件 <small id="countNote">札幌駅から近い順</small></div>
+    <div class="spacer"></div>
+    <button class="fav-filter" id="favOnly" type="button" aria-pressed="false">★ お気に入りのみ（0件）</button>
+    <label for="sort">並び順</label>
+    <select id="sort">
+      <option value="distance">基準地点から近い順</option>
+      <option value="area">区・エリア順</option>
+      <option value="name">店名順</option>
+    </select>
+    <button class="reset" id="reset" type="button">リセット</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="empty" hidden></div>
+</main>
+<footer>
+  <p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。営業時間・料金は各店舗の公式情報でご確認ください。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>
+  <p><strong>最終更新：2026年12月12日 20:31</strong>（このページの更新時刻）／データ時点：2026年12月12日（時刻は未確認のため日付のみ表示）。この共有用ページの掲載データは固定データで、自動更新されません。お気に入りと検索条件はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。保存を消すには絞り込み欄の「保存データを消去」を押すか、ブラウザのサイトデータを削除してください。</p>
+  <p>数値評価・口コミ数は掲載していません。評価・口コミは各店カードの出典サービス（Googleマップ・食べログ等）でご確認ください。「営業中」表示は日本時間の現在時刻と掲載の営業時間から判定しています。距離は基準地点からの直線距離の目安です。</p>
+  <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+</footer>
+
+<script>
+var RESTAURANTS = [{"name":"Kanon Pancakes","category":"カフェ・スイーツ","ward":"白石区","area":null,"address":"札幌市白石区菊水3条5丁目5-18","lat":43.053792,"lng":141.381309,"ratingSource":"Places","hoursText":"11:00〜18:00、11:00〜17:00","hoursJson":"{\"0\":[[660,1080]],\"1\":[[660,1080]],\"2\":[[660,1080]],\"3\":[[660,1080]],\"4\":[[660,1020]],\"5\":[[660,1080]],\"6\":[[660,1080]]}","phone":"011-556-0141","website":"https://www.kanon-group.jp/","offerings":"エクレールパンケーキ、グルテンフリーパンケーキ、いちごパンケーキ、ベリーベリーパンケーキ、キャラメルバナナ"},{"name":"ドトールコーヒーショップ 札幌大通駅店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区大通西3丁目4 明治安田生命札幌大通ビルB1F","lat":43.0601,"lng":141.352737,"ratingSource":"Places","hoursText":"7:30〜23:00、7:30〜22:30","hoursJson":"{\"0\":[[450,1350]],\"1\":[[450,1380]],\"2\":[[450,1380]],\"3\":[[450,1380]],\"4\":[[450,1380]],\"5\":[[450,1380]],\"6\":[[450,1380]]}","phone":"011-221-2710","website":"https://www.doutor.co.jp/dcs/","offerings":"ミルクレープ、アイスコーヒー、ホットドッグ、かぼちゃのタルト、ベイクドチーズケーキ"},{"name":"スワンカフェ＆ベーカリー札幌店","category":"カフェ・スイーツ","ward":"東区","area":null,"address":"札幌市東区北35条東9丁目1-16","lat":43.105609,"lng":141.35923,"ratingSource":"Google","hoursText":"8:00〜19:00、8:00〜17:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[480,1140]],\"2\":[[480,1140]],\"3\":[[480,1140]],\"4\":[[480,1140]],\"5\":[[480,1140]],\"6\":[[480,1020]]}","phone":"011-788-6410","website":"https://www.swanbakery.co.jp/shops/sapporo/","offerings":"モーニングセット、スワンのパニーニ、チキン グラタン風パン、くるみのキーマカレー、紫いものクロワッサン"},{"name":"Cafe 札幌時計台の鐘","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区北1条西2丁目2-1","lat":43.062697,"lng":141.354278,"ratingSource":"Google","hoursText":"10:30〜19:00","hoursJson":"{\"0\":[[630,1140]],\"1\":[[630,1140]],\"2\":[[630,1140]],\"3\":[[630,1140]],\"4\":[[630,1140]],\"5\":[[630,1140]],\"6\":[[630,1140]]}","phone":null,"website":null,"offerings":null},{"name":"UCCカフェプラザ 札幌オーロラタウン店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区大通西2丁目 オーロラタウン内","lat":43.060859,"lng":141.354512,"ratingSource":"食べログ","hoursText":"9:00〜20:00","hoursJson":"{\"0\":[[540,1200]],\"1\":[[540,1200]],\"2\":[[540,1200]],\"3\":[[540,1200]],\"4\":[[540,1200]],\"5\":[[540,1200]],\"6\":[[540,1200]]}","phone":"011-271-5555","website":"https://shop.ufs.co.jp/ufs/spot/detail?code=101","offerings":null},{"name":"札幌海鮮丼 丼兵衛 場外市場店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区北11条西22丁目1-28","lat":43.070344,"lng":141.32032,"ratingSource":"Google","hoursText":"日・月・火・木・金・土曜 7:00〜14:30、水曜定休","hoursJson":"{\"0\":[[420,870]],\"1\":[[420,870]],\"2\":[[420,870]],\"3\":[],\"4\":[[420,870]],\"5\":[[420,870]],\"6\":[[420,870]]}","phone":"011-330-7957","website":"https://www.donbe.sapporo-asaichi.com/","offerings":"海鮮バラちらし、サーモン丼、ウニ丼、いくら丼、三色丼"},{"name":"海鮮丼屋うまいべさ澄川店","category":"寿司・海鮮","ward":"南区","area":null,"address":"札幌市南区 Sumikawa 4 Jo, 2 Chome−1−1 第２ミウラビル 1F","lat":43.01712,"lng":141.36698,"ratingSource":"Google","hoursText":"毎日 11:00〜14:00 / 16:30〜21:00","hoursJson":"{\"0\":[[660,840],[990,1260]],\"1\":[[660,840],[990,1260]],\"2\":[[660,840],[990,1260]],\"3\":[[660,840],[990,1260]],\"4\":[[660,840],[990,1260]],\"5\":[[660,840],[990,1260]],\"6\":[[660,840],[990,1260]]}","phone":"+81 11-600-1833","website":"https://umaibesa.com/","offerings":"【年内完売】松前漬け 500g アワビとイクラがたっぷり入ってワヤウマ、いくら醤油漬け 大、いくら醤油漬け 小、まるえもん3l 10個、まるえもんl 30個"},{"name":"回転寿司一心 あいの里店","category":"寿司・海鮮","ward":"北区","area":"篠路","address":"北海道札幌市北区あいの里1条5丁目2-3","lat":43.156163,"lng":141.398366,"ratingSource":"Google","hoursText":"11:00〜20:30、火曜定休","hoursJson":"{\"0\":[[660,1230]],\"1\":[[660,1230]],\"2\":[],\"3\":[[660,1230]],\"4\":[[660,1230]],\"5\":[[660,1230]],\"6\":[[660,1230]]}","phone":"+81 11-778-0919","website":null,"offerings":"回転寿司","parking":true,"takeout":true,"sceneNote":"駐車場あり・お持ち帰りメニューあり（公式・店舗情報）"},{"name":"回転寿司根室花まる JRタワーステラプレイス店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区北5条西4丁目 JRタワーステラプレイス6階","lat":43.067949,"lng":141.350148,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土曜 11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"011-209-5330","website":"https://www.sushi-hanamaru.com/store/details/s03.html?p=b","offerings":"大トロ、中トロ、ホタテ、ウニ、いくら"},{"name":"札幌琴似焼肉屋 かるね屋","category":"ジンギスカン・焼肉","ward":"西区","area":null,"address":"札幌市西区山の手1条1丁目3-32","lat":43.07014,"lng":141.304249,"ratingSource":"Places","hoursText":"日・月・火・水・金・土: 17:00〜22:00、木: 定休日","hoursJson":"{\"0\":[[1020,1320]],\"1\":[[1020,1320]],\"2\":[[1020,1320]],\"3\":[[1020,1320]],\"4\":[],\"5\":[[1020,1320]],\"6\":[[1020,1320]]}","phone":"011-213-8229","website":"http://www.karuneya.com/","offerings":"シャトーブリアン、サガリ、ミスジ、特上カルビ、和牛特上タン"},{"name":"スープカレーGARAKU sitatte sapporo店","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区北2条西3丁目1-20 sitatte sapporo B1F","lat":43.064205,"lng":141.351633,"ratingSource":"Google","hoursText":"11:30〜15:00 / 17:00〜20:30","hoursJson":"{\"0\":[[690,900],[1020,1230]],\"1\":[[690,900],[1020,1230]],\"2\":[[690,900],[1020,1230]],\"3\":[[690,900],[1020,1230]],\"4\":[[690,900],[1020,1230]],\"5\":[[690,900],[1020,1230]],\"6\":[[690,900],[1020,1230]]}","phone":"011-215-1717","website":"https://s-garaku.com/","offerings":"きのこのスープカレー、ザンギ、サフランライス、ラッシー、チキンカレー"},{"name":"札幌スープカレー曼荼羅 北海道神宮前店","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区宮の森2条10丁目1-27 グレイス宮の森1F","lat":43.057208,"lng":141.303633,"ratingSource":"Google","hoursText":"11:30〜21:00、月曜定休","hoursJson":"{\"0\":[[690,1260]],\"1\":[],\"2\":[[690,1260]],\"3\":[[690,1260]],\"4\":[[690,1260]],\"5\":[[690,1260]],\"6\":[[690,1260]]}","phone":"011-676-8442","website":"http://mandara1.com/","offerings":null},{"name":"Suage+","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目6-1 都志松ビル2階","lat":43.055787,"lng":141.351255,"ratingSource":"Google","hoursText":"11:00〜21:00、11:30〜21:00","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[690,1260]],\"3\":[[690,1260]],\"4\":[[690,1230]],\"5\":[[690,1260]],\"6\":[[660,1260]]}","phone":"011-233-2911","website":"http://www.suage.info/","offerings":"スープカレー、パリパリ知床鶏カレー、豚角煮カレー、野菜カレー、牡蠣と岩海苔のカレー","parking":false,"takeout":true,"sceneNote":"テイクアウト可（容器代別）・駐車場なし（公式）"},{"name":"SOUP CURRY＆Asian Dining SHANTi（スープカレー&アジアンダイニングシャンティ）","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区 Odorinishi, 7 Chome−２番2 一階","lat":43.05915,"lng":141.34632,"ratingSource":"Google","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜・土曜 11:00〜14:30 / 17:30〜22:00","hoursJson":"{\"0\":[],\"1\":[[660,870],[1050,1320]],\"2\":[[660,870],[1050,1320]],\"3\":[[660,870],[1050,1320]],\"4\":[[660,870],[1050,1320]],\"5\":[[660,870],[1050,1320]],\"6\":[[660,870],[1050,1320]]}","phone":"+81 11-252-7706","website":"http://www.shanticurry.com/sp/","offerings":"スープカレー、カオマンガイ、麻婆豆腐、ガパオライス、五穀米"},{"name":"Rojiura Curry SAMURAI. COCONO SUSUKINO","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 4 Chome−1番１ 3F","lat":43.055314,"lng":141.352868,"ratingSource":"Google","hoursText":"11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"+81115966980","website":"https://samurai-curry.com/","offerings":"スープカレー、野菜スープカレー、豚角煮スープカレー、ザンギ、チキンと野菜のスープカレー"},{"name":"中華料理パンダ","category":"中華","ward":"豊平区","area":null,"address":"札幌市豊平区月寒東1条20丁目5-32","lat":43.010534,"lng":141.423063,"ratingSource":"Places","hoursText":"11:00〜22:00、11:00〜15:00 / 17:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,900],[1020,1320]],\"2\":[[660,900],[1020,1320]],\"3\":[[660,900],[1020,1320]],\"4\":[[660,900],[1020,1320]],\"5\":[[660,900],[1020,1320]],\"6\":[[660,1320]]}","phone":"+81118539658","website":"https://chukapanda.wixsite.com/panda","offerings":"麻婆豆腐、五目あんかけ焼きそば、麻辣麺、五目炒飯、エビチリ"},{"name":"中華料理 千日前","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南1条西16丁目1","lat":43.056512,"lng":141.333561,"ratingSource":"Places","hoursText":"定休日、11:30〜14:30 / 17:00〜21:00","hoursJson":"{\"0\":[],\"1\":[[690,870],[1020,1260]],\"2\":[[690,870],[1020,1260]],\"3\":[[690,870],[1020,1260]],\"4\":[[690,870],[1020,1260]],\"5\":[[690,870],[1020,1260]],\"6\":[]}","phone":"+81116110327","website":"https://tabelog.com/hokkaido/A0101/A010102/1010378/","offerings":"半チャーハン、あんかけ焼きそば、醤油ラーメン、広東麺、春巻き"},{"name":"点心札幌 札幌三越店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南1条西3丁目8 札幌三越B1","lat":43.059191,"lng":141.35312,"ratingSource":"Google","hoursText":"10:00〜19:30","hoursJson":"{\"0\":[[600,1170]],\"1\":[[600,1170]],\"2\":[[600,1170]],\"3\":[[600,1170]],\"4\":[[600,1170]],\"5\":[[600,1170]],\"6\":[[600,1170]]}","phone":"+81112228224","website":"http://tenshin-sapporo.com/","offerings":"餃子、お弁当、ラーメン"},{"name":"中国料理 布袋 アパホテル札幌大通駅前西店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南1条西9丁目15-1","lat":43.058237,"lng":141.343945,"ratingSource":"Google","hoursText":"11:00〜13:00 / 17:00〜20:00","hoursJson":"{\"0\":[[660,780],[1020,1200]],\"1\":[[660,780],[1020,1200]],\"2\":[[660,780],[1020,1200]],\"3\":[[660,780],[1020,1200]],\"4\":[[660,780],[1020,1200]],\"5\":[[660,780],[1020,1200]],\"6\":[[660,780],[1020,1200]]}","phone":"+81570010111","website":null,"offerings":null},{"name":"中華バル唐韻 モユクサッポロ店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南2条西3丁目20 moyuk SAPPORO B2F","lat":43.057772,"lng":141.353562,"ratingSource":"Google","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81115229868","website":"https://toin-sapporo.com/","offerings":null},{"name":"味噌ラーメン山岡家 狸小路4丁目店","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南3条西4丁目 狸小路4丁目","lat":43.057025,"lng":141.351691,"ratingSource":"Places","hoursText":"日・月・火・水・木・金・土: 10:00〜2:00(翌)","hoursJson":"{\"0\":[[600,1560]],\"1\":[[600,1560]],\"2\":[[600,1560]],\"3\":[[600,1560]],\"4\":[[600,1560]],\"5\":[[600,1560]],\"6\":[[600,1560]]}","phone":"011-839-8073","website":"http://www.yamaokaya.com/shops/6109/","offerings":"札幌味噌ラーメン、辛味噌ラーメン、白味噌ラーメン、煮干しラーメン、ネギ味噌ラーメン"},{"name":"ラーメン専門店林","category":"ラーメン","ward":"白石区","area":null,"address":"札幌市白石区 Hongodori, 8-chome Kita−8−1 クリオ本郷通壱番館","lat":43.04201,"lng":141.41459,"ratingSource":"Places","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜・土曜 11:30〜14:30 / 17:30〜19:50","hoursJson":"{\"0\":[],\"1\":[[690,870],[1050,1190]],\"2\":[[690,870],[1050,1190]],\"3\":[[690,870],[1050,1190]],\"4\":[[690,870],[1050,1190]],\"5\":[[690,870],[1050,1190]],\"6\":[[690,870],[1050,1190]]}","phone":"+81 11-862-9771","website":null,"offerings":"味噌ラーメン、醤油ラーメン、小ライス、煮玉子、あっさり塩ラーメン"},{"name":"らーめんてつや 美園店","category":"ラーメン","ward":"豊平区","area":null,"address":"札幌市豊平区美園3条6丁目1-11","lat":43.040774,"lng":141.389017,"ratingSource":"Places","hoursText":"日・月・火・木・金・土: 11:00〜2:00(翌)、水曜定休","hoursJson":"{\"0\":[[660,1560]],\"1\":[[660,1560]],\"2\":[[660,1560]],\"3\":[],\"4\":[[660,1560]],\"5\":[[660,1560]],\"6\":[[660,1560]]}","phone":"011-814-0003","website":"http://tetsuya-noodles.com/index.php","offerings":"札幌味噌ラーメン、正油ラーメン、塩ラーメン、辛味噌ラーメン、角煮ラーメン"},{"name":"北海道ラーメン 追風丸 本店","category":"ラーメン","ward":"手稲区","area":null,"address":"札幌市手稲区新発寒5条1丁目6-33","lat":43.111962,"lng":141.28035,"ratingSource":"Places","hoursText":"日・月・火・水・木・金・土: 11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"011-661-1600","website":"http://www.hayatemaru.com/","offerings":"白味噌ラーメン、赤味噌ラーメン、バカニラオロチョンラーメン、辛味噌ラーメン、あっさり匠塩ラーメン"},{"name":"らーめん庵","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南4条西16丁目2-20 新和ビル1F","lat":43.053449,"lng":141.331485,"ratingSource":"Places","hoursText":"日・火・水・木・金・土: 11:00〜14:20 / 17:00〜18:40、月曜定休","hoursJson":"{\"0\":[[660,860],[1020,1120]],\"1\":[],\"2\":[[660,860],[1020,1120]],\"3\":[[660,860],[1020,1120]],\"4\":[[660,860],[1020,1120]],\"5\":[[660,860],[1020,1120]],\"6\":[[660,860],[1020,1120]]}","phone":"011-512-5160","website":null,"offerings":"札幌味噌ラーメン、辛味噌ラーメン、醤油ラーメン、しおラーメン、チャーシュー味噌ラーメン"},{"name":"Trattoria Shino's","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区大通西10丁目4 南大通ビルB1","lat":43.05853,"lng":141.341752,"ratingSource":"Google","hoursText":"定休日、11:30〜14:30 / 17:30〜22:00、11:30〜15:00","hoursJson":"{\"0\":[],\"1\":[[690,870],[1050,1320]],\"2\":[[690,870],[1050,1320]],\"3\":[[690,900]],\"4\":[[690,900],[1050,1320]],\"5\":[[690,900],[1050,1320]],\"6\":[[690,900],[1050,1320]]}","phone":"+81112150080","website":"https://trattoria-shinos.owst.jp/","offerings":"【★おすすめ】厳選のワインをお食事に合わせてご提供、【名物◎】特製の生パスタ、【赤ワインとご一緒に◎】スプリングラムのビステッカ"},{"name":"鉄板焼きハンバーグ 俵屋 大丸札幌店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 Kita 5 Jonishi, 4 Chome 大丸札幌 8F","lat":43.06752,"lng":141.34968,"ratingSource":"Google","hoursText":"毎日 11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81 11-828-1261","website":"http://www.n-rs.co.jp/","offerings":"鉄板焼きハンバーグ、黒毛和牛ステーキ、牛たん焼き、ビーフシチュー、和風サラダ"},{"name":"SAVOY EZO","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 Kita 3 Jonishi, 2 Chome−1−27 地下1階","lat":43.06517,"lng":141.35283,"ratingSource":"Google","hoursText":"毎日 11:30〜14:30 / 17:30〜22:00","hoursJson":"{\"0\":[[690,870],[1050,1320]],\"1\":[[690,870],[1050,1320]],\"2\":[[690,870],[1050,1320]],\"3\":[[690,870],[1050,1320]],\"4\":[[690,870],[1050,1320]],\"5\":[[690,870],[1050,1320]],\"6\":[[690,870],[1050,1320]]}","phone":"+81 11-590-4550","website":"https://www.instagram.com/savoyezo","offerings":"マルゲリータ、エゾシカのラグーのラビオリ、自家製からすみとしらすのピッツァ、マリナーラ、タリアテッレ ボロネーゼ"},{"name":"Pizzeria del Capitano","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 7 Chome−6−4 TANUKISQUARE1F","lat":43.05636,"lng":141.34714,"ratingSource":"Google","hoursText":"毎日 12:00〜23:00","hoursJson":"{\"0\":[[720,1380]],\"1\":[[720,1380]],\"2\":[[720,1380]],\"3\":[[720,1380]],\"4\":[[720,1380]],\"5\":[[720,1380]],\"6\":[[720,1380]]}","phone":"+81 11-206-4830","website":"https://capitano-sapporo.com/","offerings":"マルゲリータ、前菜盛り合わせ、しらすのピザ、ビスマルク、ティラミス"},{"name":"無花果","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 5 Chome−10 第 4 藤井 ビル 7F","lat":43.05542,"lng":141.35054,"ratingSource":"Places","hoursText":"日曜・火曜・水曜・木曜・金曜・土曜 17:00〜23:00、月曜定休","hoursJson":"{\"0\":[[1020,1380]],\"1\":[],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81 11-211-4469","website":"http://ichijiku-s.com/","offerings":"鮪、海老の天ぷら、刺身盛り合わせ、海鮮チャーハン、ホタテ"},{"name":"24スイーツショップ札幌中央店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区南8条西9丁目1032-56","lat":43.050241,"lng":141.345759,"ratingSource":"Google","hoursText":null,"hoursJson":null,"phone":null,"website":"https://www.instagram.com/24sweetsshop_sapporochuo/","offerings":null},{"name":"Patisserie Boutique Poppins","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 Keio Plaza Hotel Sapporo, １階, 7 Chome-２番地１ Kita 5 Jonishi","lat":43.06628,"lng":141.34505,"ratingSource":"Google","hoursText":"毎日 10:00〜17:00","hoursJson":"{\"0\":[[600,1020]],\"1\":[[600,1020]],\"2\":[[600,1020]],\"3\":[[600,1020]],\"4\":[[600,1020]],\"5\":[[600,1020]],\"6\":[[600,1020]]}","phone":"+81 11-271-0111","website":"https://www.keioplaza-sapporo.co.jp/shop_poppins/","offerings":"ケーキ、スイーツ、パン、ギフト商品"},{"name":"幸せのパンケーキ 札幌店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区南1条西4丁目15-1 第21ビッグビル2階","lat":43.059022,"lng":141.351748,"ratingSource":"Google","hoursText":"10:30〜19:30、10:00〜20:30","hoursJson":"{\"0\":[[600,1230]],\"1\":[[630,1170]],\"2\":[[630,1170]],\"3\":[[630,1170]],\"4\":[[630,1170]],\"5\":[[630,1170]],\"6\":[[600,1230]]}","phone":"011-251-6666","website":"https://magia.tokyo/","offerings":"スフレパンケーキ、ティラミスパンケーキ、バナナパンケーキ、チョコバナナパンケーキ、チョコレートパンケーキ"},{"name":"Sapporo Pancake＆Parfait Last MINT","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区南2条西3丁目12-2 トミイビルNo.37 2F","lat":43.058496,"lng":141.353792,"ratingSource":"Google","hoursText":"11:00〜19:00","hoursJson":"{\"0\":[[660,1140]],\"1\":[[660,1140]],\"2\":[[660,1140]],\"3\":[[660,1140]],\"4\":[[660,1140]],\"5\":[[660,1140]],\"6\":[[660,1140]]}","phone":"050-3116-4124","website":"https://www.ffc-mint.com/","offerings":null},{"name":"蔵味珈琲 札幌ル・トロワ店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 Odorinishi, 1 Chome−13 3F","lat":43.06034,"lng":141.35576,"ratingSource":"Google","hoursText":"毎日 10:00〜20:00","hoursJson":"{\"0\":[[600,1200]],\"1\":[[600,1200]],\"2\":[[600,1200]],\"3\":[[600,1200]],\"4\":[[600,1200]],\"5\":[[600,1200]],\"6\":[[600,1200]]}","phone":"+81 11-206-0631","website":"https://www.italiantomato.co.jp/store/it270/","offerings":"リコッタパンケーキ、苺パフェ、ブレンドコーヒー、パスタランチ、アイスコーヒー"},{"name":"夜空のジンギスカン 五徳店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目 F45ビル 10F","lat":43.055563,"lng":141.350718,"ratingSource":"Places","hoursText":"日・月・火・水・木: 15:00〜23:00、金・土: 16:00〜1:00(翌)","hoursJson":"{\"0\":[[900,1380]],\"1\":[[900,1380]],\"2\":[[900,1380]],\"3\":[[900,1380]],\"4\":[[900,1380]],\"5\":[[960,1500]],\"6\":[[960,1500]]}","phone":"011-252-2929","website":"https://www.yozojin.com/","offerings":"生ラムジンギスカン、ラムタン、ラムチョップ、ラム肩ロース、ラムせせり"},{"name":"サッポロビール園","category":"ジンギスカン・焼肉","ward":"東区","area":null,"address":"札幌市東区北7条東9丁目2-10","lat":43.071221,"lng":141.369077,"ratingSource":"Places","hoursText":"日・月・火・水・木・金・土: 11:30〜21:00","hoursJson":"{\"0\":[[690,1260]],\"1\":[[690,1260]],\"2\":[[690,1260]],\"3\":[[690,1260]],\"4\":[[690,1260]],\"5\":[[690,1260]],\"6\":[[690,1260]]}","phone":"0570-098-346","website":"https://sapporo-bier-garten.jp/","offerings":"ジンギスカン、サッポロクラシック、サッポロビール、ビール飲み放題、ラム肉"},{"name":"札幌ジンギスカンori成","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南2条西3丁目11-8 第88藤栄ビル 2F・3F","lat":43.05815,"lng":141.35409,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:30〜15:00、17:00〜23:00","hoursJson":"{\"0\":[[690,900],[1020,1380]],\"1\":[[690,900],[1020,1380]],\"2\":[[690,900],[1020,1380]],\"3\":[[690,900],[1020,1380]],\"4\":[[690,900],[1020,1380]],\"5\":[[690,900],[1020,1380]],\"6\":[[690,900],[1020,1380]]}","phone":"011-211-0929","website":"https://2jo-komachi.com/orijin","offerings":null},{"name":"ジンギスカン えいじん札幌本店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南6条西4丁目4-3 LC壱番館","lat":43.052749,"lng":141.352645,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 17:00〜0:00(翌)","hoursJson":"{\"0\":[[1020,1440]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[1020,1440]]}","phone":"011-205-7555","website":null,"offerings":null},{"name":"札幌すすきのジンギスカン サフォーク亭 Atsushi Ishida","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 Minami 5 Jonishi, 2 Chome−2−2 サイバーシティビル 4階","lat":43.054382,"lng":141.356078,"ratingSource":"Google","hoursText":"15:00〜3:00","hoursJson":"{\"0\":[[900,1620]],\"1\":[[900,1620]],\"2\":[[900,1620]],\"3\":[[900,1620]],\"4\":[[900,1620]],\"5\":[[900,1620]],\"6\":[[900,1620]]}","phone":"+81112058877","website":"https://www.tablecheck.com/shops/sapporosusukinogenghiskhansuffolkteiatsushiishida/reserve","offerings":null},{"name":"Rojiura Curry SAMURAI. 平岸総本店","category":"スープカレー","ward":"豊平区","area":null,"address":"札幌市豊平区平岸3条3丁目2-3","lat":43.040097,"lng":141.371299,"ratingSource":"食べログ","hoursText":"11:00〜15:30 / 17:00〜21:00","hoursJson":"{\"0\":[[660,930],[1020,1260]],\"1\":[[660,930],[1020,1260]],\"2\":[[660,930],[1020,1260]],\"3\":[[660,930],[1020,1260]],\"4\":[[660,930],[1020,1260]],\"5\":[[660,930],[1020,1260]],\"6\":[[660,930],[1020,1260]]}","phone":"011-824-3671","website":"http://samurai-curry.com/","offerings":"スープカレー、ザンギ、ラッシー、豚の角煮、温玉"},{"name":"スープカレー＆BAR太陽","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区南13条西6丁目6-13 公園ハウス","lat":43.04348,"lng":141.35112,"ratingSource":"Google","hoursText":"11:00〜1:30、水曜定休","hoursJson":"{\"0\":[[660,1530]],\"1\":[[660,1530]],\"2\":[[660,1530]],\"3\":[],\"4\":[[660,1530]],\"5\":[[660,1530]],\"6\":[[660,1530]]}","phone":"011-563-8089","website":"https://sp.demae-can.com/shop/menu/3478458","offerings":null},{"name":"Esperito Kita 22","category":"スープカレー","ward":"北区","area":null,"address":"札幌市北区 Kita 22 Jonishi, 5 Chome−2−32 松井ビル 1F","lat":43.08839,"lng":141.34312,"ratingSource":"Google","hoursText":"毎日 11:00〜21:45","hoursJson":"{\"0\":[[660,1305]],\"1\":[[660,1305]],\"2\":[[660,1305]],\"3\":[[660,1305]],\"4\":[[660,1305]],\"5\":[[660,1305]],\"6\":[[660,1305]]}","phone":"+81 11-788-6162","website":"https://tabelog.com/hokkaido/A0101/A010201/1067792/","offerings":"エスパーパリチキ、エスパーラムちゃん、道産豚バラのトロ肉軟骨ソーキカリー、訳あり味玉、ひきわり納豆"},{"name":"居酒屋公樹チーフのお店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南6条西4丁目11 ポプラビル 3F","lat":43.053417,"lng":141.352437,"ratingSource":"Places","hoursText":"日・月・水・木・金・土: 18:30〜4:00(翌)、火: 定休日","hoursJson":"{\"0\":[[1110,1680]],\"1\":[[1110,1680]],\"2\":[],\"3\":[[1110,1680]],\"4\":[[1110,1680]],\"5\":[[1110,1680]],\"6\":[[1110,1680]]}","phone":"011-205-0123","website":"http://ameblo.jp/kouki440501","offerings":"平目のお刺身、平目のフリッター揚げ、玉子焼き、豚肉カレーライス、ハヤシライス"},{"name":"居酒屋それゆけ！鶏ヤロー！札幌狸小路店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南3条西4丁目21-3 五番街ビル 8F","lat":43.056665,"lng":141.351722,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 17:00〜1:00(翌)","hoursJson":"{\"0\":[[1020,1500]],\"1\":[[1020,1500]],\"2\":[[1020,1500]],\"3\":[[1020,1500]],\"4\":[[1020,1500]],\"5\":[[1020,1500]],\"6\":[[1020,1500]]}","phone":"011-205-3038","website":null,"offerings":null},{"name":"横浜家系ラーメン武田家 札幌すすきの店","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目8 アイビル4・5 1F","lat":43.055594,"lng":141.351025,"ratingSource":"Google","hoursText":"月・火・水・木: 9:00〜3:00(翌)、金・土: 9:00〜5:00(翌)、日: 11:00〜3:00(翌)","hoursJson":"{\"0\":[[660,1620]],\"1\":[[540,1620]],\"2\":[[540,1620]],\"3\":[[540,1620]],\"4\":[[540,1620]],\"5\":[[540,1740]],\"6\":[[540,1740]]}","phone":"050-5852-3184","website":"https://x.com/takedaya5","offerings":"豚骨醤油ラーメン、海老味噌ラーメン、辛味噌ラーメン、豚骨味噌ラーメン、塩ラーメン"},{"name":"らーめん信玄 南6条店","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南6条西8丁目8-2","lat":43.052311,"lng":141.347523,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜1:00(翌)","hoursJson":"{\"0\":[[660,1500]],\"1\":[[660,1500]],\"2\":[[660,1500]],\"3\":[[660,1500]],\"4\":[[660,1500]],\"5\":[[660,1500]],\"6\":[[660,1500]]}","phone":"011-530-5002","website":"http://www.facebook.com/pages/Ramen-Shingen-Minami-6joten/315053828988101?hc_ref=ARRS90qiTIPz5kyo9Wvykv5AbrAJ1xDOq6lQBiOjqZDd_MlxLKypsbhlvR1mhSqHpTQ&ref=nf_target&fref=tag","offerings":"札幌味噌ラーメン、辛味噌ラーメン、塩ラーメン、チャーハン、餃子"},{"name":"Sapporo Ramen HACHI 札幌時計台本店","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区北1条西2丁目1 札幌時計台ビルB1F","lat":43.063282,"lng":141.353445,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜21:00","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":null,"website":null,"offerings":"札幌味噌ラーメン、辛味噌ラーメン、濃厚中華そば、ザンギ、ドライトマトラーメン"},{"name":"弟子屈ラーメン 札幌手稲店","category":"ラーメン","ward":"手稲区","area":null,"address":"札幌市手稲区稲穂2条6丁目182-1","lat":43.126285,"lng":141.21855,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜21:00","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"011-691-1818","website":"http://www.teshikaga-ramen.com/","offerings":"札幌スープカレーラーメン、旨辛魚介豚骨醤油、野菜たっぷり味噌、ザンギ","parking":true,"childFriendly":true,"soloFriendly":true,"sceneNote":"駐車場20台・カウンター席あり・子連れ可（店舗情報）"},{"name":"たけちゃんラーメン 札幌店","category":"ラーメン","ward":"東区","area":null,"address":"札幌市東区 Kita 42 Johigashi, 7 Chome−1−1 嶋ビル ８丁目","lat":43.11171,"lng":141.35581,"ratingSource":"Google","hoursText":"毎日 11:30〜20:00","hoursJson":"{\"0\":[[690,1200]],\"1\":[[690,1200]],\"2\":[[690,1200]],\"3\":[[690,1200]],\"4\":[[690,1200]],\"5\":[[690,1200]],\"6\":[[690,1200]]}","phone":"+81 3-5646-6777","website":"https://www.gohandoki.com/store/sapporokita/","offerings":null},{"name":"料理たいち","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区北1条西7丁目1 3EXYビル1F","lat":43.061869,"lng":141.346483,"ratingSource":"Places","hoursText":"日曜定休、月・火・水・木・金・土曜 17:30〜21:00","hoursJson":"{\"0\":[],\"1\":[[1050,1260]],\"2\":[[1050,1260]],\"3\":[[1050,1260]],\"4\":[[1050,1260]],\"5\":[[1050,1260]],\"6\":[[1050,1260]]}","phone":"011-796-2161","website":null,"offerings":"肉吸い定食、和牛、にゅうめん、うどんセット、素麺"},{"name":"和食 風香","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区大通西16丁目2-4 2階","lat":43.058695,"lng":141.331834,"ratingSource":"Places","hoursText":"日曜定休、月・火・水・木・金・土曜 17:00〜22:00","hoursJson":"{\"0\":[],\"1\":[[1020,1320]],\"2\":[[1020,1320]],\"3\":[[1020,1320]],\"4\":[[1020,1320]],\"5\":[[1020,1320]],\"6\":[[1020,1320]]}","phone":"011-795-7978","website":"http://fuuka-sapporo.jp/","offerings":"鯖棒寿司、手打ち蕎麦、鰻重、桜海老、だし巻き玉子"},{"name":"とんかつ 横山","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 25 Chome-1-6 Kita 2 Jonishi","lat":43.0595,"lng":141.31938,"ratingSource":"Places","hoursText":"毎日 11:30〜14:00","hoursJson":"{\"0\":[[690,840]],\"1\":[[690,840]],\"2\":[[690,840]],\"3\":[[690,840]],\"4\":[[690,840]],\"5\":[[690,840]],\"6\":[[690,840]]}","phone":"+81 11-643-3325","website":null,"offerings":"カツ丼、味噌汁、ロースカツ定食、特選ロースカツ、特選ヒレカツ定食"},{"name":"Michi Neue","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 1 Jonishi, 2 Chome 丸井今井札幌 大通館１０F","lat":43.060026,"lng":141.354809,"ratingSource":"Places","hoursText":"11:00〜21:00","hoursJson":"{\"0\":[[660,1170]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"+81112052636","website":"https://www.hotpepper.jp/strJ004470534/","offerings":"ザンギ定食、牡蠣フライ御膳、釜飯、幌加内蕎麦、手巻き寿司"},{"name":"えび天分店","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南2条西4丁目","lat":43.05821,"lng":141.35149,"ratingSource":"Places","hoursText":"日・月・火・木・金・土曜 11:30〜21:00、水曜定休","hoursJson":"{\"0\":[[690,1260]],\"1\":[[690,1260]],\"2\":[[690,1260]],\"3\":[],\"4\":[[690,1260]],\"5\":[[690,1260]],\"6\":[[690,1260]]}","phone":"011-271-2867","website":"http://www.ebiten.co.jp/","offerings":"特上天丼、天ぷら盛り合わせ、海老天ぷら、カレー天丼、天ぷら定食"},{"name":"餃子のかっちゃん 札幌店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区北2条西2丁目38 不二家岡本ビル1F","lat":43.063833,"lng":141.353134,"ratingSource":"Google","hoursText":"12:00〜1:00","hoursJson":"{\"0\":[[720,1500]],\"1\":[[720,1500]],\"2\":[[720,1500]],\"3\":[[720,1500]],\"4\":[[720,1500]],\"5\":[[720,1500]],\"6\":[[720,1500]]}","phone":"+81115968221","website":null,"offerings":"かっちゃん餃子、チーズ餃子、担混ぜそば、油淋鶏、鶏のたたき"},{"name":"餃子と中華つつみ人","category":"中華","ward":"西区","area":null,"address":"札幌市西区宮の沢1条1丁目6-27 サンステージ宮の沢","lat":43.089769,"lng":141.276031,"ratingSource":"Google","hoursText":"11:30〜14:00 / 17:30〜20:00、定休日、11:30〜14:00 / 17:30〜20:30","hoursJson":"{\"0\":[[690,840],[1050,1200]],\"1\":[],\"2\":[],\"3\":[[690,840],[1050,1230]],\"4\":[[690,840],[1050,1230]],\"5\":[[690,840],[1050,1230]],\"6\":[[690,840],[1050,1230]]}","phone":"+81116246399","website":"http://tsutsumibito.com/","offerings":"フクモリ餃子、角煮炒飯、焼き餃子、水餃子、揚げ餃子"},{"name":"四川料理 桃源郷","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区 3 Chome-1-1 Minami 10 Jonishi","lat":43.04747,"lng":141.35632,"ratingSource":"Google","hoursText":"日曜・水曜 11:30〜14:00 / 17:00〜21:00、月曜・火曜・木曜・金曜・土曜 11:30〜15:00 / 17:00〜21:00","hoursJson":"{\"0\":[[690,840],[1020,1260]],\"1\":[[690,900],[1020,1260]],\"2\":[[690,900],[1020,1260]],\"3\":[[690,840],[1020,1260]],\"4\":[[690,900],[1020,1260]],\"5\":[[690,900],[1020,1260]],\"6\":[[690,900],[1020,1260]]}","phone":"+81 11-511-3136","website":"https://park1964.com/rest/togenkyo/","offerings":null},{"name":"手打ち蕎麦と料理 耳","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 4 Chome−９ カミヤビル ４Ｆ","lat":43.056014,"lng":141.351979,"ratingSource":"Places","hoursText":"18:00〜0:00、水曜定休","hoursJson":"{\"0\":[[1080,1440]],\"1\":[[1080,1440]],\"2\":[[1080,1440]],\"3\":[],\"4\":[[1080,1440]],\"5\":[[1080,1440]],\"6\":[[1080,1440]]}","phone":"+81112131787","website":"http://www.facebook.com/%E6%89%8B%E6%89%93%E3%81%A1%E8%95%8E%E9%BA%A6%E3%81%A8%E6%96%99%E7%90%86-%E8%80%B3-604295709750278/","offerings":"からすみ蕎麦、すだち蕎麦、手打ち蕎麦、鴨せいろ、板わさ"},{"name":"蕎麦屋たいせつ","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 Minami 5 Jonishi, 8 Chome−6-12 鮨処大節","lat":43.05298,"lng":141.3461,"ratingSource":"Places","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜・土曜 11:30〜14:00","hoursJson":"{\"0\":[],\"1\":[[690,840]],\"2\":[[690,840]],\"3\":[[690,840]],\"4\":[[690,840]],\"5\":[[690,840]],\"6\":[[690,840]]}","phone":"+81 11-511-8307","website":"https://taisetsu-soba.com/","offerings":"田舎蕎麦、手打ち蕎麦、もり蕎麦、二八蕎麦、蕎麦湯"},{"name":"居酒屋ふる里 札幌駅北口店","category":"居酒屋","ward":"北区","area":null,"address":"札幌市北区北8条西4丁目15","lat":43.070842,"lng":141.349345,"ratingSource":"Google","hoursText":"日: 17:00〜22:30、月・火・水・木: 17:00〜23:00、金・土: 17:00〜23:30","hoursJson":"{\"0\":[[1020,1350]],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1410]],\"6\":[[1020,1410]]}","phone":"011-792-0304","website":"https://izakaya-furusato.com/shop/","offerings":null},{"name":"陶板焼きと道産食材 個室居酒屋 れんま 札幌店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区北1条西3丁目3-27 札幌北1条駅前通りビル 2階","lat":43.062997,"lng":141.351802,"ratingSource":"Google","hoursText":"日: 13:00〜0:00(翌)、月・火・水・木・金: 17:00〜0:00(翌)、土: 15:00〜0:00(翌)","hoursJson":"{\"0\":[[780,1440]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[900,1440]]}","phone":null,"website":"https://rennmasapporo.owst.jp/","offerings":null},{"name":"個室居酒屋 和菜美 札幌駅前店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区北4条西6丁目1-1 エターナルパンセ 3F","lat":43.065591,"lng":141.346891,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 16:00〜0:00(翌)","hoursJson":"{\"0\":[[960,1440]],\"1\":[[960,1440]],\"2\":[[960,1440]],\"3\":[[960,1440]],\"4\":[[960,1440]],\"5\":[[960,1440]],\"6\":[[960,1440]]}","phone":"03-4405-0284","website":"https://tabelog.com/hokkaido/A0101/A010101/1065293/","offerings":"真タチポン酢、帆立昆布〆、北海道黒豚しゃぶしゃぶと厳選鮮魚五種 彩コース、自家製〆さば刺身、活〆ハマチ刺身"},{"name":"個室居酒屋 焼き鳥と炉端焼き うち田 札幌駅前店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区北3条西2丁目1-13 セントラルクリフ B1F","lat":43.065634,"lng":141.352951,"ratingSource":"Google","hoursText":"日: 15:00〜23:00、月・火・水・木: 16:30〜23:00、金: 16:30〜0:00(翌)、土: 15:00〜0:00(翌)","hoursJson":"{\"0\":[[900,1380]],\"1\":[[990,1380]],\"2\":[[990,1380]],\"3\":[[990,1380]],\"4\":[[990,1380]],\"5\":[[990,1440]],\"6\":[[900,1440]]}","phone":"011-221-1005","website":"https://shop.shingroup.jp/detail/robata_uchida_sapporo/","offerings":null},{"name":"Hokkaido Seafood Izakaya Tetsu-chan Nishi 2-chome Branch","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 2 Chome−1−5 2F Tabist THE GREEN SAPPORO","lat":43.05664,"lng":141.3561,"ratingSource":"Google","hoursText":"毎日 16:00〜翌0:00","hoursJson":"{\"0\":[[960,1440]],\"1\":[[960,1440]],\"2\":[[960,1440]],\"3\":[[960,1440]],\"4\":[[960,1440]],\"5\":[[960,1440]],\"6\":[[960,1440]]}","phone":"+81 11-600-6616","website":"https://www.hotpepper.jp/strJ004090216/","offerings":"焼き鳥、居酒屋の定番メニュー、刺身、海鮮、飲み放題"},{"name":"札幌ジンギスカン Sapporo Hitsujikoji","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 Minami 2 Jonishi, 8 Chome−５−2 藤栄ビル F２ 2F","lat":43.056401,"lng":141.345639,"ratingSource":"Google","hoursText":"12:00〜15:00 / 16:00〜22:00","hoursJson":"{\"0\":[[720,900],[960,1320]],\"1\":[[720,900],[960,1320]],\"2\":[[720,900],[960,1320]],\"3\":[[720,900],[960,1320]],\"4\":[[720,900],[960,1320]],\"5\":[[720,900],[960,1320]],\"6\":[[720,900],[960,1320]]}","phone":"+81115967829","website":"https://kawaihai.com/","offerings":"地方展開、新ブランド開発、不動産、Nikuazabu、Sapporo hitsujikoji"},{"name":"Fresh Lamb Genghis Khan Aratanaru Bonzu Susukino Main Store","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 4 Chome−２番地 4ビル 1F","lat":43.05491,"lng":141.35284,"ratingSource":"Google","hoursText":"日曜・土曜 12:00〜翌0:00、月曜・火曜・水曜・木曜・金曜 17:00〜翌0:00","hoursJson":"{\"0\":[[720,1440]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[720,1440]]}","phone":"+81 11-206-1015","website":"https://akr3385859945.owst.jp/","offerings":"『飲めるジンギスカン』、北海道の方でも一度は食べて欲しい！鮮度抜群大人気の生ラム！羊肉のイメージが変わるかも…？、至高の『上塩ホルモン 』！お酒のお供にも…♪"},{"name":"ヤマダモンゴル 狸小路店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南2条西7丁目","lat":43.056629,"lng":141.347865,"ratingSource":"Google","hoursText":"日: 17:00〜23:00、月・火・木・土: 17:00〜23:30、水: 定休日、金: 17:00〜22:30","hoursJson":"{\"0\":[[1020,1380]],\"1\":[[1020,1410]],\"2\":[[1020,1410]],\"3\":[],\"4\":[[1020,1410]],\"5\":[[1020,1350]],\"6\":[[1020,1410]]}","phone":"011-233-2929","website":"https://ys-holdings.co.jp/yamadamongoru/","offerings":"ジンギスカン、生ラム、サッポロクラシック、ロース、アサヒスーパードライ"},{"name":"札幌ジンギスカン らむすけ","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 5 Chome−６−1 都志松ビル ３F","lat":43.05573,"lng":141.35127,"ratingSource":"Google","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜・土曜 17:00〜23:00","hoursJson":"{\"0\":[],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81 50-5462-7396","website":"https://lambsuke.foodre.jp/","offerings":null},{"name":"焼肉まる笑 札幌伏見店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南15条西18丁目2-24","lat":43.038105,"lng":141.330298,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:30〜23:00","hoursJson":"{\"0\":[[690,1380]],\"1\":[[690,1380]],\"2\":[[690,1380]],\"3\":[[690,1380]],\"4\":[[690,1380]],\"5\":[[690,1380]],\"6\":[[690,1380]]}","phone":"011-596-9566","website":"https://www.hotpepper.jp/strJ004612942/report/list_6/","offerings":null},{"name":"末廣ラーメン本舗 札幌北24条分店","category":"ラーメン","ward":"北区","area":null,"address":"札幌市北区北23条西5丁目2-33 フラワービル1F","lat":43.089991,"lng":141.342567,"ratingSource":"Google","hoursText":"日・水・木・金・土: 11:00〜3:00(翌)、月・火曜定休","hoursJson":"{\"0\":[[660,1620]],\"1\":[],\"2\":[],\"3\":[[660,1620]],\"4\":[[660,1620]],\"5\":[[660,1620]],\"6\":[[660,1620]]}","phone":"011-600-1357","website":"https://suehiro-ramen-honpo.com/","offerings":null,"lunchPriceYen":1000,"sceneNote":"平日限定ランチセット1,000円（塩中華・ヤキメシ1/2）"},{"name":"麺屋 彩未","category":"ラーメン","ward":"豊平区","area":null,"address":"札幌市豊平区美園10条5丁目3-12","lat":43.035249,"lng":141.381866,"ratingSource":"食べログ","hoursText":"日・火・水・木: 11:00〜15:15、金・土: 11:00〜15:15 / 17:00〜19:30、月曜定休","hoursJson":"{\"0\":[[660,915]],\"1\":[],\"2\":[[660,915]],\"3\":[[660,915]],\"4\":[[660,915]],\"5\":[[660,915],[1020,1170]],\"6\":[[660,915],[1020,1170]]}","phone":"011-820-6511","website":"https://www.menya-saimi.com/","offerings":"札幌味噌らーめん、辛味噌ラーメン、醤油らーめん、塩ラーメン、中太ちぢれ麺","parking":true,"soloFriendly":true,"sceneNote":"専用無料駐車場23台・カウンター10席（公式・店舗情報）"},{"name":"海鮮どんぶりっこ","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区 3 Chome Minami 6 Jonishi","lat":43.05358,"lng":141.354163,"ratingSource":"Places","hoursText":"17:00〜0:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[1020,1440]]}","phone":"+81115310012","website":null,"offerings":"海鮮丼、刺盛り、生牡蠣、スルメイカのルイベ、つぶ貝"},{"name":"回転寿司 函館漁火","category":"寿司・海鮮","ward":"南区","area":null,"address":"札幌市南区 南区川沿5条2丁目3-10","lat":42.99137,"lng":141.33387,"ratingSource":"Places","hoursText":"毎日 11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81 11-572-8111","website":"https://hakodate-isaribi.com/","offerings":"ほたて、いくら軍艦、本まぐろ、味噌汁、いわし"},{"name":"すし しもくら","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南3条西6丁目 狸小路市場","lat":43.056498,"lng":141.349371,"ratingSource":"Places","hoursText":"日曜定休、月・火・水・木・金曜 12:30〜14:30 / 17:30〜21:30、土曜 17:30〜21:30","hoursJson":"{\"0\":[],\"1\":[[750,870],[1050,1290]],\"2\":[[750,870],[1050,1290]],\"3\":[[750,870],[1050,1290]],\"4\":[[750,870],[1050,1290]],\"5\":[[750,870],[1050,1290]],\"6\":[[1050,1290]]}","phone":"011-231-4945","website":"http://www.shimokura.jp/sushi.html","offerings":"海鮮丼、赤身漬け、サワラ、ハマチ、マグロ"},{"name":"Tokumitsu Coffee Cafe & Beans","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 Odorinishi, 3 Chome−7番地 大通ビッセ 2F","lat":43.06125,"lng":141.35235,"ratingSource":"Google","hoursText":"毎日 10:00〜19:00","hoursJson":"{\"0\":[[600,1140]],\"1\":[[600,1140]],\"2\":[[600,1140]],\"3\":[[600,1140]],\"4\":[[600,1140]],\"5\":[[600,1140]],\"6\":[[600,1140]]}","phone":"+81 11-281-1100","website":"http://tokumitsu-coffee.com/","offerings":"コーヒーゼリーパフェ、バニラジェラート、自家焙煎珈琲豆、カフェラテ、ブレンドコーヒー"},{"name":"Milk Mura","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 3 Chome−７−1 ニュー北星ビル ６F","lat":43.05608,"lng":141.35403,"ratingSource":"Google","hoursText":"日曜・火曜・木曜・金曜・土曜 13:00〜23:00、月曜定休、水曜 17:00〜23:00","hoursJson":"{\"0\":[[780,1380]],\"1\":[],\"2\":[[780,1380]],\"3\":[[1020,1380]],\"4\":[[780,1380]],\"5\":[[780,1380]],\"6\":[[780,1380]]}","phone":"+81 11-219-6455","website":null,"offerings":"リキュール、クッキー、ソフトクリーム、夜パフェ、クレープ"},{"name":"フレンチレストラン バンケット","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 中央区南4条西18丁目2-23","lat":43.05318,"lng":141.32817,"ratingSource":"Places","hoursText":"日曜・水曜・木曜・金曜・土曜 12:00〜13:00 / 18:00〜19:00、月曜・火曜定休","hoursJson":"{\"0\":[[720,780],[1080,1140]],\"1\":[],\"2\":[],\"3\":[[720,780],[1080,1140]],\"4\":[[720,780],[1080,1140]],\"5\":[[720,780],[1080,1140]],\"6\":[[720,780],[1080,1140]]}","phone":"+81 11-562-1221","website":"http://www.banquet-s.com/","offerings":"オマール海老、フォアグラ、キャビア、ホタテ、パテ・ド・カンパーニュ"},{"name":"Petit Hanon","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北2条東9丁目13-29","lat":43.066749,"lng":141.369924,"ratingSource":"Places","hoursText":"11:30〜13:45、定休日、11:30〜13:45 / 17:30〜19:45","hoursJson":"{\"0\":[[690,825]],\"1\":[],\"2\":[[690,825],[1050,1185]],\"3\":[[690,825],[1050,1185]],\"4\":[[690,825]],\"5\":[[690,825],[1050,1185]],\"6\":[[690,825],[1050,1185]]}","phone":"+81112710557","website":"https://m.facebook.com/Petit-HANON-1019625058050626/","offerings":"とろとろオムライス、ハンバーグ＆ナポリタン、エビフライカレー、カレースパゲッティ、鉄板焼ハンバーグ"},{"name":"Mikuni Sapporo","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 Kita 5 Jonishi, 2 Chome−5 札幌ステラプレイス センタ 9階","lat":43.06795,"lng":141.35085,"ratingSource":"Places","hoursText":"日曜・月曜・水曜・木曜・金曜・土曜 11:30〜15:00 / 17:30〜21:30、火曜定休","hoursJson":"{\"0\":[[690,900],[1050,1290]],\"1\":[[690,900],[1050,1290]],\"2\":[],\"3\":[[690,900],[1050,1290]],\"4\":[[690,900],[1050,1290]],\"5\":[[690,900],[1050,1290]],\"6\":[[690,900],[1050,1290]]}","phone":"+81 11-251-0392","website":"https://www.jrhotels.co.jp/tower/restaurant/mikuni/","offerings":"文旦ソーダ、メルロー主体の赤ワイン、アミューズ、オマール海老のポワレ、フィリポナ シャンパーニュ"},{"name":"味処 北國屋","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区北2条西3丁目1-11 プラザ北2条ビル2F","lat":43.064059,"lng":141.352232,"ratingSource":"Google","hoursText":"日・土曜定休、月・火・水・木・金曜 16:30〜23:00","hoursJson":"{\"0\":[],\"1\":[[990,1380]],\"2\":[[990,1380]],\"3\":[[990,1380]],\"4\":[[990,1380]],\"5\":[[990,1380]],\"6\":[]}","phone":"011-222-2254","website":null,"offerings":"縞ほっけ焼き定食、刺身定食、温そば、冷そば、カキフライ定食"},{"name":"とんかつ檍 札幌すすきの店","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南3条西2丁目7-1","lat":43.056839,"lng":141.354788,"ratingSource":"食べログ","hoursText":"日・月・火・水・木・金・土曜 11:00〜15:00 / 17:00〜21:00","hoursJson":"{\"0\":[[660,900],[1020,1260]],\"1\":[[660,900],[1020,1260]],\"2\":[[660,900],[1020,1260]],\"3\":[[660,900],[1020,1260]],\"4\":[[660,900],[1020,1260]],\"5\":[[660,900],[1020,1260]],\"6\":[[660,900],[1020,1260]]}","phone":"011-281-2929","website":"https://www.hotpepper.jp/strJ001258748/","offerings":"特ロースかつ、シャトーブリアン ヒレカツ、上ロースかつ定食、ヒレカツ定食、ロースとんかつ"},{"name":"北海道とんかつ『とんかつ恭平』","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 2 Jonishi, 7 Chome−2 狸小路7丁目）新生会ビル2階","lat":43.0566,"lng":141.3476,"ratingSource":"Google","hoursText":"日曜・月曜・火曜・木曜・金曜・土曜 11:30〜14:30 / 17:30〜20:00、水曜定休","hoursJson":"{\"0\":[[690,870],[1050,1200]],\"1\":[[690,870],[1050,1200]],\"2\":[[690,870],[1050,1200]],\"3\":[],\"4\":[[690,870],[1050,1200]],\"5\":[[690,870],[1050,1200]],\"6\":[[690,870],[1050,1200]]}","phone":"+81 11-215-0831","website":"https://www.instagram.com/tonkatsu.kyo.hei/","offerings":null},{"name":"とんかつ檍札幌月寒店","category":"和食・定食","ward":"豊平区","area":null,"address":"札幌市豊平区 8 Chome-2-8 Tsukisamuchuodori","lat":43.02893,"lng":141.39705,"ratingSource":"Google","hoursText":"毎日 11:00〜15:00 / 17:00〜21:00","hoursJson":"{\"0\":[[660,900],[1020,1260]],\"1\":[[660,900],[1020,1260]],\"2\":[[660,900],[1020,1260]],\"3\":[[660,900],[1020,1260]],\"4\":[[660,900],[1020,1260]],\"5\":[[660,900],[1020,1260]],\"6\":[[660,900],[1020,1260]]}","phone":"+81 11-867-9681","website":null,"offerings":null},{"name":"天ぷらと酒 札幌天神","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Odorinishi, 11 Chome−4 大通藤井ビル B1F","lat":43.05815,"lng":141.34078,"ratingSource":"Google","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜 11:30〜14:00 / 17:00〜23:00、土曜 17:00〜23:00","hoursJson":"{\"0\":[],\"1\":[[690,840],[1020,1380]],\"2\":[[690,840],[1020,1380]],\"3\":[[690,840],[1020,1380]],\"4\":[[690,840],[1020,1380]],\"5\":[[690,840],[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81 11-590-6683","website":"https://www.instagram.com/tenjin_sapporo?igsh=MXkxY3J6bzFwdXFpZw%3D%3D","offerings":"イカの塩辛、大海老天、野菜の天ぷら、とり天、ザンギ"},{"name":"そば処 東家 丸井今井店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南1条西2丁目 丸井今井札幌本店一条館B1F","lat":43.059821,"lng":141.355016,"ratingSource":"Places","hoursText":"日・月・火・水・木・金・土: 10:30〜19:30","hoursJson":"{\"0\":[[630,1170]],\"1\":[[630,1170]],\"2\":[[630,1170]],\"3\":[[630,1170]],\"4\":[[630,1170]],\"5\":[[630,1170]],\"6\":[[630,1170]]}","phone":"011-205-1511","website":null,"offerings":"小天丼、もりそば、かき揚げ蕎麦、とろろそば、天ぷら蕎麦"},{"name":"志の家","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 Minami 2 Jonishi, 12 Chome−323-10 リナ・パートナーズ南２条 1F","lat":43.056134,"lng":141.339577,"ratingSource":"Places","hoursText":"11:15〜17:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[675,1020]],\"2\":[[675,1020]],\"3\":[[675,1020]],\"4\":[[675,1020]],\"5\":[[675,1020]],\"6\":[[675,1020]]}","phone":"+81112811045","website":null,"offerings":"鴨せいろ、冷やしたぬき、更科そば、天せいろ、玉子焼き"},{"name":"手打ち蕎麦もんど","category":"そば・うどん","ward":"西区","area":null,"address":"札幌市西区 Hassamu 6 Jo, 9 Chome−17−28 F-BLDG・6 1F 101","lat":43.08839,"lng":141.28089,"ratingSource":"Places","hoursText":"日曜・月曜・火曜・水曜・金曜・土曜 11:00〜14:30、木曜定休","hoursJson":"{\"0\":[[660,870]],\"1\":[[660,870]],\"2\":[[660,870]],\"3\":[[660,870]],\"4\":[],\"5\":[[660,870]],\"6\":[[660,870]]}","phone":"+81 11-205-0395","website":"http://mondo-sapporo.jp/","offerings":"鴨せいろ、天せいろ、せいろそば、新蕎麦、蕎麦湯"},{"name":"そば処菊水なんぶ","category":"そば・うどん","ward":"白石区","area":null,"address":"札幌市白石区 Kikusui 3 Jo, 2 Chome−1−7 ガーデンハウス南１条通","lat":43.058474,"lng":141.37267,"ratingSource":"Places","hoursText":"10:00〜17:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[600,1020]],\"2\":[[600,1020]],\"3\":[[600,1020]],\"4\":[[600,1020]],\"5\":[[600,1020]],\"6\":[[600,900]]}","phone":"+81118234981","website":null,"offerings":"冷やしたぬき蕎麦、もりそば、天ぷら蕎麦、鶏天丼、カレーそば"},{"name":"手打ち蕎麦 こはし","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 21 Chome-1-2 Kita 10 Jonishi","lat":43.06913,"lng":141.32121,"ratingSource":"Places","hoursText":"日曜・水曜・木曜・金曜・土曜 11:00〜14:30、月曜・火曜定休","hoursJson":"{\"0\":[[660,870]],\"1\":[],\"2\":[],\"3\":[[660,870]],\"4\":[[660,870]],\"5\":[[660,870]],\"6\":[[660,870]]}","phone":"+81 11-621-8482","website":"https://h672700.gorp.jp/","offerings":"十割手打ち蕎麦、天せいろ、鴨せいろ、海老天、牡蠣蕎麦"},{"name":"海鮮牡蠣しゃぶと焼き鳥 個室居酒屋 晴れ子 すすきの店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南4条西3丁目2-3 USEN.X すすき 3F","lat":43.055137,"lng":141.354318,"ratingSource":"Google","hoursText":"日: 15:00〜23:00、月・火・水・木: 17:00〜0:00(翌)、金: 17:00〜3:00(翌)、土: 15:00〜3:00(翌)","hoursJson":"{\"0\":[[900,1380]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1620]],\"6\":[[900,1620]]}","phone":"011-522-5509","website":"https://hareco-official.studio.site/","offerings":"牡蠣しゃぶ、焼き鳥、ポン酢牡蠣"},{"name":"焼鳥どん 札幌すすきの店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区 Minami 7 Jonishi, 4 Chome−２−12 プラザ7.4浅井ビル 2階","lat":43.05245,"lng":141.35344,"ratingSource":"Google","hoursText":"日曜・月曜・火曜・水曜・木曜 17:00〜23:00、金曜・土曜 17:00〜翌5:00","hoursJson":"{\"0\":[[1020,1380]],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1740]],\"6\":[[1020,1740]]}","phone":"+81 11-590-4543","website":"https://www.hotpepper.jp/strJ003957000/","offerings":"鶏煮込み、タルタルチキン唐揚げ、シャリ生レモンサワー、白雪つくね、鶏味噌冷麦"},{"name":"焼鳥 鳥頂 札幌駅前店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区 Kita 3 Jonishi, 3 Chome−１−44 ヒューリックスクエア札幌 2F","lat":43.06517,"lng":141.35118,"ratingSource":"Google","hoursText":"毎日 14:00〜22:00","hoursJson":"{\"0\":[[840,1320]],\"1\":[[840,1320]],\"2\":[[840,1320]],\"3\":[[840,1320]],\"4\":[[840,1320]],\"5\":[[840,1320]],\"6\":[[840,1320]]}","phone":"+81 50-5868-6771","website":"https://tabelog.com/hokkaido/A0101/A010101/1084108/","offerings":"お任せ串9本セット、せせり、ぼんじり、ささみ、砂肝"},{"name":"海鮮居酒屋 ほっかい酒房 すすきの本店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南5条西5丁目11 モモヤビル 地下1階","lat":43.05432,"lng":141.351808,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 17:00〜2:00(翌)","hoursJson":"{\"0\":[[1020,1560]],\"1\":[[1020,1560]],\"2\":[[1020,1560]],\"3\":[[1020,1560]],\"4\":[[1020,1560]],\"5\":[[1020,1560]],\"6\":[[1020,1560]]}","phone":"011-596-6678","website":"https://hokkaishubo.com/","offerings":"タラバガニ、活イカ刺身、刺身盛合せ、ジンギスカン"},{"name":"北海道海鮮 個室居酒屋 うおっと 魚人 札幌駅北口店","category":"居酒屋","ward":"北区","area":null,"address":"札幌市北区北7条西4丁目4-1 第5道通ビル 2F","lat":43.069334,"lng":141.348558,"ratingSource":"食べログ","hoursText":"日・土: 12:00〜23:30、月・火・水・木・金: 17:00〜23:30","hoursJson":"{\"0\":[[720,1410]],\"1\":[[1020,1410]],\"2\":[[1020,1410]],\"3\":[[1020,1410]],\"4\":[[1020,1410]],\"5\":[[1020,1410]],\"6\":[[720,1410]]}","phone":"011-788-5925","website":"https://wondercrew.jp/uotto/","offerings":"甘エビつかみ取り、海鮮刺身盛合せ、牡蠣のやかん蒸し"},{"name":"すし屋の根がみ","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南3条西2丁目6 KT三条ビル地下","lat":43.056569,"lng":141.355437,"ratingSource":"Places","hoursText":"日曜定休、月・火・水・木・金曜 16:00〜22:00、土曜 15:00〜22:00","hoursJson":"{\"0\":[],\"1\":[[960,1320]],\"2\":[[960,1320]],\"3\":[[960,1320]],\"4\":[[960,1320]],\"5\":[[960,1320]],\"6\":[[900,1320]]}","phone":"050-5870-4484","website":"https://hitosara.com/0006139749/","offerings":"お寿司、刺身、ホッキ貝、帆立、マグロ"},{"name":"すし屋のさい藤 札幌本店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南6条西4丁目 プラザ6・4ビル1階","lat":43.052836,"lng":141.353821,"ratingSource":"Google","hoursText":"日・月・火・水・金・土曜 11:00〜14:00 / 17:00〜22:00、木曜定休","hoursJson":"{\"0\":[[660,840],[1020,1320]],\"1\":[[660,840],[1020,1320]],\"2\":[[660,840],[1020,1320]],\"3\":[[660,840],[1020,1320]],\"4\":[],\"5\":[[660,840],[1020,1320]],\"6\":[[660,840],[1020,1320]]}","phone":"011-513-2622","website":"https://www.sushisaito.net/","offerings":null},{"name":"はま寿司 札幌川沿店","category":"寿司・海鮮","ward":"南区","area":null,"address":"札幌市南区 1 Chome-1-1 Kawazoe 11 Jo","lat":42.982871,"lng":141.33591,"ratingSource":"Google","hoursText":"10:00〜0:00","hoursJson":"{\"0\":[[600,1440]],\"1\":[[600,1440]],\"2\":[[600,1440]],\"3\":[[600,1440]],\"4\":[[600,1440]],\"5\":[[600,1440]],\"6\":[[600,1440]]}","phone":"+81570550727","website":"https://maps.hama-sushi.co.jp/jp/detail/6213.html","offerings":null},{"name":"はま寿司 札幌西町店","category":"寿司・海鮮","ward":"西区","area":null,"address":"札幌市西区西町北13丁目1-5","lat":43.082859,"lng":141.283857,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土曜 10:00〜23:30","hoursJson":"{\"0\":[[600,1410]],\"1\":[[600,1410]],\"2\":[[600,1410]],\"3\":[[600,1410]],\"4\":[[600,1410]],\"5\":[[600,1410]],\"6\":[[600,1410]]}","phone":"0570-550-697","website":"https://maps.hama-sushi.co.jp/jp/detail/6595.html","offerings":null},{"name":"はま寿司 札幌月寒店","category":"寿司・海鮮","ward":"豊平区","area":null,"address":"札幌市豊平区月寒東3条11丁目3-60","lat":43.023219,"lng":141.41505,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土曜 10:00〜0:00","hoursJson":"{\"0\":[[600,1440]],\"1\":[[600,1440]],\"2\":[[600,1440]],\"3\":[[600,1440]],\"4\":[[600,1440]],\"5\":[[600,1440]],\"6\":[[600,1440]]}","phone":"0570-050-392","website":"https://maps.hama-sushi.co.jp/jp/detail/4278.html","offerings":null,"parking":true,"takeout":true,"childFriendly":true,"soloFriendly":true,"barrierFree":true,"sceneNote":"駐車場あり・お持ち帰り可・キッズメニュー/ベビーチェア・お1人様用カウンター・車いす席あり（公式）"},{"name":"そば処福住札幌中央店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南9条西3丁目2-5 パークビル南9条ビル","lat":43.049077,"lng":141.356052,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜20:30","hoursJson":"{\"0\":[[660,1230]],\"1\":[[660,1230]],\"2\":[[660,1230]],\"3\":[[660,1230]],\"4\":[[660,1230]],\"5\":[[660,1230]],\"6\":[[660,1230]]}","phone":"011-531-2923","website":null,"offerings":"天ざる、ざる蕎麦、鴨せいろ、冷やしたぬき蕎麦、カレー南蛮蕎麦"},{"name":"そば処きすい","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 Minami 1 Jonishi, 10 Chome 地下 1階","lat":43.05751,"lng":141.342793,"ratingSource":"Google","hoursText":"11:00〜14:30 / 17:00〜21:00、日・土曜定休","hoursJson":"{\"0\":[],\"1\":[[660,870]],\"2\":[[660,870],[1020,1260]],\"3\":[[660,870],[1020,1260]],\"4\":[[660,870]],\"5\":[[660,870],[1020,1260]],\"6\":[]}","phone":"+81112810586","website":null,"offerings":"ごぼう天そば、おろしそば、天丼セット、天ざる、更科そば"},{"name":"そばまえ モユク","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 3 Chome-20 Minami 2 Jonishi","lat":43.057569,"lng":141.353161,"ratingSource":"Google","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81115225318","website":"https://www.hokkaido-sapporolion.jp/shop/sobamae/moyuk-sobamae.html","offerings":null},{"name":"手延べうどん むぎの里 札幌西岡店","category":"そば・うどん","ward":"豊平区","area":null,"address":"札幌市豊平区西岡4条10丁目3-25","lat":43.001047,"lng":141.383676,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜21:00","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"011-855-0505","website":"https://www.mugino-sato.jp/tohoku/","offerings":null},{"name":"天ぷらと季節の皿 吉旦","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 5 Chome−14 三条美松ビル 4階","lat":43.05684,"lng":141.35074,"ratingSource":"Google","hoursText":"日曜 17:00〜22:00、月曜定休、火曜・水曜・木曜・金曜・土曜 17:00〜23:00","hoursJson":"{\"0\":[[1020,1320]],\"1\":[],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81 11-600-1857","website":"https://www.instagram.com/kittan.tempulife","offerings":null},{"name":"中華料理 順和園","category":"中華","ward":"手稲区","area":null,"address":"札幌市手稲区前田4条10丁目3-23","lat":43.124802,"lng":141.252732,"ratingSource":"Places","hoursText":"11:00〜21:00、定休日","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"+81116765881","website":null,"offerings":"鶏の唐揚げ定食、広東麺、五目あんかけ焼きそば、回鍋肉定食、麻婆豆腐定食"},{"name":"赤坂四川飯店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区 Kita 1 Jonishi, 6 Chome 札幌ガーデンパレス 1F","lat":43.06244,"lng":141.34711,"ratingSource":"Places","hoursText":"日曜・月曜・火曜・木曜・金曜・土曜 11:30〜14:00 / 17:00〜20:00、水曜定休","hoursJson":"{\"0\":[[690,840],[1020,1200]],\"1\":[[690,840],[1020,1200]],\"2\":[[690,840],[1020,1200]],\"3\":[],\"4\":[[690,840],[1020,1200]],\"5\":[[690,840],[1020,1200]],\"6\":[[690,840],[1020,1200]]}","phone":"+81 11-261-5311","website":"http://www.hotelgp-sapporo.com/restaurant/shisen/index.html","offerings":"海老のチリソース、杏仁豆腐、フカヒレ姿煮、担担麺、五目あんかけ焼きそば"},{"name":"中華料理 唐韻 本店","category":"中華","ward":"豊平区","area":null,"address":"札幌市豊平区美園4条7丁目5-1","lat":43.038967,"lng":141.390516,"ratingSource":"Places","hoursText":"11:00〜14:30 / 17:00〜21:00、定休日","hoursJson":"{\"0\":[[660,870],[1020,1260]],\"1\":[],\"2\":[],\"3\":[],\"4\":[[660,870],[1020,1260]],\"5\":[[660,870],[1020,1260]],\"6\":[[660,870],[1020,1260]]}","phone":"+81115988328","website":"https://chuka-toin.com/toin-honten/index.html","offerings":"あんかけ焼きそば、春巻き、回鍋肉、餃子、酢豚"},{"name":"北海道ジンギスカン Masajin すすきの本店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 Minami 4 Jonishi, 5 Chome−６−3 第２秀高ビル 1F","lat":43.05559,"lng":141.35132,"ratingSource":"Google","hoursText":"毎日 17:00〜23:00","hoursJson":"{\"0\":[[1020,1380]],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81 11-555-7936","website":"https://r.gnavi.co.jp/30rc1hn40000/","offerings":"生ラムの舟盛り、ラムチョップ、ラム肩ロース、締めの麺、ラムランプ"},{"name":"ルーキー","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 5 Chome−14 三条美松ビル 2階","lat":43.05649,"lng":141.35079,"ratingSource":"Places","hoursText":"日曜定休、月曜・火曜・水曜・木曜・金曜・土曜 19:00〜翌2:00","hoursJson":"{\"0\":[],\"1\":[[1140,1560]],\"2\":[[1140,1560]],\"3\":[[1140,1560]],\"4\":[[1140,1560]],\"5\":[[1140,1560]],\"6\":[[1140,1560]]}","phone":"+81 11-251-3601","website":null,"offerings":"スープカレー、チキンレッグ、貝柱、行者にんにく、サッポロクラシック"},{"name":"スープカレー店34","category":"スープカレー","ward":"豊平区","area":null,"address":"札幌市豊平区平岸2条3丁目2-20","lat":43.040219,"lng":141.369881,"ratingSource":"Places","hoursText":"11:00〜15:00 / 17:30〜20:30、11:00〜19:45、水曜定休","hoursJson":"{\"0\":[[660,1185]],\"1\":[[660,900],[1050,1230]],\"2\":[[660,900],[1050,1230]],\"3\":[],\"4\":[[660,900],[1050,1230]],\"5\":[[660,900],[1050,1230]],\"6\":[[660,1185]]}","phone":"011-824-6551","website":"https://www.soupcurry34.com/","offerings":"ジャークチキン、サグカレー、五香薬味、ココナッツスープ、ジャンギ"},{"name":"札幌スープカレー極哩GOKURI札幌本店","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区北1条西10丁目1-13 ダイアパレス北1条1F","lat":43.06106,"lng":141.341234,"ratingSource":"Google","hoursText":"11:00〜21:45、11:00〜22:30、火曜定休","hoursJson":"{\"0\":[[660,1350]],\"1\":[[660,1305]],\"2\":[],\"3\":[[660,1350]],\"4\":[[660,1350]],\"5\":[[660,1350]],\"6\":[[660,1350]]}","phone":"011-280-3618","website":"https://www.currygokuri.co.jp/","offerings":null},{"name":"スープカリー キャロッツ3世","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目10 第4藤井ビル2階","lat":43.055624,"lng":141.350494,"ratingSource":"Google","hoursText":"18:00〜21:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1080,1260]],\"2\":[[1080,1260]],\"3\":[[1080,1260]],\"4\":[[1080,1260]],\"5\":[[1080,1260]],\"6\":[[1080,1260]]}","phone":"011-600-0722","website":"https://www.instagram.com/carrots3rd?igsh=MXQwNXZoY2FzZG9xZw%3D%3D","offerings":"薬膳スープカレー、オマール海老のスープカレー、チキンスープカレー、牛モツのスープカリー、アンコウのスープカリー"},{"name":"Ritorno","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 3 Jonishi, 3 Chome−3 プレイタウンふじ井ビル 1F","lat":43.05662,"lng":141.35459,"ratingSource":"Places","hoursText":"毎日 16:00〜翌0:30","hoursJson":"{\"0\":[[960,1470]],\"1\":[[960,1470]],\"2\":[[960,1470]],\"3\":[[960,1470]],\"4\":[[960,1470]],\"5\":[[960,1470]],\"6\":[[960,1470]]}","phone":"+81 11-222-5559","website":"https://ritorno.gorp.jp/","offerings":"サプライズプレート、マルゲリータ、うにクリームパスタ、ニョッキ、マリナーラ"},{"name":"炭火イタリアン ROBACE 札幌駅前店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北3条西3丁目1-44 ヒューリックスクエア札幌2F","lat":43.065203,"lng":141.351189,"ratingSource":"Google","hoursText":"11:00〜23:00、11:00〜15:00 / 17:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,900],[1020,1380]],\"2\":[[660,900],[1020,1380]],\"3\":[[660,900],[1020,1380]],\"4\":[[660,900],[1020,1380]],\"5\":[[660,900],[1020,1380]],\"6\":[[660,1380]]}","phone":"+815020312502","website":"https://robace.dkdining.com/sapporo/","offerings":"黒毛和牛ステーキ、ティラミス、シーザーサラダ、カスタードプリン、フライドポテト"},{"name":"イタリアンダイニング グラッツェ 北2条店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北2条西3丁目1-18 第25桂和ビル3F","lat":43.063901,"lng":141.351522,"ratingSource":"Google","hoursText":"12:00〜23:30、17:00〜23:30、17:00〜0:00","hoursJson":"{\"0\":[[720,1410]],\"1\":[[1020,1410]],\"2\":[[1020,1410]],\"3\":[[1020,1410]],\"4\":[[1020,1410]],\"5\":[[1020,1440]],\"6\":[[720,1440]]}","phone":"+81112061090","website":"https://italian-grazie.jp/kita2/","offerings":null},{"name":"Bistro Nove","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区南5条西3丁目10 グランド桂和ビル2F","lat":43.054892,"lng":141.354152,"ratingSource":"Google","hoursText":"18:00〜2:00、18:00〜3:00","hoursJson":"{\"0\":[[1080,1560]],\"1\":[[1080,1560]],\"2\":[[1080,1560]],\"3\":[[1080,1560]],\"4\":[[1080,1560]],\"5\":[[1080,1620]],\"6\":[[1080,1620]]}","phone":"+81115226024","website":"https://www.hotpepper.jp/strJ003806661/","offerings":null},{"name":"ミア アンジェラ 大丸札幌店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北5条西4丁目7 大丸札幌店8F","lat":43.067343,"lng":141.349238,"ratingSource":"食べログ","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81112521119","website":null,"offerings":null},{"name":"ラーメン 秀峯","category":"ラーメン","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路3条6丁目1-8","lat":43.14419,"lng":141.361637,"ratingSource":"Google","hoursText":"11:00〜15:00 / 17:30〜20:00、月・火曜定休","hoursJson":"{\"0\":[[660,900],[1050,1200]],\"1\":[],\"2\":[],\"3\":[[660,900],[1050,1200]],\"4\":[[660,900],[1050,1200]],\"5\":[[660,900],[1050,1200]],\"6\":[[660,900],[1050,1200]]}","phone":"+81 11-773-9199","website":null,"offerings":"秀峯ラーメン、極厚チャーシュー"},{"name":"七輪焼肉 安安 札幌篠路店","category":"ジンギスカン・焼肉","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条5丁目5-18","lat":43.143607,"lng":141.358633,"ratingSource":"Google","hoursText":"11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"+81 11-299-1831","website":"https://anan.fuji-tatsu.co.jp/shop/sapporo-sinoro/","offerings":"七輪焼肉、安安カルビ","parking":true,"childFriendly":true,"sceneNote":"駐車場あり・子ども向き（公式・施設情報）"},{"name":"焼肉ハウスいちばんKAN","category":"ジンギスカン・焼肉","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路3条6丁目4-2","lat":43.14524,"lng":141.361681,"ratingSource":"Google","hoursText":"11:30〜14:00 / 16:30〜22:00、水曜定休","hoursJson":"{\"0\":[[690,840],[990,1320]],\"1\":[[690,840],[990,1320]],\"2\":[[690,840],[990,1320]],\"3\":[],\"4\":[[990,1320]],\"5\":[[690,840],[990,1320]],\"6\":[[690,840],[990,1320]]}","phone":"+81 11-772-9791","website":"http://ichiban-kan.com/","offerings":"和牛上カルビ、さくらユッケ、牛タン、ホルモン、石焼ビビンバ"},{"name":"海鮮焼肉 くうかい","category":"ジンギスカン・焼肉","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条5丁目1-16","lat":43.142356,"lng":141.358341,"ratingSource":"Google","hoursText":"17:00〜22:00、月曜定休","hoursJson":"{\"0\":[[1020,1320]],\"1\":[],\"2\":[[1020,1320]],\"3\":[[1020,1320]],\"4\":[[1020,1320]],\"5\":[[1020,1320]],\"6\":[[1020,1320]]}","phone":null,"website":null,"offerings":"海鮮焼肉"},{"name":"居酒屋Bar チョロ","category":"居酒屋","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条3丁目3-8 今井ビル1F","lat":43.144485,"lng":141.354677,"ratingSource":null,"hoursText":"18:00〜0:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1080,1440]],\"2\":[[1080,1440]],\"3\":[[1080,1440]],\"4\":[[1080,1440]],\"5\":[[1080,1440]],\"6\":[[1080,1440]]}","phone":null,"website":"https://www.instagram.com/izakaya.bar.cyoro/","offerings":null},{"name":"Kisuke","category":"居酒屋","ward":"北区","area":"篠路","address":"札幌市北区 Shinoro 3 Jo, 3 Chome−1−1 吹田ビルＡ棟","lat":43.144687,"lng":141.355123,"ratingSource":"Google","hoursText":"17:30〜22:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1050,1320]],\"2\":[[1050,1320]],\"3\":[[1050,1320]],\"4\":[[1050,1320]],\"5\":[[1050,1380]],\"6\":[[1050,1440]]}","phone":"+81117733957","website":null,"offerings":null},{"name":"風神（Fuunji）","category":"居酒屋","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路1条4丁目7-5","lat":43.139549,"lng":141.357211,"ratingSource":"Google","hoursText":"17:30〜23:00、月曜定休","hoursJson":"{\"0\":[[1020,1320]],\"1\":[],\"2\":[[1050,1380]],\"3\":[[1050,1380]],\"4\":[[1050,1380]],\"5\":[[1050,1380]],\"6\":[[1020,1380]]}","phone":"+81 11-774-4933","website":"http://fuunji-shinoro.com/","offerings":null},{"name":"大衆中華食堂 上海","category":"中華","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路3条6丁目2-3","lat":43.144797,"lng":141.361749,"ratingSource":"食べログ","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81 11-771-7890","website":"https://www.instagram.com/shanghai2024.10.10/","offerings":"ホイコーロー定食、あんかけチャーハン、中華ラーメン"},{"name":"隆庵","category":"そば・うどん","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条5丁目5-28 大瀬ビル1F","lat":43.142788,"lng":141.358418,"ratingSource":"食べログ","hoursText":"11:00〜14:45、火・水曜定休","hoursJson":"{\"0\":[[660,1020]],\"1\":[[660,885]],\"2\":[],\"3\":[],\"4\":[[660,885]],\"5\":[[660,885]],\"6\":[[660,990]]}","phone":"+81 11-772-2611","website":null,"offerings":"そば、天丼セット、カツ丼セット"},{"name":"Tsubohachi","category":"居酒屋","ward":"北区","area":"篠路","address":"札幌市北区 5 Chome-1-17 Shinoro 3 Jo","lat":43.145557,"lng":141.3591,"ratingSource":"Google","hoursText":"17:00〜22:30、水曜定休","hoursJson":"{\"0\":[[1020,1350]],\"1\":[[1020,1350]],\"2\":[[1020,1350]],\"3\":[],\"4\":[[1020,1350]],\"5\":[[1020,1350]],\"6\":[[1020,1350]]}","phone":"+81117720533","website":"https://tsubohachi-sapporo-shinoro.com/","offerings":"お刺身盛り合わせ、北海道名物「若どりザンギ」、サワー・カクテル、ご宴会コース、胡瓜の一本漬け"},{"name":"BallonDor Cafe","category":"カフェ・スイーツ","ward":"北区","area":"篠路","address":"北海道札幌市北区あいの里2条8丁目2","lat":43.161159,"lng":141.412573,"ratingSource":"Google","hoursText":"11:00〜15:00、日・月曜定休","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[660,900]],\"3\":[[660,900]],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,900]]}","phone":"+81 11-398-7715","website":"http://blog.livedoor.jp/wellness_sapporo1/","offerings":null},{"name":"Olive","category":"カフェ・スイーツ","ward":"北区","area":"篠路","address":"北海道札幌市北区拓北7条2丁目1-3","lat":43.157499,"lng":141.376785,"ratingSource":"Google","hoursText":"11:00〜16:00、日・月曜定休","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[660,960]],\"3\":[[660,960]],\"4\":[[660,960]],\"5\":[[660,960]],\"6\":[[660,960]]}","phone":null,"website":null,"offerings":"スープデザート、単品パスタ、喫茶店風プリン、自家製 生姜シロップ、自家製 赤紫蘇シロップ"},{"name":"和食処 風","category":"和食・定食","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路7条4丁目2-36 1F","lat":43.152026,"lng":141.35973,"ratingSource":"Google","hoursText":"11:00〜15:00 / 17:00〜21:00、月曜定休","hoursJson":"{\"0\":[[660,900],[1020,1260]],\"1\":[],\"2\":[[660,900],[1020,1260]],\"3\":[[660,900],[1020,1260]],\"4\":[[660,900],[1020,1260]],\"5\":[[660,900],[1020,1260]],\"6\":[[660,900],[1020,1260]]}","phone":"+81 11-776-7980","website":"https://www.instagram.com/washokufu?igsh=ZzkyM3BpNWlxc3Vh","offerings":null},{"name":"Tonden Shinoro","category":"和食・定食","ward":"北区","area":"篠路","address":"札幌市北区 1 Chome-2-15 Shinoro 1 Jo","lat":43.1427,"lng":141.349706,"ratingSource":"Google","hoursText":"10:30〜22:00","hoursJson":"{\"0\":[[630,1320]],\"1\":[[630,1320]],\"2\":[[630,1320]],\"3\":[[630,1320]],\"4\":[[630,1320]],\"5\":[[630,1320]],\"6\":[[630,1320]]}","phone":"+81117743880","website":"https://www.tonden.co.jp/shop/101","offerings":null,"parking":true,"takeout":true,"childFriendly":true,"barrierFree":true,"sceneNote":"駐車場40台・テイクアウト可・子ども同伴可・入口スロープあり（公式・店舗情報）"},{"name":"Suyama","category":"イタリアン・洋食","ward":"北区","area":"篠路","address":"札幌市北区 5 Chome-5-5 Shinoro 2 Jo","lat":43.143034,"lng":141.35849,"ratingSource":"Google","hoursText":"11:30〜15:00 / 17:30〜22:00、木曜定休","hoursJson":"{\"0\":[[690,900],[1050,1320]],\"1\":[[690,900],[1050,1320]],\"2\":[[690,900],[1050,1320]],\"3\":[[690,900],[1050,1320]],\"4\":[],\"5\":[[690,900],[1050,1320]],\"6\":[[690,900],[1050,1320]]}","phone":"+81117752890","website":null,"offerings":null},{"name":"麺処 そめいよしの 篠路店","category":"ラーメン","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路3条1丁目1-18","lat":43.146722,"lng":141.350701,"ratingSource":"Places","hoursText":"11:00〜20:00","hoursJson":"{\"0\":[[660,1200]],\"1\":[[660,1200]],\"2\":[[660,1200]],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[[660,1200]],\"6\":[[660,1200]]}","phone":"+81 11-299-2297","website":"http://www.somei-yoshino.jp/","offerings":"醤油ラーメン、札幌味噌ラーメン、塩ラーメン、つけ麺、チャーシュー麺"},{"name":"らーめん 翔ちゃん家","category":"ラーメン","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路4条5丁目2-1","lat":43.147311,"lng":141.359478,"ratingSource":"Google","hoursText":"11:00〜14:00、月曜定休","hoursJson":"{\"0\":[[600,870],[1020,1170]],\"1\":[],\"2\":[[660,840]],\"3\":[[660,840]],\"4\":[[660,840]],\"5\":[[660,840]],\"6\":[[600,870],[1020,1170]]}","phone":"+81 11-775-0834","website":"https://www.instagram.com/ramen___shochanchi/","offerings":null},{"name":"GOEMON八（ごえもんや）","category":"ラーメン","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条5丁目5-28","lat":43.14294,"lng":141.358476,"ratingSource":"Google","hoursText":"11:00〜15:00、火・水曜定休","hoursJson":"{\"0\":[[660,870]],\"1\":[[660,900]],\"2\":[],\"3\":[],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,900]]}","phone":null,"website":"https://shop.goemonya.co.jp/","offerings":"しゃぶしゃぶセット、Goemon味噌ラーメン極み、オホーツク豚手作り餃子、サッポロ中華そば、つけ麺"},{"name":"味名人 桃太郎 あいの里店","category":"ラーメン","ward":"北区","area":"篠路","address":"北海道札幌市北区あいの里2条1丁目20-3","lat":43.159665,"lng":141.384493,"ratingSource":"Google","hoursText":"11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81 11-374-7740","website":"http://www.momotarou.net/","offerings":"タンメン醤油味、タンメン味噌味、鉄火湯麺、手作りギョーザ、ダブルチャーシューメン","parking":true,"barrierFree":true,"sceneNote":"無料駐車場15台・バリアフリー・小上がりあり（公式）"},{"name":"楽処 たかはし","category":"寿司・海鮮","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路4条5丁目4-3","lat":43.148051,"lng":141.36081,"ratingSource":"Google","hoursText":"18:00〜21:30、水曜定休","hoursJson":"{\"0\":[[1080,1260]],\"1\":[[1080,1290]],\"2\":[[1080,1290]],\"3\":[],\"4\":[[1080,1290]],\"5\":[[1080,1290]],\"6\":[[690,810],[1080,1290]]}","phone":"+81 11-772-5213","website":"https://m.facebook.com/rakudokoro/?locale2=ja_JP","offerings":"寿司、海鮮丼"},{"name":"炭焼ステーキ BEEF IMPACT 篠路店","category":"イタリアン・洋食","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路2条1丁目2-5","lat":43.14436,"lng":141.350025,"ratingSource":"Google","hoursText":"11:00〜15:30 / 17:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,930],[1020,1320]],\"2\":[[660,930],[1020,1320]],\"3\":[[660,930],[1020,1320]],\"4\":[[660,930],[1020,1320]],\"5\":[[660,930],[1020,1320]],\"6\":[[660,1320]]}","phone":"+81 11-299-2986","website":"https://beef-impact.com/","offerings":"ビーフインパクトステーキ、牛100%極ハンバーグ"},{"name":"パンダ美食","category":"中華","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路6条5丁目1-6","lat":43.150382,"lng":141.360157,"ratingSource":"Google","hoursText":"11:00〜14:30 / 17:00〜21:00、火曜定休","hoursJson":"{\"0\":[[660,870],[1020,1260]],\"1\":[[660,870],[1020,1260]],\"2\":[],\"3\":[[660,870],[1020,1260]],\"4\":[[660,870],[1020,1260]],\"5\":[[660,870],[1020,1260]],\"6\":[[660,870],[1020,1260]]}","phone":"+81 11-771-9288","website":null,"offerings":"海鮮あんかけ焼きそば定食、中華定食"},{"name":"ビストロ ハイチ","category":"イタリアン・洋食","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路4条5丁目4-7","lat":43.147981,"lng":141.361081,"ratingSource":"Google","hoursText":"11:30〜19:30、月曜定休","hoursJson":"{\"0\":[[690,1170]],\"1\":[],\"2\":[[690,1170]],\"3\":[[690,1170]],\"4\":[[690,1170]],\"5\":[[690,1170]],\"6\":[[690,1170]]}","phone":"+81 11-773-8150","website":null,"offerings":null},{"name":"あんびしゃす","category":"カフェ・スイーツ","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路1条2丁目1-2","lat":43.140437,"lng":141.351193,"ratingSource":"Google","hoursText":"10:00〜17:00、月・火曜定休","hoursJson":"{\"0\":[[600,900]],\"1\":[],\"2\":[],\"3\":[[600,1020]],\"4\":[[600,1020]],\"5\":[[600,1020]],\"6\":[[600,1020]]}","phone":"+81 11-299-1445","website":"https://www.instagram.com/ambitioussyafuku/","offerings":"山型食パン、あんバター、クリームパン、ミニクロワッサン、ソフトクリーム"},{"name":"たくぽっく","category":"居酒屋","ward":"北区","area":"篠路","address":"北海道札幌市北区拓北6条3丁目1-28","lat":43.155681,"lng":141.380654,"ratingSource":"Google","hoursText":"17:00〜21:30、日・月・水・土曜定休","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[1020,1290]],\"3\":[],\"4\":[[1020,1290]],\"5\":[[1020,1290]],\"6\":[]}","phone":"+81 11-773-8532","website":null,"offerings":"刺身、刺し、天ぷら、一夜干し、ワカサギ"},{"name":"pico ricci","category":"イタリアン・洋食","ward":"北区","area":"篠路","address":"札幌市北区 3 Chome-17-15 Ainosato 1 Jo","lat":43.157817,"lng":141.391921,"ratingSource":"Google","hoursText":"11:30〜15:00 / 17:30〜21:30、月曜定休","hoursJson":"{\"0\":[[690,1140]],\"1\":[],\"2\":[[690,900],[1050,1290]],\"3\":[[690,900],[1050,1290]],\"4\":[[690,900],[1050,1290]],\"5\":[[690,900],[1050,1290]],\"6\":[[690,1290]]}","phone":"+81117906645","website":"https://www.picoricci.com/","offerings":"ベーグルサンドイッチ、ウニパスタ、ボンゴレビアンコ、プッタネスカ、ボロネーゼ"},{"name":"ファームレストラン ベジタベーレ","category":"和食・定食","ward":"北区","area":"篠路","address":"札幌市北区 Takuhoku-243-2 Shinorocho","lat":43.167589,"lng":141.383439,"ratingSource":"Google","hoursText":"11:00〜15:00、水曜定休","hoursJson":"{\"0\":[[660,1020]],\"1\":[[660,900]],\"2\":[[660,900]],\"3\":[],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,1020]]}","phone":"+81117920330","website":"https://www.hotpepper.jp/strJ004470050/","offerings":"ハーフビュッフェ、とうもろこしの天ぷら、ちぢみほうれん草、コーンスープ、パンプキンプリン"},{"name":"麺屋くりた","category":"ラーメン","ward":"北区","area":"篠路","address":"札幌市北区 Ainosato 1 Jo, 6 Chome−2−2 クリーンリバーネオシティあいの里Ｂステージ 1F","lat":43.155978,"lng":141.399378,"ratingSource":"Google","hoursText":"11:00〜15:00 / 17:00〜20:00、金曜定休","hoursJson":"{\"0\":[[660,900]],\"1\":[[660,900],[1020,1200]],\"2\":[[660,900],[1020,1200]],\"3\":[[660,900],[1020,1200]],\"4\":[[660,900],[1020,1200]],\"5\":[],\"6\":[[660,900]]}","phone":"+81116001982","website":"https://twitter.com/menyakurita","offerings":null},{"name":"HerbeeAntz","category":"カフェ・スイーツ","ward":"北区","area":"篠路","address":"札幌市北区 1 Chome-1-17 Takuhoku 5 Jo","lat":43.154233,"lng":141.37569,"ratingSource":"食べログ","hoursText":null,"hoursJson":null,"phone":"+81117926607","website":"https://www.instagram.com/herbee_antz?igsh=Z29qY2E1OWJoNzlz","offerings":null},{"name":"Hitode Notes","category":"カフェ・スイーツ","ward":"北区","area":"篠路","address":"札幌市北区 6 Chome-19-31 Ainosato 3 Jo","lat":43.160429,"lng":141.401433,"ratingSource":"Google","hoursText":"11:00〜18:00、月・火曜定休","hoursJson":"{\"0\":[[660,1080]],\"1\":[],\"2\":[],\"3\":[[660,1080]],\"4\":[[660,1080]],\"5\":[[660,1080]],\"6\":[[660,1080]]}","phone":"+81112991281","website":"https://www.facebook.com/hitodenotes/?locale=ja_JP","offerings":null},{"name":"ラーメン大将伏古店","category":"ラーメン","ward":"東区","area":null,"address":"札幌市東区 3 Chome-8-18 Fushiko 8 Jo","lat":43.091315,"lng":141.396241,"ratingSource":"Places","hoursText":"11:00〜21:30、火曜定休","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81117927799","website":null,"offerings":"肉チャーハン、餃子、回鍋肉定食、あんかけ焼きそば、辛味噌ラーメン"},{"name":"札幌ラーメン横丁 ひぐま","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南5条西3丁目 元祖さっぽろラーメン横丁内","lat":43.054611,"lng":141.354309,"ratingSource":"Places","hoursText":"月・火・水・木: 11:00〜14:30 / 18:00〜23:30、金・土: 11:00〜14:30 / 18:00〜0:30(翌)、日: 18:00〜21:30","hoursJson":"{\"0\":[[1080,1290]],\"1\":[[660,870],[1080,1410]],\"2\":[[660,870],[1080,1410]],\"3\":[[660,870],[1080,1410]],\"4\":[[660,870],[1080,1410]],\"5\":[[660,870],[1080,1470]],\"6\":[[660,870],[1080,1470]]}","phone":"011-518-2423","website":"http://www.hokkaido-higuma.jp/","offerings":"味噌バターコーンラーメン、札幌味噌ラーメン、辛味噌ラーメン、醤油ラーメン、塩ラーメン"},{"name":"ことに大和家","category":"寿司・海鮮","ward":"西区","area":null,"address":"札幌市西区 西区琴似二条5丁目2-24","lat":43.075897,"lng":141.302099,"ratingSource":"Places","hoursText":"11:30〜14:30 / 16:30〜21:00、水曜定休","hoursJson":"{\"0\":[[690,870],[990,1260]],\"1\":[[690,870],[990,1260]],\"2\":[[690,870],[990,1260]],\"3\":[],\"4\":[[690,870],[990,1260]],\"5\":[[690,870],[990,1260]],\"6\":[[690,870],[990,1260]]}","phone":"+81116218108","website":"http://kotoni-yamatoya.jp/","offerings":"大和家特製ザンギ、バラちらし、握り寿司、納豆巻き、うな重"},{"name":"寿司の一心 平岸店","category":"寿司・海鮮","ward":"豊平区","area":null,"address":"札幌市豊平区 Hiragishi 2 Jo, 7 Chome−4−35 2F 東光ストア平岸店内","lat":43.034817,"lng":141.367815,"ratingSource":null,"hoursText":"9:00〜17:00","hoursJson":"{\"0\":[[540,1020]],\"1\":[[540,1020]],\"2\":[[540,1020]],\"3\":[[540,1020]],\"4\":[[540,1020]],\"5\":[[540,1020]],\"6\":[[540,1020]]}","phone":"+81118150810","website":null,"offerings":null},{"name":"Nagoyakatei Shiroishi Hondori","category":"寿司・海鮮","ward":"白石区","area":null,"address":"札幌市白石区 6-chome Minami-3-11 Hondori","lat":43.046295,"lng":141.414358,"ratingSource":"Google","hoursText":"11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81118617575","website":"http://www.mitsuboshi.net/nagoyakatei/","offerings":null,"parking":true,"takeout":true,"childFriendly":true,"barrierFree":true,"sceneNote":"駐車場完備・お持ち帰りセット・キッズルーム/お子様椅子・車椅子対応（公式・施設情報）"},{"name":"焼肉金太郎","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 中央区南19条西7丁目3-5","lat":43.034408,"lng":141.350244,"ratingSource":"Places","hoursText":"17:00〜23:00、月曜定休","hoursJson":"{\"0\":[[1020,1380]],\"1\":[],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81115216655","website":"https://yakinikukintarou.sakura.ne.jp/yakinikukintarou/","offerings":"塩ホルモン、サガリ、和牛カルビ、ローストビーフ丼、盛岡冷麺"},{"name":"焼肉やまと","category":"ジンギスカン・焼肉","ward":"北区","area":null,"address":"札幌市北区 北区新琴似1条10丁目4-6","lat":43.10912,"lng":141.310422,"ratingSource":"Places","hoursText":"17:00〜22:00、火・水曜定休","hoursJson":"{\"0\":[[1020,1260]],\"1\":[[1020,1320]],\"2\":[],\"3\":[],\"4\":[[1020,1320]],\"5\":[[1020,1320]],\"6\":[[1020,1320]]}","phone":"+81117642939","website":null,"offerings":"サガリ、牛タン、ホルモン、キムチ、冷麺"},{"name":"焼肉北都 ５条店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区 中央区南5条西6丁目","lat":43.054209,"lng":141.350283,"ratingSource":"Places","hoursText":"18:00〜6:00","hoursJson":"{\"0\":[[1080,1800]],\"1\":[[1080,1800]],\"2\":[[1080,1800]],\"3\":[[1080,1800]],\"4\":[[1080,1800]],\"5\":[[1080,1800]],\"6\":[[1080,1800]]}","phone":"+81115129808","website":null,"offerings":"サガリ、シャトーブリアン、ミスジ、ザブトン、上タン塩"},{"name":"スープカリーばぐばぐ南一条店","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区 Minami 1 Jonishi, 15 Chome−1−13 サエラ１１５","lat":43.056644,"lng":141.334454,"ratingSource":"Google","hoursText":"11:00〜21:00、月曜定休","hoursJson":"{\"0\":[[660,1260]],\"1\":[],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"+81116141617","website":"https://bag-bag.jp/shop/minami1jou/","offerings":"スープカリー、オリジナルスープ、ココナッツスープ、チキンレッグのスープカリー、ベジタブルカレー"},{"name":"Hokkaido Soup Curry Restaurant Okushiba Shoten","category":"スープカレー","ward":"南区","area":null,"address":"札幌市南区 6 Chome-1-1 Makomanaihoncho","lat":43.004883,"lng":141.347798,"ratingSource":"Google","hoursText":"11:00〜14:30 / 17:00〜20:00","hoursJson":"{\"0\":[[660,870],[1020,1200]],\"1\":[[660,870],[1020,1200]],\"2\":[[660,870],[1020,1200]],\"3\":[[660,870],[1020,1200]],\"4\":[[660,870],[1020,1200]],\"5\":[[660,870],[1020,1200]],\"6\":[[660,870],[1020,1200]]}","phone":"+81112150931","website":"https://okushiba.net/","offerings":null},{"name":"Soup Curry Suage Tenjin","category":"スープカレー","ward":"豊平区","area":null,"address":"札幌市豊平区 Hiragishi 1 Jo, 18 Chome−1−6 ルワズィール天神山","lat":43.02216,"lng":141.363222,"ratingSource":"Google","hoursText":"11:30〜14:30 / 17:30〜21:00","hoursJson":"{\"0\":[[690,1260]],\"1\":[[690,870],[1050,1260]],\"2\":[[690,870],[1050,1260]],\"3\":[[690,870],[1050,1260]],\"4\":[[690,870],[1050,1260]],\"5\":[[690,870],[1050,1260]],\"6\":[[690,1260]]}","phone":"+81118679957","website":"https://suage.info/","offerings":"パリパリ知床鶏と野菜カレー、チキンレッグのスープカレー、ラベンダーポークの炙り角煮カレー、牡蠣と岩海苔のスープカレー、ベジタブルカレー"},{"name":"木多郎 澄川本店","category":"スープカレー","ward":"南区","area":null,"address":"札幌市南区 4 Chome-2-1 Sumikawa 6 Jo","lat":43.012329,"lng":141.374944,"ratingSource":"Google","hoursText":"11:30〜13:30 / 17:30〜19:30、日曜定休","hoursJson":"{\"0\":[],\"1\":[[690,810],[1050,1170]],\"2\":[[690,810],[1050,1170]],\"3\":[[690,810]],\"4\":[[690,810],[1050,1170]],\"5\":[[690,810],[1050,1170]],\"6\":[[690,810]]}","phone":"+81118141203","website":"http://www.kitaro-curry.com/","offerings":null,"parking":true,"takeout":true,"soloFriendly":true,"sceneNote":"店前駐車場4台・テイクアウト可・カウンター9席（店舗情報）"},{"name":"親子パンチ 居酒屋店","category":"居酒屋","ward":"厚別区","area":null,"address":"札幌市厚別区 Atsubetsuchuo 2 Jo, 5 Chome−3−43 間馬ビル","lat":43.039465,"lng":141.470377,"ratingSource":"Places","hoursText":"18:00〜0:00","hoursJson":"{\"0\":[[1020,1440]],\"1\":[[1080,1440]],\"2\":[[1080,1440]],\"3\":[[1080,1440]],\"4\":[[1080,1440]],\"5\":[[1080,1440]],\"6\":[[1020,1440]]}","phone":"+815054627368","website":"https://oyako-punch.foodre.jp/","offerings":"げんこつザンギ、だし巻き玉子、手羽先甘辛煮、刺身盛り、もつ煮"},{"name":"三ツ星ザンギ 居酒屋店（ミツボシザンギ）","category":"居酒屋","ward":"厚別区","area":null,"address":"札幌市厚別区 Atsubetsuchuo 2 Jo, 5 Chome−6−3 アークシティ DUO1 ５Ｆ","lat":43.038923,"lng":141.472557,"ratingSource":"Google","hoursText":"11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"+815054629571","website":"https://mitubosi-zangi.foodre.jp/","offerings":null},{"name":"寺カフェ はなれ [地蔵寺 (札幌市)]","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 1 Chome-10-12 Futagoyama","lat":43.04375,"lng":141.318156,"ratingSource":"Places","hoursText":"11:00〜16:00、月・火・水曜定休","hoursJson":"{\"0\":[[660,960]],\"1\":[],\"2\":[],\"3\":[],\"4\":[[660,960]],\"5\":[[660,960]],\"6\":[[660,960]]}","phone":"+81112060870","website":"http://teracafe.jizouji.jp/","offerings":"ティラミス、フルーツティー、スープカレー、アップルパイ、コーヒーフロート"},{"name":"Cafe Noymond","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 2 Chome-7-1 Minami 3 Jonishi","lat":43.056817,"lng":141.354777,"ratingSource":"Places","hoursText":"13:00〜23:00","hoursJson":"{\"0\":[[780,1380]],\"1\":[[780,1380]],\"2\":[[780,1380]],\"3\":[[780,1380]],\"4\":[[780,1380]],\"5\":[[780,1380]],\"6\":[[780,1380]]}","phone":"+81112110039","website":"https://noymond.owst.jp/","offerings":"夜パフェ、ピスタチオパフェ、ショコラパフェ、いちごパフェ、ほうじ茶パフェ"},{"name":"宮越屋珈琲","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区 16 Chome-6-8 Minami 19 Jonishi","lat":43.033098,"lng":141.333371,"ratingSource":"Places","hoursText":"11:00〜1:00","hoursJson":"{\"0\":[[660,1500]],\"1\":[[660,1500]],\"2\":[[660,1500]],\"3\":[[660,1500]],\"4\":[[660,1500]],\"5\":[[660,1500]],\"6\":[[660,1500]]}","phone":"+81115623854","website":"http://www.miyakoshiya-coffee.co.jp/jp/shopinfo/thecafe","offerings":"カフェクレーム、ブレンドコーヒー、カフェオレ、コーヒーゼリー、ロイヤルミルクティー"},{"name":"Pizzeria da Massimo","category":"イタリアン・洋食","ward":"白石区","area":null,"address":"札幌市白石区 5 Chome-2-11 Kawashimo 2 Jo","lat":43.048205,"lng":141.446358,"ratingSource":"Places","hoursText":"11:30〜14:00 / 17:30〜19:00、水曜定休","hoursJson":"{\"0\":[[690,870],[1050,1140]],\"1\":[[690,840],[1050,1140]],\"2\":[[690,840],[1050,1140]],\"3\":[],\"4\":[[690,840],[1050,1140]],\"5\":[[690,840],[1050,1140]],\"6\":[[690,870],[1050,1140]]}","phone":"+81118757116","website":null,"offerings":"マリナーラ、マルゲリータ"},{"name":"どさんこシェフ イタリアンダイニング 札幌大通り","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北1条西3丁目3 敷島北一条ビル地下1階","lat":43.062328,"lng":141.351966,"ratingSource":"Google","hoursText":"定休日、17:00〜23:00","hoursJson":"{\"0\":[],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"+81115229819","website":"https://dosankochef.com/","offerings":"1羽まるごと豪快に仕上げたハーブチキンのからあげ、トリュフの香りが広がるハンバーグ、北海道産地鶏のディアボラ風チキンソテー、北海道産牛のローストビーフ、豚肩ロースの低温ロースト"},{"name":"ノムラーノアグラ","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区南6条東1丁目1-2","lat":43.054424,"lng":141.359088,"ratingSource":"Google","hoursText":"定休日、18:00〜23:00","hoursJson":"{\"0\":[],\"1\":[[1080,1380]],\"2\":[[1080,1380]],\"3\":[[1080,1380]],\"4\":[[1080,1380]],\"5\":[[1080,1380]],\"6\":[[1080,1380]]}","phone":"+81115334147","website":"http://www.nomrano.com/","offerings":null},{"name":"Pasta Up","category":"イタリアン・洋食","ward":"白石区","area":null,"address":"札幌市白石区 4 Chome-1-1 Kawashimo 5 Jo","lat":43.053518,"lng":141.445888,"ratingSource":"Google","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81118796220","website":"https://map.cw-dining.co.jp/lapausa/detail/DMY002/","offerings":null},{"name":"札幌味噌豚丼きんちゃん","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 10 Chome-1002-1 Minami 3 Jonishi","lat":43.055371,"lng":141.342167,"ratingSource":"Places","hoursText":"11:30〜14:45 / 17:00〜20:30、日曜定休","hoursJson":"{\"0\":[],\"1\":[[690,885],[1020,1230]],\"2\":[[690,885],[1020,1230]],\"3\":[[690,885],[1020,1230]],\"4\":[[690,885],[1020,1230]],\"5\":[[690,885],[1020,1230]],\"6\":[[690,885],[1020,1230]]}","phone":"+81112818377","website":null,"offerings":"味噌豚丼、辛味噌豚丼、豚バラ丼、豚ロース丼、ミックス丼"},{"name":"十勝豚丼いっぴん手稲店","category":"和食・定食","ward":"手稲区","area":null,"address":"札幌市手稲区 手稲区前田5条7丁目4-1","lat":43.12068,"lng":141.26127,"ratingSource":"Places","hoursText":"11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"+81116852911","website":"https://www.butadon-ippin.com/","offerings":"豚丼、豚汁、梅やっこ、コーンサラダ、お新香"},{"name":"味のよし多","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 8 Chome-1-18 Minami 22 Jonishi","lat":43.03064,"lng":141.348483,"ratingSource":"Places","hoursText":"11:00〜14:30 / 17:00〜21:00、木曜定休","hoursJson":"{\"0\":[[660,870],[1020,1260]],\"1\":[[660,870],[1020,1260]],\"2\":[[660,870],[1020,1260]],\"3\":[[660,870],[1020,1260]],\"4\":[],\"5\":[[660,870],[1020,1260]],\"6\":[[660,870],[1020,1260]]}","phone":"+81115126089","website":null,"offerings":"ミックスフライ定食、ジンギスカン定食、ヒレカツ定食、豚汁定食、塩ラーメン"},{"name":"和食居酒屋いおり","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 6 Jonishi, 3 Chome−６−29 第２串武ビル 4階","lat":43.053922,"lng":141.354914,"ratingSource":"Google","hoursText":"17:00〜0:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[1020,1620]]}","phone":"+81115011480","website":"https://subsaku.com/izakaya-iori/","offerings":null},{"name":"定食や","category":"和食・定食","ward":"白石区","area":null,"address":"札幌市白石区 6 Kita-1 Hondōri","lat":43.046954,"lng":141.413874,"ratingSource":"Google","hoursText":"11:00〜14:15 / 18:00〜20:45、月・火曜定休","hoursJson":"{\"0\":[[660,855],[1020,1245]],\"1\":[],\"2\":[],\"3\":[[660,855],[1080,1245]],\"4\":[[660,855],[1080,1245]],\"5\":[[660,855],[1080,1245]],\"6\":[[660,855],[1020,1245]]}","phone":"+81115989898","website":"https://www.facebook.com/sapporo.shiroishi.teishokuya/","offerings":"生姜焼き定食、チキン南蛮、からあげ定食、ヒレかつ定食、もつ煮込み","parking":true,"soloFriendly":true,"sceneNote":"駐車場あり・カウンター席あり（店舗情報）"},{"name":"肉割烹 雪花菜 Wagyu Kappo Kirazu","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 Minami 6 Jonishi, 4 Chome−1 プラザ6・4ビル 4階","lat":43.052821,"lng":141.353792,"ratingSource":"Google","hoursText":"18:00〜23:00","hoursJson":"{\"0\":[[1080,1380]],\"1\":[[1080,1380]],\"2\":[[1080,1380]],\"3\":[[1080,1380]],\"4\":[[1080,1380]],\"5\":[[1080,1380]],\"6\":[[1080,1380]]}","phone":null,"website":"https://tabelog.com/hokkaido/A0101/A010103/1080737/","offerings":null},{"name":"ごはんや角ちゃん","category":"和食・定食","ward":"北区","area":null,"address":"札幌市北区 Shinkotoni 7 Jo, 15 Chome−6−21 ごはんや角ちゃん","lat":43.124327,"lng":141.309378,"ratingSource":"Google","hoursText":"11:00〜14:30 / 17:00〜19:30、日曜定休","hoursJson":"{\"0\":[],\"1\":[[660,870],[1020,1170]],\"2\":[[660,870],[1020,1170]],\"3\":[[660,870],[1020,1170]],\"4\":[[660,870],[1020,1170]],\"5\":[[660,870],[1020,1170]],\"6\":[[660,870],[1020,1170]]}","phone":null,"website":null,"offerings":"生姜焼き定食、からあげ定食、とんかつ定食、カツ丼、ユッケジャンラーメン"},{"name":"武ちゃん","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区 15 Chome-1 Minami 1 Jonishi","lat":43.056975,"lng":141.335092,"ratingSource":"Google","hoursText":"7:00〜9:00 / 11:00〜14:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[420,540],[660,840]],\"2\":[[420,540],[660,840]],\"3\":[[420,540],[660,840]],\"4\":[[420,540],[660,840]],\"5\":[[420,540],[660,840]],\"6\":[[420,540],[660,840]]}","phone":"+81116319144","website":"https://takechan115.hp.peraichi.com/","offerings":"海鮮丼、カツ丼、焼魚定食、煮魚定食、しょうが焼き定食"},{"name":"紫宴閣","category":"中華","ward":"南区","area":null,"address":"札幌市南区 4 Chome-4-12 Sumikawa 3 Jo","lat":43.012617,"lng":141.365804,"ratingSource":"Places","hoursText":"11:00〜14:00 / 17:00〜20:00、月曜定休","hoursJson":"{\"0\":[[660,840],[1020,1200]],\"1\":[],\"2\":[[660,840],[1020,1200]],\"3\":[[660,840],[1020,1200]],\"4\":[[660,840],[1020,1200]],\"5\":[[660,840],[1020,1200]],\"6\":[[660,840],[1020,1200]]}","phone":"+81118113818","website":"http://r.tabelog.com/hokkaido/A0103/A010305/1006429/","offerings":"五目あんかけ焼きそば、天津丼、高菜炒飯、中華飯、回鍋肉丼"},{"name":"お酒と中華 おいる","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区 Minami 5 Jonishi, 3 Chome−2 北専プラザ佐野ビル B１階","lat":43.054088,"lng":141.354611,"ratingSource":"Google","hoursText":"17:00〜0:00、月曜定休","hoursJson":"{\"0\":[[900,1320]],\"1\":[],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[1020,1440]]}","phone":"+81112130099","website":"https://www.hotpepper.jp/strJ004723222/","offerings":"よだれ鶏、エビチリ、ピータンとパクチーの白和え、ホタルイカと桜海老の酸辣おこげ、かに玉"},{"name":"Takumi","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区 Odorinishi, 15 Chome−３−12 大通西ビル １F","lat":43.058399,"lng":141.33409,"ratingSource":"Google","hoursText":"17:30〜22:00、水曜定休","hoursJson":"{\"0\":[[1050,1320]],\"1\":[[1050,1320]],\"2\":[[1050,1320]],\"3\":[],\"4\":[[1050,1320]],\"5\":[[1050,1320]],\"6\":[[1050,1320]]}","phone":"+81116995693","website":"https://takumi-sapporo.com/","offerings":null},{"name":"中華料理・大華飯店","category":"中華","ward":"清田区","area":null,"address":"札幌市清田区里塚2条2丁目1-13","lat":42.989868,"lng":141.459637,"ratingSource":"Google","hoursText":"11:00〜15:00 / 17:30〜20:00、定休日","hoursJson":"{\"0\":[[660,900],[1050,1200]],\"1\":[],\"2\":[[660,900],[1050,1200]],\"3\":[[660,900],[1050,1200]],\"4\":[[660,900],[1050,1200]],\"5\":[[660,900],[1050,1200]],\"6\":[[660,900],[1050,1200]]}","phone":"+81118823060","website":null,"offerings":"ニラレバ炒め、ザーサイ、五目あんかけ焼きそば、麻婆豆腐定食、炒飯"},{"name":"中華料理 華龍","category":"中華","ward":"厚別区","area":null,"address":"札幌市厚別区 5 Chome-2-25 Atsubetsuchuo 2 Jo","lat":43.038944,"lng":141.470919,"ratingSource":"Google","hoursText":"11:30〜13:30 / 17:00〜22:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[690,810],[1020,1320]],\"2\":[[690,810],[1020,1320]],\"3\":[[690,810],[1020,1320]],\"4\":[[690,810],[1020,1320]],\"5\":[[690,810],[1020,1320]],\"6\":[[690,810],[1020,1320]]}","phone":"+81118943381","website":null,"offerings":null},{"name":"そば辰苗穂店","category":"そば・うどん","ward":"東区","area":null,"address":"札幌市東区 東区苗穂町11丁目2-12","lat":43.070056,"lng":141.389438,"ratingSource":"Places","hoursText":"11:00〜20:30","hoursJson":"{\"0\":[[660,1230]],\"1\":[[660,1230]],\"2\":[[660,1230]],\"3\":[[660,1230]],\"4\":[[660,1230]],\"5\":[[660,1230]],\"6\":[[660,1230]]}","phone":"+81117224771","website":null,"offerings":"もりそば、更科そば、二八蕎麦、十割蕎麦、田舎蕎麦"},{"name":"そば道楽 ベガスベガス札幌店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区 1 Chome-4-1 Kita 4 Jonishi","lat":43.067087,"lng":141.355166,"ratingSource":"Google","hoursText":"11:30〜20:00","hoursJson":"{\"0\":[[690,1200]],\"1\":[[690,1200]],\"2\":[[690,1200]],\"3\":[[690,1200]],\"4\":[[690,1200]],\"5\":[[690,1200]],\"6\":[[690,1200]]}","phone":"+81112005077","website":null,"offerings":null},{"name":"Yudetaro","category":"そば・うどん","ward":"北区","area":null,"address":"札幌市北区 16 Chome-2-8 Shinkawa 6 Jo","lat":43.117777,"lng":141.298905,"ratingSource":"Google","hoursText":"6:00〜22:00","hoursJson":"{\"0\":[[360,1320]],\"1\":[[360,1320]],\"2\":[[360,1320]],\"3\":[[360,1320]],\"4\":[[360,1320]],\"5\":[[360,1320]],\"6\":[[360,1320]]}","phone":"+81112997107","website":"http://www.yudetaro.jp/","offerings":null},{"name":"手打ち蕎麦 香助","category":"そば・うどん","ward":"北区","area":null,"address":"札幌市北区新琴似12条12丁目3-2","lat":43.126293,"lng":141.322896,"ratingSource":"Google","hoursText":"日・火・水・木・金・土: 11:00〜14:30、月曜定休","hoursJson":"{\"0\":[[660,870]],\"1\":[],\"2\":[[660,870]],\"3\":[[660,870]],\"4\":[[660,870]],\"5\":[[660,870]],\"6\":[[660,870]]}","phone":"011-374-7821","website":null,"offerings":"手打ち蕎麦、天ざる、粗挽き細打ち蕎麦、更科そば、田舎そば"},{"name":"そば処とう庵","category":"そば・うどん","ward":"東区","area":null,"address":"札幌市東区 Higashinaebo 6 Jo, 3 Chome−2−3 そば処とう庵","lat":43.091714,"lng":141.410877,"ratingSource":"Google","hoursText":"11:00〜15:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[660,900]],\"2\":[[660,900]],\"3\":[[660,900]],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,840]]}","phone":"+81117870445","website":null,"offerings":"手打ちそば、田舎そば、ざるそば、冷やしたぬきそば、カツ丼"},{"name":"カレー食堂 心 札幌本店","category":"スープカレー","ward":"北区","area":null,"address":"札幌市北区北15条西4丁目2-23 シティハイムN15棟","lat":43.079151,"lng":141.346405,"ratingSource":"Google","hoursText":"11:30〜22:00","hoursJson":"{\"0\":[[690,1320]],\"1\":[[690,1320]],\"2\":[[690,1320]],\"3\":[[690,1320]],\"4\":[[690,1320]],\"5\":[[690,1320]],\"6\":[[690,1320]]}","phone":"011-758-8758","website":"http://www.cocoro-soupcurry.com/","offerings":null},{"name":"タイガーカレー 北24条本店","category":"スープカレー","ward":"北区","area":null,"address":"札幌市北区北23条西4丁目2-3 プラザハイツ24 1F","lat":43.089557,"lng":141.344358,"ratingSource":"食べログ","hoursText":"11:30〜14:30 / 17:30〜21:30、11:30〜21:00、火曜定休","hoursJson":"{\"0\":[[690,1260]],\"1\":[[690,870],[1050,1290]],\"2\":[],\"3\":[[690,870],[1050,1290]],\"4\":[[690,870],[1050,1290]],\"5\":[[690,870],[1050,1290]],\"6\":[[690,1260]]}","phone":"011-746-3337","website":"http://www.tigercurry.jp/","offerings":"スープカレー、骨なしチキン野菜カレー、豚角煮ポークカレー、挽肉と納豆カレー、龍のスープ"},{"name":"魚介薬膳スープカレーおみすけ","category":"スープカレー","ward":"白石区","area":null,"address":"札幌市白石区東札幌2条4丁目2-1","lat":43.04921,"lng":141.388095,"ratingSource":null,"hoursText":"11:00〜20:00、金曜定休","hoursJson":"{\"0\":[[660,1200]],\"1\":[[660,1200]],\"2\":[[660,1200]],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[],\"6\":[[660,1200]]}","phone":"011-850-9112","website":"https://tabelog.com/hokkaido/A0101/A010301/1083425/","offerings":null},{"name":"スープカリーばぐばぐ 白石店","category":"スープカレー","ward":"白石区","area":null,"address":"札幌市白石区南郷通10丁目南4-20","lat":43.037588,"lng":141.417567,"ratingSource":null,"hoursText":"11:30〜21:00、火曜定休","hoursJson":"{\"0\":[[690,1260]],\"1\":[[690,1260]],\"2\":[],\"3\":[[690,1260]],\"4\":[[690,1260]],\"5\":[[690,1260]],\"6\":[[690,1260]]}","phone":"011-866-0508","website":"https://bag-bag.jp/","offerings":"ばぐばぐスペシャルカリー、豚角煮カリー、もつ煮込みカリー、チキンカリー、シーフードカリー"},{"name":"Sho-rin Kitchen","category":"スープカレー","ward":"西区","area":null,"address":"札幌市西区宮の沢2条4丁目7-8 プラザミウラ1F","lat":43.092908,"lng":141.264811,"ratingSource":null,"hoursText":null,"hoursJson":null,"phone":"011-590-0200","website":"http://sho-rin.site/","offerings":"スープカレー、冷凍スープカレー"},{"name":"ピカンティ 札幌駅前店","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区北2条西1丁目8-4 青山ビル1F","lat":43.063987,"lng":141.354612,"ratingSource":"Google","hoursText":"11:00〜19:30、11:00〜15:30、水曜定休","hoursJson":"{\"0\":[[660,930]],\"1\":[[660,1170]],\"2\":[[660,930]],\"3\":[],\"4\":[[660,1170]],\"5\":[[660,1170]],\"6\":[[660,1170]]}","phone":"011-271-3900","website":"http://www.picante2009.com/","offerings":"スープカレー、チキンカレー、チキンレッグ、牛すじ煮込み、豚しゃぶスープカレー"},{"name":"スープカレー奥芝商店 駅前創成寺","category":"スープカレー","ward":"中央区","area":null,"address":"札幌市中央区北4条西1丁目 ホクレンビルB1F パールタウン","lat":43.066729,"lng":141.35433,"ratingSource":"Google","hoursText":"11:00〜15:00 / 17:00〜21:00","hoursJson":"{\"0\":[[660,900],[1020,1260]],\"1\":[[660,900],[1020,1260]],\"2\":[[660,900],[1020,1260]],\"3\":[[660,900],[1020,1260]],\"4\":[[660,900],[1020,1260]],\"5\":[[660,900],[1020,1260]],\"6\":[[660,900],[1020,1260]]}","phone":"011-207-0266","website":"https://okushiba.net/soseiji/","offerings":null},{"name":"coffee mafia 札幌","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区南1条西4丁目1-1 4PLA地下1階","lat":43.058597,"lng":141.352171,"ratingSource":null,"hoursText":"11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"050-1792-0754","website":"https://coffeemafia-sapporo.favy.jp/","offerings":"ランプレドットサンド、ランプレドットライス、ライム香るグリーンパスタ、味噌漬けクリームチーズ、鶏レバーパテ"},{"name":"Drop in Cafe","category":"カフェ・スイーツ","ward":"豊平区","area":null,"address":"札幌市豊平区平岸5条7丁目8-27","lat":43.034346,"lng":141.376662,"ratingSource":"Places","hoursText":"11:00〜23:00、月曜定休","hoursJson":"{\"0\":[[660,1380]],\"1\":[],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"011-842-1717","website":"https://facebook.com/dropincafe1717/","offerings":"自家焙煎珈琲、ブレンドコーヒー、水出し珈琲、ハンドドリップコーヒー、ケーキセット"},{"name":"ワイン＆カフェ toco toco","category":"カフェ・スイーツ","ward":"豊平区","area":null,"address":"札幌市豊平区月寒中央通5丁目2-13","lat":43.033343,"lng":141.395381,"ratingSource":null,"hoursText":"19:00〜23:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1140,1380]],\"2\":[[1140,1380]],\"3\":[[1140,1380]],\"4\":[[1140,1380]],\"5\":[[1140,1380]],\"6\":[[1140,1380]]}","phone":"011-598-8400","website":"http://winetocotoco.com/","offerings":"自家製パン、グラスワイン、生ハムとパプリカのケークサレ、クロックムッシュ、バナナマフィン"},{"name":"Cafe 45 Records","category":"カフェ・スイーツ","ward":"豊平区","area":null,"address":"札幌市豊平区平岸4条9丁目4-1","lat":43.032909,"lng":141.375727,"ratingSource":"Places","hoursText":"14:00〜20:00、火曜定休","hoursJson":"{\"0\":[[840,1200]],\"1\":[[840,1200]],\"2\":[],\"3\":[[840,1200]],\"4\":[[840,1200]],\"5\":[[840,1200]],\"6\":[[840,1200]]}","phone":null,"website":"https://m.facebook.com/Cafe-45records-424351057728760/?mt_nav=0","offerings":"ホットケーキ、ガトーショコラ、バスクチーズケーキ、レアチーズケーキ、マンデリン"},{"name":"カフェ可否茶館 さっぽろ東急","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区北4条西2丁目 東急百貨店さっぽろ店3F","lat":43.066297,"lng":141.352515,"ratingSource":"食べログ","hoursText":"10:00〜20:00","hoursJson":"{\"0\":[[600,1200]],\"1\":[[600,1200]],\"2\":[[600,1200]],\"3\":[[600,1200]],\"4\":[[600,1200]],\"5\":[[600,1200]],\"6\":[[600,1200]]}","phone":"011-212-7171","website":"http://www.kahisakan.jp/","offerings":"コーヒーゼリーパフェ、モンブラン、桃パフェ、コーヒーソフトクリーム、ホットサンド"},{"name":"Zakka and Cafe Cherish","category":"カフェ・スイーツ","ward":"東区","area":null,"address":"札幌市東区東苗穂13条1丁目5-13","lat":43.110005,"lng":141.417431,"ratingSource":null,"hoursText":"11:00〜16:00、日・月・火・土曜定休","hoursJson":"{\"0\":[],\"1\":[],\"2\":[],\"3\":[[660,960]],\"4\":[[660,960]],\"5\":[[660,960]],\"6\":[]}","phone":"011-791-8566","website":null,"offerings":null},{"name":"アサイーラブ 札幌店","category":"カフェ・スイーツ","ward":"中央区","area":null,"address":"札幌市中央区南1条西4丁目15-1 第21ビッグビル2階","lat":43.05913,"lng":141.351729,"ratingSource":null,"hoursText":"10:00〜20:30、10:30〜19:30","hoursJson":"{\"0\":[[600,1230]],\"1\":[[600,1230]],\"2\":[[630,1170]],\"3\":[[630,1170]],\"4\":[[630,1170]],\"5\":[[630,1170]],\"6\":[[600,1230]]}","phone":null,"website":null,"offerings":"アサイーボウル、ショコラフランボワーズ、パンケーキ、チョコ、豆腐"},{"name":"てっぱんのスパゲッティ 札幌miredo店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区北3条西3丁目1 札幌miredo","lat":43.064608,"lng":141.35148,"ratingSource":null,"hoursText":"11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81112529601","website":"https://www.saint-marc-hd.com/kamakura/contents/teppannLP/","offerings":null},{"name":"イタリアンレストラン トリコローレ","category":"イタリアン・洋食","ward":"豊平区","area":null,"address":"札幌市豊平区月寒東3条16丁目5-21 2F","lat":43.023935,"lng":141.418501,"ratingSource":null,"hoursText":"11:00〜20:00","hoursJson":"{\"0\":[[660,1200]],\"1\":[[660,1200]],\"2\":[[660,1200]],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[[660,1200]],\"6\":[[660,1200]]}","phone":"+81118518565","website":"http://www.tukisapputorico.com/","offerings":"ソフトクリーム、ジェラート、スパカツ、ウニといくらの冷製パスタ、大海老とブロッコリーのトマトクリームパスタ"},{"name":"チロリン村 南2条店","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区南2条西2丁目11-1 今井ビル地下1階","lat":43.058294,"lng":141.355274,"ratingSource":"Places","hoursText":"11:00〜21:30","hoursJson":"{\"0\":[[660,1290]],\"1\":[[660,1290]],\"2\":[[660,1290]],\"3\":[[660,1290]],\"4\":[[660,1290]],\"5\":[[660,1290]],\"6\":[[660,1290]]}","phone":"+81112224566","website":"https://chirorin.do-kyu.com/shop/sapporo/chirorinmura-minami2/","offerings":"たらこパスタ、カルボナーラ、ボロネーゼ、ペペロンチーノ、ボンゴレビアンコ"},{"name":"洋食 Kogame","category":"イタリアン・洋食","ward":"中央区","area":null,"address":"札幌市中央区大通西17丁目2-18","lat":43.057429,"lng":141.330851,"ratingSource":"Places","hoursText":"定休日、11:30〜14:30 / 17:30〜22:00","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[690,870],[1050,1320]],\"3\":[[690,870],[1050,1320]],\"4\":[[690,870],[1050,1320]],\"5\":[[690,870],[1050,1320]],\"6\":[[690,870],[1050,1320]]}","phone":"+81116767708","website":"http://www.instagram.com/kogame_2016","offerings":"エビフライ、カニクリームコロッケ、とろとろオムライス、3種盛り合わせ、ドリア"},{"name":"中華料理 香州","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南3条西4丁目21-8","lat":43.05685,"lng":141.351593,"ratingSource":null,"hoursText":"11:00〜16:00 / 17:00〜22:00、定休日","hoursJson":"{\"0\":[[660,960],[1020,1320]],\"1\":[],\"2\":[],\"3\":[[660,960],[1020,1320]],\"4\":[[660,960],[1020,1320]],\"5\":[[660,960],[1020,1320]],\"6\":[[660,960],[1020,1320]]}","phone":"+81112315688","website":null,"offerings":"ぎょうざ、イモ点心"},{"name":"中国料理 布袋 赤れんがテラス店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区北2条西4丁目1 赤れんがテラス3F","lat":43.063992,"lng":141.350394,"ratingSource":null,"hoursText":"11:00〜15:00 / 17:00〜21:30、11:00〜14:30 / 17:00〜21:30","hoursJson":"{\"0\":[[660,900],[1020,1290]],\"1\":[[660,870],[1020,1290]],\"2\":[[660,870],[1020,1290]],\"3\":[[660,870],[1020,1290]],\"4\":[[660,870],[1020,1290]],\"5\":[[660,870],[1020,1290]],\"6\":[[660,870],[1020,1290]]}","phone":"+81112064101","website":"http://zangihotei.com/?utm_source=tripadvisor&utm_medium=referral","offerings":null},{"name":"中国料理 美麗華","category":"中華","ward":"豊平区","area":null,"address":"札幌市豊平区豊平4条1丁目1-1 プレミアホテル-TSUBAKI-札幌","lat":43.054501,"lng":141.365472,"ratingSource":"Places","hoursText":"11:50〜14:30 / 17:30〜21:00","hoursJson":"{\"0\":[[710,870],[1050,1260]],\"1\":[[710,870],[1050,1260]],\"2\":[[710,870],[1050,1260]],\"3\":[[710,870],[1050,1260]],\"4\":[[710,870],[1050,1260]],\"5\":[[710,870],[1050,1260]],\"6\":[[710,870],[1050,1260]]}","phone":"+81118426651","website":"https://premier.kenhotels.com/sapporo/","offerings":"北京ダック、フカヒレスープ、エビチリ、麻婆豆腐、春巻き"},{"name":"中国料理 青島飯店","category":"中華","ward":"中央区","area":null,"address":"札幌市中央区南1条東2丁目8-1 サンシティビル1F","lat":43.060066,"lng":141.359497,"ratingSource":null,"hoursText":"定休日、11:00〜15:00 / 17:00〜22:30","hoursJson":"{\"0\":[],\"1\":[[660,900],[1020,1350]],\"2\":[[660,900],[1020,1350]],\"3\":[[660,900],[1020,1350]],\"4\":[[660,900],[1020,1350]],\"5\":[[660,900],[1020,1350]],\"6\":[[660,900],[1020,1350]]}","phone":"+815054920903","website":"https://ha58100.gorp.jp/","offerings":"広東麺、杏仁豆腐、酸辣湯麺、海鮮あんかけ焼きそば、麻婆麺"},{"name":"焼肉 ありがとう","category":"ジンギスカン・焼肉","ward":"白石区","area":null,"address":"札幌市白石区北郷3条2丁目13-27","lat":43.061412,"lng":141.410184,"ratingSource":"Places","hoursText":"日: 定休日、月・火・水・木・金・土: 11:30〜22:00","hoursJson":"{\"0\":[],\"1\":[[690,1320]],\"2\":[[690,1320]],\"3\":[[690,1320]],\"4\":[[690,1320]],\"5\":[[690,1320]],\"6\":[[690,1320]]}","phone":null,"website":null,"offerings":"ジンギスカン、生ラム、鍋、ソフトクリーム、天ぷら"},{"name":"札幌居酒屋","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南3条西7丁目28 M'sビルジング 3階","lat":43.056199,"lng":141.346905,"ratingSource":null,"hoursText":"日・月: 定休日、火・水・木・金・土: 18:00〜22:30","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[1080,1350]],\"3\":[[1080,1350]],\"4\":[[1080,1350]],\"5\":[[1080,1350]],\"6\":[[1080,1350]]}","phone":null,"website":null,"offerings":null},{"name":"居酒屋・暖","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南6条西4丁目5","lat":43.053636,"lng":141.352429,"ratingSource":null,"hoursText":null,"hoursJson":null,"phone":"011-533-7752","website":null,"offerings":null},{"name":"北海道海鮮居酒屋さぶろう さっぽろテレビ塔店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区大通西1丁目 さっぽろテレビ塔","lat":43.061122,"lng":141.356253,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"011-600-6012","website":"https://akr1751009879.owst.jp/","offerings":"刺身、寿司、鯖定食、北海道ミルクプリン"},{"name":"北の居酒屋 和わ","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南5条西3丁目3","lat":43.054087,"lng":141.354407,"ratingSource":null,"hoursText":"日: 定休日、月・火・水・木・金・土: 18:00〜1:30(翌)","hoursJson":"{\"0\":[],\"1\":[[1080,1530]],\"2\":[[1080,1530]],\"3\":[[1080,1530]],\"4\":[[1080,1530]],\"5\":[[1080,1530]],\"6\":[[1080,1530]]}","phone":"011-532-8895","website":null,"offerings":"刺盛り、生ラム、豚しゃぶ、田酒、牡蠣"},{"name":"北海道個室居酒屋 海王 本店","category":"居酒屋","ward":"中央区","area":null,"address":"札幌市中央区南4条西3丁目3-1 B1","lat":43.055044,"lng":141.353714,"ratingSource":null,"hoursText":"日: 17:00〜0:00(翌)、月・火・水・木・金・土: 17:00〜1:00(翌)","hoursJson":"{\"0\":[[1020,1440]],\"1\":[[1020,1500]],\"2\":[[1020,1500]],\"3\":[[1020,1500]],\"4\":[[1020,1500]],\"5\":[[1020,1500]],\"6\":[[1020,1500]]}","phone":"011-522-5922","website":"https://tabelog.com/hokkaido/A0101/A010103/1053153/","offerings":null},{"name":"福来軒","category":"ラーメン","ward":"中央区","area":null,"address":"札幌市中央区南5条西4丁目9-9 SHビル2号館","lat":43.054396,"lng":141.352558,"ratingSource":null,"hoursText":"日・月・火・金・土: 18:00〜0:00(翌)、水・木曜定休","hoursJson":"{\"0\":[[1080,1440]],\"1\":[[1080,1440]],\"2\":[[1080,1440]],\"3\":[],\"4\":[],\"5\":[[1080,1440]],\"6\":[[1080,1440]]}","phone":"011-512-1538","website":null,"offerings":"正油ラーメン、茎わかめトッピング、札幌味噌ラーメン、塩ラーメン、味噌バターコーンラーメン"},{"name":"茂ラーメン店","category":"ラーメン","ward":"北区","area":null,"address":"札幌市北区北23条西8丁目3-20","lat":43.08935,"lng":141.337802,"ratingSource":null,"hoursText":"日・水・木・金・土: 11:00〜20:00、月: 11:00〜16:00、火曜定休","hoursJson":"{\"0\":[[660,1200]],\"1\":[[660,960]],\"2\":[],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[[660,1200]],\"6\":[[660,1200]]}","phone":"011-736-6539","website":"http://www.shigelamen.com/shige01.htm","offerings":"醤油ラーメン、札幌味噌ラーメン、札幌塩ラーメン、鶏白湯ラーメン、豚骨ラーメン"},{"name":"さっぽろラーメン 桑名 札幌店","category":"ラーメン","ward":"西区","area":null,"address":"札幌市西区二十四軒3条7丁目1-13 宮の森24ビル1F","lat":43.068541,"lng":141.308669,"ratingSource":null,"hoursText":"月・水・木・金: 11:00〜15:00、日・土: 11:00〜16:00、火曜定休","hoursJson":"{\"0\":[[660,960]],\"1\":[[660,900]],\"2\":[],\"3\":[[660,900]],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,960]]}","phone":"011-500-9496","website":"http://www.sapporo-kuwana.co.jp/","offerings":"とんこつらーめん、二代目特製正油らーめん"},{"name":"ラーメン・餃子 ハナウタ 東苗穂店","category":"ラーメン","ward":"東区","area":null,"address":"札幌市東区東苗穂3条1丁目3-45 コスモロイヤルA棟1F","lat":43.086302,"lng":141.402926,"ratingSource":null,"hoursText":"日・木・金・土: 11:00〜15:30 / 18:00〜20:30、火・水曜定休、月: 11:00〜15:30","hoursJson":"{\"0\":[[660,930],[1080,1230]],\"1\":[[660,930]],\"2\":[],\"3\":[],\"4\":[[660,930],[1080,1230]],\"5\":[[660,930],[1080,1230]],\"6\":[[660,930],[1080,1230]]}","phone":null,"website":"https://gyozaday.base.shop/","offerings":"薬膳香辛味噌ラーメン、麻辣香湯、水餃子、焼餃子、ハナ豚飯"},{"name":"蕎麦とお料理 ごん","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南3条西6丁目4-2 狸小路市場","lat":43.056484,"lng":141.349347,"ratingSource":null,"hoursText":"月・火・水・木・金・土: 17:00〜23:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"011-232-3545","website":null,"offerings":null},{"name":"ごまそば遊鶴 アピア店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区北5条西3丁目 アピアB1F","lat":43.067524,"lng":141.351218,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土: 11:00〜21:00","hoursJson":"{\"0\":[[660,1260]],\"1\":[[660,1260]],\"2\":[[660,1260]],\"3\":[[660,1260]],\"4\":[[660,1260]],\"5\":[[660,1260]],\"6\":[[660,1260]]}","phone":"011-209-1442","website":"http://www.yuzuru.hokkaido.jp/","offerings":"野菜かき揚げそば、牛もつそば、揚げ茄子舞茸天おろしそば、ボリュームいか天丼セット、和みの甘味"},{"name":"そば処 丸山 すすきの店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南5条西4丁目9-1 バッカスビル","lat":43.054424,"lng":141.352842,"ratingSource":"食べログ","hoursText":"火・水・木: 19:00〜2:30(翌)、日・月曜定休、金・土: 19:00〜3:00(翌)","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[1140,1590]],\"3\":[[1140,1590]],\"4\":[[1140,1590]],\"5\":[[1140,1620]],\"6\":[[1140,1620]]}","phone":"011-531-0402","website":null,"offerings":"冷やしたぬきそば、おろしそば、とろろそば、鴨せいろ、天ぷらそば"},{"name":"かすそば風土 すすきの本店","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南5条西4丁目7-3 ソシアルビル1F","lat":43.05483,"lng":141.353156,"ratingSource":"Google","hoursText":"日・月・火・水・木: 18:00〜5:00(翌)、金・土: 18:00〜6:00(翌)","hoursJson":"{\"0\":[[1080,1740]],\"1\":[[1080,1740]],\"2\":[[1080,1740]],\"3\":[[1080,1740]],\"4\":[[1080,1740]],\"5\":[[1080,1800]],\"6\":[[1080,1800]]}","phone":"011-521-4000","website":"https://kasusoba.fuhdo.jp/","offerings":"かすそば、肉辛そば"},{"name":"蕎麦切り くろ","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南1条西4丁目5-1 大手町ビルB1F","lat":43.058694,"lng":141.35165,"ratingSource":"食べログ","hoursText":"月・火・水・木・金・土: 11:30〜22:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[690,1320]],\"2\":[[690,1320]],\"3\":[[690,1320]],\"4\":[[690,1320]],\"5\":[[690,1320]],\"6\":[[690,1320]]}","phone":"011-596-6297","website":null,"offerings":"もりそば、鴨せいろ、肉セイロ、本まぐろ、カンパチ刺し"},{"name":"そば久","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南3条西18丁目","lat":43.054131,"lng":141.330452,"ratingSource":null,"hoursText":"月・火・水・木・金: 11:00〜20:00、日: 11:00〜15:00、土: 11:00〜14:00 / 18:00〜20:00","hoursJson":"{\"0\":[[660,900]],\"1\":[[660,1200]],\"2\":[[660,1200]],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[[660,1200]],\"6\":[[660,840],[1080,1200]]}","phone":"011-642-0717","website":null,"offerings":"鍋焼きそば、天丼、二八蕎麦、天セイロ、天ぷら定食"},{"name":"うどん家 三得","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区北3条西7丁目1-1 緑苑ビル","lat":43.063819,"lng":141.345234,"ratingSource":null,"hoursText":"月・火・水・木・金: 11:30〜14:00、日・土曜定休","hoursJson":"{\"0\":[],\"1\":[[690,840]],\"2\":[[690,840]],\"3\":[[690,840]],\"4\":[[690,840]],\"5\":[[690,840]],\"6\":[]}","phone":null,"website":"https://s-sanwa-f.jp/shop.html","offerings":"温玉ぶっかけ、カレー鍋うどん、ランチセット"},{"name":"そば・うどん・にぎりめし まるみ","category":"そば・うどん","ward":"中央区","area":null,"address":"札幌市中央区南10条西9丁目1-8 中村マンション","lat":43.047086,"lng":141.346089,"ratingSource":null,"hoursText":"日・月・水・木・金・土: 11:30〜22:00、火曜定休","hoursJson":"{\"0\":[[690,1320]],\"1\":[[690,1320]],\"2\":[],\"3\":[[690,1320]],\"4\":[[690,1320]],\"5\":[[690,1320]],\"6\":[[690,1320]]}","phone":null,"website":null,"offerings":null},{"name":"手打ちそば処 叶庵","category":"そば・うどん","ward":"豊平区","area":null,"address":"札幌市豊平区豊平6条10丁目3-3","lat":43.044903,"lng":141.375815,"ratingSource":"Places","hoursText":"月・火・水・木・金・土: 11:00〜19:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[660,1140]],\"2\":[[660,1140]],\"3\":[[660,1140]],\"4\":[[660,1140]],\"5\":[[660,1140]],\"6\":[[660,1140]]}","phone":"011-831-7935","website":"http://www.kanoan.co.jp/","offerings":"十割そば、二八そば、田舎そば、更科そば、せいろそば"},{"name":"手打 そば良","category":"そば・うどん","ward":"白石区","area":null,"address":"札幌市白石区北郷3条13丁目2-3","lat":43.050489,"lng":141.439367,"ratingSource":null,"hoursText":"月・火・水・木・金・土: 11:00〜15:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[660,900]],\"2\":[[660,900]],\"3\":[[660,900]],\"4\":[[660,900]],\"5\":[[660,900]],\"6\":[[660,900]]}","phone":"011-874-7196","website":null,"offerings":"田舎蕎麦、手打ち蕎麦、肉そば、冷やしたぬきそば、おろしそば"},{"name":"そば処戸隠","category":"そば・うどん","ward":"東区","area":null,"address":"札幌市東区東苗穂6条2丁目14-21","lat":43.091727,"lng":141.408215,"ratingSource":null,"hoursText":"月・火・水・木・金・土: 11:00〜18:00、日曜定休","hoursJson":"{\"0\":[],\"1\":[[660,1080]],\"2\":[[660,1080]],\"3\":[[660,1080]],\"4\":[[660,1080]],\"5\":[[660,1080]],\"6\":[[660,1080]]}","phone":"011-783-1745","website":null,"offerings":"蕎麦、天そば、ミニ天丼セット、冷たいそば、天ぷら"},{"name":"回転寿司 ぱさーる","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南4条西2丁目10-1","lat":43.056173,"lng":141.355841,"ratingSource":"Google","hoursText":"日・月曜定休、火・水・木・金・土曜 17:00〜23:00","hoursJson":"{\"0\":[],\"1\":[],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"011-242-5567","website":"https://h080400.gorp.jp/","offerings":"海鮮丼、晩酌セット、寿司、お持帰り、汁物"},{"name":"回転寿司根室花まる 大同生命札幌ビルmiredo店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区北3条西3丁目1 大同生命札幌ビルB1F","lat":43.064722,"lng":141.351701,"ratingSource":"食べログ","hoursText":"日・月・火・水・木・金・土曜 11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"011-218-7870","website":"https://www.sushi-hanamaru.com/store/details/_miredo.html?p=b","offerings":null},{"name":"回転寿しトリトン 北8条光星店","category":"寿司・海鮮","ward":"東区","area":null,"address":"札幌市東区北8条東5丁目19-1","lat":43.072799,"lng":141.361325,"ratingSource":"食べログ","hoursText":"日・月・火・水・木・金・土曜 11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"011-374-8666","website":"https://toriton-kita1.jp/shop/kita8/","offerings":null},{"name":"回転寿しトリトン 円山店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区北4条西23丁目2-17","lat":43.062441,"lng":141.320514,"ratingSource":"食べログ","hoursText":"日・月・水・木・金・土曜 11:00〜22:00、火曜 11:00〜21:30","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1290]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"011-633-5500","website":"https://toriton-kita1.jp/shop/maruyama/","offerings":"うに、ホタテ、白子、いくら、ぼたんえび"},{"name":"すし善 すすきの店","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目10-1","lat":43.055513,"lng":141.350341,"ratingSource":"Places","hoursText":"日曜 17:00〜6:00、月・火・水・木・金・土曜 17:00〜3:00","hoursJson":"{\"0\":[[1020,1800]],\"1\":[[1020,1620]],\"2\":[[1020,1620]],\"3\":[[1020,1620]],\"4\":[[1020,1620]],\"5\":[[1020,1620]],\"6\":[[1020,1620]]}","phone":"011-231-7878","website":"https://sushibar.owst.jp/","offerings":"いくら軍艦、まぐろ、数の子、なまこ酢、握り寿司"},{"name":"回転寿司くっちゃうぞ","category":"寿司・海鮮","ward":"厚別区","area":null,"address":"札幌市厚別区厚別西4条4丁目8-7","lat":43.054031,"lng":141.464634,"ratingSource":"Places","hoursText":"日・月・火・金・土曜 11:00〜14:40 / 16:00〜21:00、水・木曜定休","hoursJson":"{\"0\":[[660,880],[960,1260]],\"1\":[[660,880],[960,1260]],\"2\":[[660,880],[960,1260]],\"3\":[],\"4\":[],\"5\":[[660,880],[960,1260]],\"6\":[[660,880],[960,1260]]}","phone":"011-895-6222","website":"https://www.instagram.com/kutchauzo_sushi","offerings":"えんがわ、あら汁、ホタテ、中トロ、大トロ"},{"name":"海鮮丼・牡蠣 第63 七洋丸","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区南3条東1丁目5-1","lat":43.058085,"lng":141.358672,"ratingSource":null,"hoursText":"日曜定休、月・火・水・木・金・土曜 14:30〜22:00","hoursJson":"{\"0\":[],\"1\":[[870,1320]],\"2\":[[870,1320]],\"3\":[[870,1320]],\"4\":[[870,1320]],\"5\":[[870,1320]],\"6\":[[870,1320]]}","phone":"011-211-6216","website":"https://nanayoumaru.com/","offerings":"生牡蠣、牡蠣雑炊、鮮魚の刺身、カキフライ、ホッケの一夜干し"},{"name":"炙り・海鮮・旬野菜 閤 CUGURIDO","category":"寿司・海鮮","ward":"中央区","area":null,"address":"札幌市中央区北2条西4丁目1 赤れんがテラス3F","lat":43.063914,"lng":141.349999,"ratingSource":null,"hoursText":"日曜 11:00〜15:00 / 17:00〜21:30、月・火・水・木・金・土曜 11:00〜14:30 / 17:00〜21:30","hoursJson":"{\"0\":[[660,900],[1020,1290]],\"1\":[[660,870],[1020,1290]],\"2\":[[660,870],[1020,1290]],\"3\":[[660,870],[1020,1290]],\"4\":[[660,870],[1020,1290]],\"5\":[[660,870],[1020,1290]],\"6\":[[660,870],[1020,1290]]}","phone":"011-212-1812","website":"https://r.gnavi.co.jp/6dbwcxt20000/","offerings":"海鮮丼、旬の海鮮、天丼、しゃぶしゃぶ、御弁当"},{"name":"定食めし屋","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区北11条西22丁目1-26 1階","lat":43.070543,"lng":141.32041,"ratingSource":"Google","hoursText":"日・月・火・木・金・土曜 7:00〜13:00、水曜定休","hoursJson":"{\"0\":[[420,780]],\"1\":[[420,780]],\"2\":[[420,780]],\"3\":[],\"4\":[[420,780]],\"5\":[[420,780]],\"6\":[[420,780]]}","phone":"011-615-5354","website":"https://www.jyogaishijyo.com/%E3%81%8A%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E5%AE%9A%E9%A3%9F%E3%82%81%E3%81%97%E5%B1%8B","offerings":"海鮮四品丼、海鮮丼、ハーブ豚の豚丼定食、塩ラーメン、味噌ラーメン"},{"name":"とんかつ檍 札幌大通店","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南1条西5丁目5-1","lat":43.058542,"lng":141.35004,"ratingSource":"Google","hoursText":"日・月・火・水・木・金・土曜 11:00〜15:00 / 17:00〜21:00","hoursJson":"{\"0\":[[660,900],[1020,1260]],\"1\":[[660,900],[1020,1260]],\"2\":[[660,900],[1020,1260]],\"3\":[[660,900],[1020,1260]],\"4\":[[660,900],[1020,1260]],\"5\":[[660,900],[1020,1260]],\"6\":[[660,900],[1020,1260]]}","phone":"011-522-9929","website":"https://www.hotpepper.jp/strJ001259061/","offerings":"特ロースかつ定食、上ロースかつ定食、ヒレカツ定食、リブロースかつ定食、豚汁"},{"name":"とんかつ和幸 ステラプレイス札幌店","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区北5条西3丁目5 JRタワー札幌ステラプレイス6F","lat":43.068004,"lng":141.350498,"ratingSource":null,"hoursText":"日・月・火・水・木・金・土曜 11:00〜22:00","hoursJson":"{\"0\":[[660,1320]],\"1\":[[660,1320]],\"2\":[[660,1320]],\"3\":[[660,1320]],\"4\":[[660,1320]],\"5\":[[660,1320]],\"6\":[[660,1320]]}","phone":"011-209-5104","website":"http://www.wako-group.co.jp/shop/detail/3128","offerings":"とんかつ、ロースかつ、エビフライ、味噌汁、ご飯"},{"name":"天ぷらとワイン ぶどうの花","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南2条西5丁目31-2 1F","lat":43.057826,"lng":141.349696,"ratingSource":"Google","hoursText":"日・火・水・木・金・土曜 11:30〜23:00、月曜定休","hoursJson":"{\"0\":[[690,1380]],\"1\":[],\"2\":[[690,1380]],\"3\":[[690,1380]],\"4\":[[690,1380]],\"5\":[[690,1380]],\"6\":[[690,1380]]}","phone":"011-596-7588","website":"https://www.hotpepper.jp/strJ001267553/","offerings":"芋天、オレンジワイン、ワイン飲み放題、なみなみスパークリング、牡蠣の天ぷら"},{"name":"うなぎ二葉","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南5条西7丁目3-2","lat":43.05316,"lng":141.348246,"ratingSource":"Places","hoursText":"日・月・水・木・金・土曜 11:00〜20:00、火曜定休","hoursJson":"{\"0\":[[660,1200]],\"1\":[[660,1200]],\"2\":[],\"3\":[[660,1200]],\"4\":[[660,1200]],\"5\":[[660,1200]],\"6\":[[660,1200]]}","phone":"011-511-1410","website":"http://www.unagifutaba.com/","offerings":"うな重、白焼き、肝焼き、肝吸い、骨せんべい"},{"name":"うなぎや","category":"和食・定食","ward":"北区","area":null,"address":"札幌市北区北27条西16丁目4-10","lat":43.097138,"lng":141.324358,"ratingSource":"Places","hoursText":"日・火・水・木・金・土曜 11:00〜19:00、月曜定休","hoursJson":"{\"0\":[[660,1140]],\"1\":[],\"2\":[[660,1140]],\"3\":[[660,1140]],\"4\":[[660,1140]],\"5\":[[660,1140]],\"6\":[[660,1140]]}","phone":"011-726-0355","website":"https://h044200.gorp.jp/","offerings":"特上うな重、ひつまぶし、白焼き、肝吸い、肝焼き"},{"name":"札幌 個室蟹料理 かに辻","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区北4条西5丁目1 B1F-C","lat":43.06608,"lng":141.348212,"ratingSource":"食べログ","hoursText":"日・月・火・水・木・金・土曜 11:30〜15:00 / 17:00〜23:00","hoursJson":"{\"0\":[[690,900],[1020,1380]],\"1\":[[690,900],[1020,1380]],\"2\":[[690,900],[1020,1380]],\"3\":[[690,900],[1020,1380]],\"4\":[[690,900],[1020,1380]],\"5\":[[690,900],[1020,1380]],\"6\":[[690,900],[1020,1380]]}","phone":"011-211-1435","website":"https://tabelog.com/hokkaido/A0101/A010101/1081712/","offerings":null},{"name":"北海道料理 カムイ","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区大通西1丁目12-2 ザ ロイヤルパーク キャンバス 札幌大通公園1F","lat":43.06048,"lng":141.356036,"ratingSource":"食べログ","hoursText":"日・月・火・水・木・金・土曜 7:00〜22:00","hoursJson":"{\"0\":[[420,1320]],\"1\":[[420,1320]],\"2\":[[420,1320]],\"3\":[[420,1320]],\"4\":[[420,1320]],\"5\":[[420,1320]],\"6\":[[420,1320]]}","phone":"011-212-1361","website":"https://www.aquaplannet.com/brands/kamuy/shops/sapporo/","offerings":null},{"name":"和食や 円","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南4条西5丁目8-1 F-45ビル4階","lat":43.055674,"lng":141.350658,"ratingSource":null,"hoursText":"日曜 16:00〜22:00、月曜定休、火・水・木・金・土曜 17:00〜23:00","hoursJson":"{\"0\":[[960,1320]],\"1\":[],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"011-590-4561","website":"https://www.instagram.com/madokanamen?igsh=MWE0MmF4ZGxqNXZoYQ%3D%3D","offerings":null},{"name":"和食と鉄板焼 まある","category":"和食・定食","ward":"中央区","area":null,"address":"札幌市中央区南3条西6丁目1-9","lat":43.055939,"lng":141.349834,"ratingSource":null,"hoursText":"日曜 17:00〜23:00、月・火・水・木・金・土曜 17:00〜0:00","hoursJson":"{\"0\":[[1020,1380]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[1020,1440]]}","phone":"011-219-4848","website":"https://www.maaru.net/","offerings":"フォアグラ茶碗蒸し、ふかひれ煮こごり、鉄板焼ステーキ、活あわび、とうもろこしの天ぷら"},{"name":"生ラムジンギスカン 新なるぼんず 五条通り店","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南5条西6丁目1 五條新町 1階","lat":43.054003,"lng":141.349995,"ratingSource":"Google","hoursText":"日・土: 12:00〜0:00(翌)、月・火・水・木・金: 17:00〜0:00(翌)","hoursJson":"{\"0\":[[720,1440]],\"1\":[[1020,1440]],\"2\":[[1020,1440]],\"3\":[[1020,1440]],\"4\":[[1020,1440]],\"5\":[[1020,1440]],\"6\":[[720,1440]]}","phone":"011-590-4829","website":"https://www.hotpepper.jp/strJ004050218/","offerings":"生ラムジンギスカン、ラムチョップ、ラム肩ロース、ラムタン、ラムハツ"},{"name":"札幌成吉思汗なからむ","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南2条西5丁目6-1","lat":43.057123,"lng":141.35049,"ratingSource":null,"hoursText":"日・火・水・木: 15:00〜23:00、月: 定休日、金・土: 15:00〜0:00(翌)","hoursJson":"{\"0\":[[900,1380]],\"1\":[],\"2\":[[900,1380]],\"3\":[[900,1380]],\"4\":[[900,1380]],\"5\":[[900,1440]],\"6\":[[900,1440]]}","phone":null,"website":"https://susukino-nakaramu.owst.jp/","offerings":"ジンギスカン、生ラム、ヒレ肉"},{"name":"焼肉矢澤 札幌","category":"ジンギスカン・焼肉","ward":"中央区","area":null,"address":"札幌市中央区南1条西10丁目6 タイムスビル南側 2階","lat":43.057216,"lng":141.341911,"ratingSource":null,"hoursText":"日・月・火・水・木・金・土: 17:00〜23:00","hoursJson":"{\"0\":[[1020,1380]],\"1\":[[1020,1380]],\"2\":[[1020,1380]],\"3\":[[1020,1380]],\"4\":[[1020,1380]],\"5\":[[1020,1380]],\"6\":[[1020,1380]]}","phone":"011-241-2914","website":"https://valuet.co.jp/brands/yazawa-sapporo/","offerings":null},{"name":"小樽焼肉 大仁門 札幌西町店","category":"ジンギスカン・焼肉","ward":"西区","area":null,"address":"札幌市西区西町北11丁目1-1","lat":43.081371,"lng":141.285301,"ratingSource":"Google","hoursText":"日・月・火・木・金・土: 11:30〜14:00、17:00〜22:00、水: 定休日","hoursJson":"{\"0\":[[690,840],[1020,1320]],\"1\":[[690,840],[1020,1320]],\"2\":[[690,840],[1020,1320]],\"3\":[],\"4\":[[690,840],[1020,1320]],\"5\":[[690,840],[1020,1320]],\"6\":[[690,840],[1020,1320]]}","phone":"011-688-8929","website":"https://daijinmon.net/nishimachi/","offerings":null},{"name":"七輪焼肉 安安 札幌北郷店","category":"ジンギスカン・焼肉","ward":"白石区","area":null,"address":"札幌市白石区北郷3条14丁目1-27","lat":43.049002,"lng":141.443357,"ratingSource":null,"hoursText":"日・月・火・水・木・金・土: 11:00〜23:00","hoursJson":"{\"0\":[[660,1380]],\"1\":[[660,1380]],\"2\":[[660,1380]],\"3\":[[660,1380]],\"4\":[[660,1380]],\"5\":[[660,1380]],\"6\":[[660,1380]]}","phone":"011-374-5329","website":"https://anan.fuji-tatsu.co.jp/shop/sapporo-kitago/","offerings":null},{"name":"杏ダイニング","category":"イタリアン・洋食","ward":"北区","area":"篠路","address":"北海道札幌市北区拓北3条2丁目3-3","lat":43.151278,"lng":141.3782,"ratingSource":"Places","hoursText":"11:00〜19:00、水曜定休","hoursJson":"{\"0\":[[660,1140]],\"1\":[[660,1140]],\"2\":[[660,960]],\"3\":[],\"4\":[[660,1140]],\"5\":[[660,1140]],\"6\":[[660,1140]]}","phone":"+81 11-557-2108","website":"https://anzdining.jimdofree.com","offerings":"冷製パスタ、ランプステーキ、牛ロースステーキ、チキンソテー、ハンバーグ"},{"name":"和食処とんでん 篠路店","category":"和食・定食","ward":"北区","area":"篠路","address":"北海道札幌市北区篠路1条1丁目2-15","lat":43.142546,"lng":141.349572,"ratingSource":null,"hoursText":"10:30〜22:00","hoursJson":"{\"0\":[[630,1320]],\"1\":[[630,1320]],\"2\":[[630,1320]],\"3\":[[630,1320]],\"4\":[[630,1320]],\"5\":[[630,1320]],\"6\":[[630,1320]]}","phone":"+81 11-774-3880","website":null,"offerings":"和食定食、鍋、寿司、そば","parking":true,"takeout":true,"childFriendly":true,"barrierFree":true,"sceneNote":"駐車場40台・テイクアウト可・子ども同伴可・入口スロープあり（公式・店舗情報）"}];
+var CATEGORIES = ["すべて","ラーメン","寿司・海鮮","ジンギスカン・焼肉","スープカレー","和食・定食","そば・うどん","中華","イタリアン・洋食","居酒屋","カフェ・スイーツ"];
+var WARDS = ["すべて","中央区","北区","篠路（北区のエリア）","東区","白石区","厚別区","豊平区","清田区","南区","西区","手稲区"];
+var TIMES = [["all","すべて"],["now","今営業中"],["lunch","ランチ"],["dinner","ディナー"],["late","深夜"]];
+var BASES = {
+  sapporo:{label:"札幌駅",lat:43.0687,lng:141.3508},
+  odori:{label:"大通",lat:43.0608,lng:141.3545},
+  susukino:{label:"すすきの",lat:43.0553,lng:141.3539},
+  shinoro:{label:"篠路駅",lat:43.1507,lng:141.3855},
+  current:{label:"現在地",lat:null,lng:null}
+};
+var PAGE_UPDATED_AT = "2026年12月12日 17:45"; // 再構築時はこのページ更新時刻を実際の更新時刻に差し替える
+var DATA_AS_OF = "2026年12月12日"; // データの正確な時刻は未確認のため日付のみ
+var DEFAULT_STATE = {cat:"すべて",time:"all",ward:"すべて",base:"sapporo",radius:0,keyword:"",sort:"distance",scene:null,favOnly:false,favorites:[]};
+var state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+function favoriteId(r){return r.name+"|"+(r.address||"");}
+function isFavorite(r){return state.favorites.indexOf(favoriteId(r))>=0;}
+
+// ---- お気に入り・検索条件の端末内保存（localStorageのみ・外部送信なし） ----
+// 現在地の座標は保存しない。「現在地」を選んだ場合は選択だけを保存し、次回改めて取得する。
+// 現在地は距離計算（haversineKm）だけに使い、通信・送信はしない。
+var SETTINGS_KEY = "zha-huang-shi-yin-shi-dian-jian-suo-gong-you-yong:settings:v1";
+var storageAvailable = true;
+function setSaveStatus(msg,isError){
+  var el=document.getElementById("saveStatus");
+  if(!el) return;
+  el.textContent=msg||"";
+  el.classList.toggle("error",!!isError);
+}
+function savedSettingsLabel(){
+  var baseLabel=(BASES[state.base]&&BASES[state.base].label)||state.base;
+  return "お気に入り"+state.favorites.length+"件／基準地点「"+baseLabel+"」／区・エリア「"+state.ward+"」／検索条件";
+}
+function saveSettings(){
+  try{
+    window.localStorage.setItem(SETTINGS_KEY,JSON.stringify(state));
+    storageAvailable=true;
+    setSaveStatus("この端末に保存済み："+savedSettingsLabel()+"（次回もこの設定で開きます）",false);
+    return true;
+  }catch(e){
+    storageAvailable=false;
+    setSaveStatus("この環境では設定を保存できませんでした。次回開くと初期状態に戻ります。プライベートモードやブラウザのサイトデータ設定をご確認ください。",true);
+    return false;
+  }
+}
+function clearSettings(){
+  try{
+    window.localStorage.removeItem(SETTINGS_KEY);
+    setSaveStatus("保存したお気に入りと検索条件を消去しました。",false);
+    return true;
+  }catch(e){
+    storageAvailable=false;
+    setSaveStatus("保存した設定を消去できませんでした。ブラウザのサイトデータを削除してください。",true);
+    return false;
+  }
+}
+function loadSettings(){
+  var raw;
+  try{
+    // 読み取りだけ成功して書き込みが失敗する環境（プライベートモード等）も検出する
+    window.localStorage.setItem(SETTINGS_KEY+":probe","1");
+    window.localStorage.removeItem(SETTINGS_KEY+":probe");
+    raw=window.localStorage.getItem(SETTINGS_KEY);
+  }catch(e){
+    storageAvailable=false;
+    return null;
+  }
+  if(raw==null) return null;
+  var data;
+  try{
+    data=JSON.parse(raw);
+  }catch(e){
+    // 壊れた保存データは捨てて初期状態へ
+    try{window.localStorage.removeItem(SETTINGS_KEY);}catch(e2){}
+    return null;
+  }
+  if(!data||typeof data!=="object"||Array.isArray(data)){
+    try{window.localStorage.removeItem(SETTINGS_KEY);}catch(e3){}
+    return null;
+  }
+  // 存在しない値は、その項目だけ初期状態へ戻す（旧形式 {base,ward} も読める）
+  var validIds={}; RESTAURANTS.forEach(function(r){validIds[favoriteId(r)]=true;});
+  var sceneIds=SCENES.map(function(sc){return sc.id;});
+  return {
+    cat:(CATEGORIES.indexOf(data.cat)>=0?data.cat:DEFAULT_STATE.cat),
+    time:(TIMES.some(function(t){return t[0]===data.time;})?data.time:DEFAULT_STATE.time),
+    ward:(WARDS.indexOf(data.ward)>=0?data.ward:DEFAULT_STATE.ward),
+    base:(Object.prototype.hasOwnProperty.call(BASES,data.base)?data.base:DEFAULT_STATE.base),
+    radius:([0,0.5,1,2,3,5,10].indexOf(data.radius)>=0?data.radius:0),
+    keyword:(typeof data.keyword==="string"?data.keyword.slice(0,100):""),
+    sort:(["distance","area","name"].indexOf(data.sort)>=0?data.sort:"distance"),
+    scene:(sceneIds.indexOf(data.scene)>=0?data.scene:null),
+    favOnly:data.favOnly===true,
+    favorites:Array.isArray(data.favorites)?data.favorites.filter(function(id,i,arr){return validIds[id]&&arr.indexOf(id)===i;}):[]
+  };
+}
+
+// ---- シーンで探す（元アプリと同じ判定） ----
+// 確認済み: 本日の営業時間、公式・店舗情報で確認した設備フラグ、確認済みランチ価格。
+// 候補: ジャンル・形式からの目安のみで、設備は未確認と明示する。
+// 駐車場・テイクアウト・ランチ価格には候補がなく、確認できない店は表示しない。
+var SCENES = [
+  {id:"now",label:"今すぐ行ける",description:"本日の営業時間で、いま営業中と確認できる店だけ。営業時間未確認の店は入りません。"},
+  {id:"solo",label:"一人飯",description:"カウンター席などが確認できた店を先に、ラーメン・そば・スープカレーなど一人で入りやすいジャンルを候補として表示します。"},
+  {id:"kids",label:"子連れ",description:"お子様メニュー・キッズ設備が確認できた店を先に、回転寿司・和食定食・焼肉など家族で入りやすいジャンルを候補として表示します。"},
+  {id:"parents",label:"高齢の親と",description:"バリアフリー・スロープ・車椅子対応が確認できた店を先に、和食・そば・寿司など親世代と行きやすいジャンルを候補として表示します。"},
+  {id:"late",label:"深夜",description:"本日23時以降まで営業する店（深夜0時を過ぎる店も含みます）。"},
+  {id:"lunch1000",label:"ランチ1,000円以下",description:"ランチメニュー・ランチセットの価格が1,000円以下と確認できた店だけ。予算帯からの推測では入れません。"},
+  {id:"takeout",label:"テイクアウト",description:"テイクアウト・お持ち帰り可と確認できた店だけ。"},
+  {id:"parking",label:"車で行きやすい",description:"駐車場ありと確認できた店だけ。雪の日でも車で行ける店選びに。"}
+];
+function todayRanges(r,day){
+  var h=hoursOf(r);
+  var ranges=(h[String(day)]||[]).slice();
+  var prev=h[String((day+6)%7)]||[];
+  for(var i=0;i<prev.length;i++){
+    if(prev[i][1]>1440) ranges.push([prev[i][0]-1440,prev[i][1]-1440]);
+  }
+  return ranges;
+}
+function formatMinute(m){
+  var wrapped=((m%1440)+1440)%1440;
+  var hh=Math.floor(wrapped/60), mm=wrapped%60;
+  return (m>=1440?"翌":"")+hh+":"+(mm<10?"0":"")+mm;
+}
+function sceneMatch(scene,r,now){
+  var note=r.sceneNote?[r.sceneNote]:[];
+  var text=r.name+" "+(r.offerings||"");
+  var ranges,i;
+  if(scene==="now"){
+    if(!r.hoursJson) return null;
+    ranges=todayRanges(r,now.day);
+    for(i=0;i<ranges.length;i++){
+      if(ranges[i][0]<=now.minutes && now.minutes<ranges[i][1])
+        return {kind:"confirmed",reasons:["本日 "+formatMinute(ranges[i][0])+"〜"+formatMinute(ranges[i][1])+" 営業中"]};
+    }
+    return null;
+  }
+  if(scene==="late"){
+    if(!r.hoursJson) return null;
+    ranges=todayRanges(r,now.day);
+    for(i=0;i<ranges.length;i++){
+      if(ranges[i][1]>=1380)
+        return {kind:"confirmed",reasons:["本日 "+formatMinute(ranges[i][1])+"まで営業"]};
+    }
+    for(i=0;i<ranges.length;i++){
+      if(ranges[i][0]<0)
+        return {kind:"confirmed",reasons:["深夜営業中（"+formatMinute(ranges[i][1])+"まで）"]};
+    }
+    return null;
+  }
+  if(scene==="solo"){
+    if(r.soloFriendly===true) return {kind:"confirmed",reasons:["一人利用の設備を確認済み"].concat(note)};
+    if(r.soloFriendly===false) return null;
+    if(["ラーメン","そば・うどん","スープカレー"].indexOf(r.category)>=0)
+      return {kind:"candidate",reasons:[r.category+"はカウンター中心の店が多いジャンル（席は未確認）"]};
+    return null;
+  }
+  if(scene==="kids"){
+    if(r.childFriendly===true) return {kind:"confirmed",reasons:["子連れ向け設備・メニューを確認済み"].concat(note)};
+    if(r.childFriendly===false) return null;
+    if(/回転寿司|回転寿し/.test(text))
+      return {kind:"candidate",reasons:["回転寿司形式（お子様メニュー・設備は未確認）"]};
+    if(["和食・定食","ジンギスカン・焼肉"].indexOf(r.category)>=0)
+      return {kind:"candidate",reasons:[r.category+"は家族で入りやすいジャンル（お子様メニュー・設備は未確認）"]};
+    return null;
+  }
+  if(scene==="parents"){
+    if(r.barrierFree===true) return {kind:"confirmed",reasons:["バリアフリー対応を確認済み"].concat(note)};
+    if(r.barrierFree===false) return null;
+    if(["和食・定食","そば・うどん","寿司・海鮮"].indexOf(r.category)>=0){
+      var reasons=[r.category+"は親世代と行きやすいジャンル（段差・座席は未確認）"];
+      if(/個室/.test(text)) reasons.unshift("個室あり（店名・情報に記載）");
+      return {kind:"candidate",reasons:reasons};
+    }
+    return null;
+  }
+  if(scene==="lunch1000"){
+    if(r.lunchPriceYen==null || r.lunchPriceYen>1000) return null;
+    return {kind:"confirmed",reasons:["ランチ"+Number(r.lunchPriceYen).toLocaleString("ja-JP")+"円（確認済み価格）"].concat(note)};
+  }
+  if(scene==="takeout"){
+    if(r.takeout!==true) return null;
+    return {kind:"confirmed",reasons:["テイクアウト可を確認済み"].concat(note)};
+  }
+  if(scene==="parking"){
+    if(r.parking!==true) return null;
+    return {kind:"confirmed",reasons:["駐車場ありを確認済み"].concat(note)};
+  }
+  return null;
+}
+function sceneById(id){
+  for(var i=0;i<SCENES.length;i++) if(SCENES[i].id===id) return SCENES[i];
+  return null;
+}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+// リンク先の表示名: 公式サイトと確認できた場合のみ「公式サイト」。
+// 現データには公式確認フラグがないため、第三者サービスはサービス名、
+// それ以外は「店舗サイト」と表示し、公式とは断定しない。
+function siteLabel(url){
+  var host="";
+  try{host=new URL(url).hostname.toLowerCase();}catch(e){return "店舗サイト";}
+  if(host==="tabelog.com"||host.endsWith(".tabelog.com")) return "食べログ";
+  if(host.endsWith("hotpepper.jp")) return "ホットペッパーグルメ";
+  if(host.endsWith("gnavi.co.jp")) return "ぐるなび";
+  if(host.endsWith("hitosara.com")) return "ヒトサラ";
+  if(host.endsWith("tablecheck.com")) return "TableCheck";
+  if(host.endsWith("demae-can.com")) return "出前館";
+  if(host.endsWith("instagram.com")) return "Instagram";
+  if(host.endsWith("facebook.com")) return "Facebook";
+  if(host==="x.com"||host.endsWith("twitter.com")) return "X";
+  if(host.endsWith("ameblo.jp")) return "Amebaブログ";
+  if(host==="blog.livedoor.jp") return "ライブドアブログ";
+  if(host.endsWith(".base.shop")) return "店舗ショップ（BASE）";
+  return "店舗サイト";
+}
+// 評価・口コミは数値を掲載せず、出典サービス名と出典へのリンクで案内する。
+function sourceHtml(r){
+  var mapsSearch="https://www.google.com/maps/search/?api=1&query="+
+    encodeURIComponent(r.name+" "+(r.address||""));
+  if(r.ratingSource==="食べログ"){
+    if(r.website && siteLabel(r.website)==="食べログ")
+      return '<span class="k">評価・口コミ</span>出典：食べログ '+
+        '<a href="'+esc(r.website)+'" target="_blank" rel="noopener noreferrer">食べログで見る</a>';
+    var tabelogSearch="https://tabelog.com/hokkaido/rstLst/?sw="+encodeURIComponent(r.name);
+    return '<span class="k">評価・口コミ</span>出典：食べログ '+
+      '<a href="'+tabelogSearch+'" target="_blank" rel="noopener noreferrer">食べログで店名を検索</a>';
+  }
+  if(r.ratingSource==="Google"||r.ratingSource==="Places"){
+    return '<span class="k">評価・口コミ</span>出典：Googleマップ '+
+      '<a href="'+mapsSearch+'" target="_blank" rel="noopener noreferrer">Googleマップで評価・口コミを見る</a>';
+  }
+  return '<span class="k">評価・口コミ</span>'+
+    '<a href="'+mapsSearch+'" target="_blank" rel="noopener noreferrer">Googleマップで評価・口コミを検索</a>';
+}
+function haversineKm(lat1,lng1,lat2,lng2){
+  var R=6371, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+
+    Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function fmtDist(km){
+  if(km==null) return "";
+  if(km<1) return Math.round(km*1000/10)*10+"m";
+  return km.toFixed(1)+"km";
+}
+function jstNow(){
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",weekday:"short",
+    hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var map={}; parts.forEach(function(p){map[p.type]=p.value;});
+  var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var hour=parseInt(map.hour,10)%24;
+  return {day:days[map.weekday], minutes:hour*60+parseInt(map.minute,10)};
+}
+function hoursOf(r){
+  try{return JSON.parse(r.hoursJson||"{}");}catch(e){return {};}
+}
+function isOpenNow(r,now){
+  var h=hoursOf(r);
+  var today=h[String(now.day)]||[];
+  for(var i=0;i<today.length;i++){
+    if(now.minutes>=today[i][0] && now.minutes<today[i][1]) return true;
+  }
+  // 前日の深夜営業（24時以降まで）が続いている場合
+  var prev=h[String((now.day+6)%7)]||[];
+  for(var j=0;j<prev.length;j++){
+    if(prev[j][1]>1440 && now.minutes+1440>=prev[j][0] && now.minutes+1440<prev[j][1]) return true;
+  }
+  return false;
+}
+function overlaps(r,day,start,end){
+  var h=hoursOf(r), today=h[String(day)]||[];
+  for(var i=0;i<today.length;i++){
+    if(today[i][0]<end && today[i][1]>start) return true;
+  }
+  return false;
+}
+function matchesTime(r,now){
+  if(state.time==="all") return true;
+  if(state.time==="now") return isOpenNow(r,now);
+  if(state.time==="lunch") return overlaps(r,now.day,11*60,14*60);
+  if(state.time==="dinner") return overlaps(r,now.day,17*60,21*60);
+  if(state.time==="late"){
+    var h=hoursOf(r), today=h[String(now.day)]||[];
+    for(var i=0;i<today.length;i++){
+      if(today[i][1]>22*60 || today[i][0]<5*60) return true;
+    }
+    return false;
+  }
+  return true;
+}
+function basePoint(){return BASES[state.base];}
+
+function render(){
+  var now=jstNow();
+  var bp=basePoint();
+  var kw=state.keyword.trim().toLowerCase();
+  var list=RESTAURANTS.filter(function(r){
+    if(state.favOnly && !isFavorite(r)) return false;
+    if(state.cat!=="すべて" && r.category!==state.cat) return false;
+    if(state.ward==="篠路（北区のエリア）"){ if(r.area!=="篠路") return false; }
+    else if(state.ward!=="すべて" && r.ward!==state.ward) return false;
+    if(!matchesTime(r,now)) return false;
+    if(kw){
+      var hay=(r.name+" "+(r.address||"")+" "+(r.offerings||"")+" "+r.category+" "+r.ward+" "+(r.area||"")).toLowerCase();
+      if(hay.indexOf(kw)===-1) return false;
+    }
+    return true;
+  }).map(function(r){
+    var d=(bp.lat!=null && r.lat!=null)?haversineKm(bp.lat,bp.lng,r.lat,r.lng):null;
+    var matches={};
+    SCENES.forEach(function(sc){matches[sc.id]=sceneMatch(sc.id,r,now);});
+    return {r:r,dist:d,open:isOpenNow(r,now),matches:matches};
+  });
+  if(state.radius>0){
+    list=list.filter(function(x){return x.dist!=null && x.dist<=state.radius;});
+  }
+  // シーン件数は他の絞り込み（区・篠路エリア・距離・今営業中など）を反映した残り件数
+  var sceneCounts={};
+  SCENES.forEach(function(sc){
+    sceneCounts[sc.id]=list.filter(function(x){return x.matches[sc.id];}).length;
+  });
+  updateScenes(sceneCounts);
+  if(state.scene){
+    list=list.filter(function(x){return x.matches[state.scene];});
+  }
+  // 並び順の根拠は距離・区エリア・店名のみ。評価による順位付けはしない。
+  var byDistance=function(a,b){
+    var da=a.dist==null?1e9:a.dist, db=b.dist==null?1e9:b.dist;
+    if(da!==db) return da-db;
+    return a.r.name.localeCompare(b.r.name,"ja");
+  };
+  var wardOrder=function(w){var i=WARDS.indexOf(w);return i<0?WARDS.length:i;};
+  var bySort=function(a,b){
+    if(state.sort==="area"){
+      var wa=wardOrder(a.r.ward), wb=wardOrder(b.r.ward);
+      if(wa!==wb) return wa-wb;
+      var aa=a.r.area||"", ab=b.r.area||"";
+      if(aa!==ab) return aa.localeCompare(ab,"ja");
+      return byDistance(a,b);
+    }
+    if(state.sort==="name") return a.r.name.localeCompare(b.r.name,"ja");
+    return byDistance(a,b);
+  };
+  list.sort(function(a,b){
+    if(state.scene){
+      var rank=function(x){return x.matches[state.scene]&&x.matches[state.scene].kind==="confirmed"?0:1;};
+      var byKind=rank(a)-rank(b);
+      if(byKind!==0) return byKind;
+    }
+    return bySort(a,b);
+  });
+
+  document.getElementById("countNum").textContent=list.length;
+  var notes={distance:bp.label+"から近い順（直線距離の目安）",
+    area:"区・エリア順（同じ区の中は"+bp.label+"から近い順）",name:"店名順"};
+  var sceneLabel=(state.favOnly?"お気に入りのみ ・ ":"")+(state.scene?sceneById(state.scene).label+" ・ ":"");
+  var favBtn=document.getElementById("favOnly");
+  favBtn.setAttribute("aria-pressed",String(state.favOnly));
+  favBtn.textContent="★ お気に入りのみ（"+state.favorites.length+"件）";
+  document.getElementById("countNote").textContent=sceneLabel+(state.scene?"確認済みを先に・":"")+(notes[state.sort]||"");
+  renderEmpty(list.length);
+
+  var html=list.map(function(x,i){
+    var r=x.r;
+    var badges='<span class="badge">'+esc(r.category)+'</span><span class="badge">'+esc(r.ward)+'</span>'+
+      (r.area?'<span class="badge area">'+esc(r.area)+'エリア</span>':'');
+    var openBadge=r.hoursText
+      ? (x.open?'<span class="open-badge open">営業中</span>':'<span class="open-badge closed">営業時間外</span>') : '';
+    var match=state.scene?x.matches[state.scene]:null;
+    var sceneHtml=match
+      ? '<div class="scene-reason '+match.kind+'">'+(match.kind==="confirmed"?"確認済み：":"候補：")+esc(match.reasons.join(" / "))+'</div>'
+      : (r.sceneNote?'<div class="row"><span class="k">設備・条件（確認済み）</span>'+esc(r.sceneNote)+'</div>':'');
+    var distHtml=x.dist!=null
+      ? '<div class="row"><span class="k">距離</span>'+esc(bp.label)+'から約'+fmtDist(x.dist)+'</div>' : '';
+    var phoneHtml=r.phone
+      ? '<a href="tel:'+esc(String(r.phone).replace(/[^+0-9]/g,""))+'">電話 '+esc(r.phone)+'</a>' : '';
+    var webHtml=r.website
+      ? '<a href="'+esc(r.website)+'" target="_blank" rel="noopener noreferrer">'+esc(siteLabel(r.website))+'</a>' : '';
+    var mapUrl="https://www.google.com/maps/search/?api=1&query="+r.lat+","+r.lng;
+    var fav=isFavorite(r);
+    return '<article class="card">'+
+      '<div class="card-top"><h3>'+esc(r.name)+'</h3>'+
+      '<button type="button" class="fav-btn" data-fav="'+esc(favoriteId(r))+'" aria-pressed="'+fav+'" aria-label="'+esc(r.name)+(fav?'をお気に入りから外す':'をお気に入りに追加')+'" title="お気に入り">'+(fav?'★':'☆')+'</button></div>'+
+      '<div class="badges">'+badges+'</div>'+
+      '<div class="source-row">'+sourceHtml(r)+'</div>'+sceneHtml+
+      (r.hoursText?'<div class="row"><span class="k">営業時間</span>'+esc(r.hoursText)+openBadge+'</div>':'')+
+      '<div class="row"><span class="k">住所</span>'+esc(r.address||"")+'</div>'+
+      distHtml+
+      (r.offerings?'<div class="offerings">'+esc(r.offerings)+'</div>':'')+
+      '<div class="actions"><a class="primary" href="'+mapUrl+'" target="_blank" rel="noopener noreferrer">地図で見る</a>'+
+      phoneHtml+webHtml+'</div>'+
+    '</article>';
+  }).join("");
+  document.getElementById("cards").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-fav");
+      var i=state.favorites.indexOf(id);
+      if(i>=0) state.favorites.splice(i,1); else state.favorites.push(id);
+      saveSettings(); render();
+    });
+  });
+}
+
+function buildScenes(){
+  var wrap=document.getElementById("sceneGrid");
+  wrap.innerHTML=SCENES.map(function(sc){
+    return '<button type="button" class="scene-btn" data-scene="'+sc.id+'" aria-pressed="false" aria-label="'+esc(sc.label)+'">'+
+      '<span class="s-label">'+esc(sc.label)+'</span><span class="s-count" data-count="'+sc.id+'">–件</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(wrap.querySelectorAll(".scene-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-scene");
+      state.scene=(state.scene===id)?null:id;
+      saveSettings(); render();
+    });
+  });
+  document.getElementById("sceneClear").addEventListener("click",function(){
+    state.scene=null; saveSettings(); render();
+  });
+}
+function updateScenes(counts){
+  SCENES.forEach(function(sc){
+    var btn=document.querySelector('.scene-btn[data-scene="'+sc.id+'"]');
+    if(!btn) return;
+    btn.setAttribute("aria-pressed",String(state.scene===sc.id));
+    btn.setAttribute("aria-label",sc.label+" "+counts[sc.id]+"件");
+    var c=btn.querySelector("[data-count]");
+    if(c) c.textContent=counts[sc.id]+"件";
+  });
+  var active=document.getElementById("sceneActive");
+  var sc=state.scene?sceneById(state.scene):null;
+  if(sc){
+    document.getElementById("sceneActiveLabel").textContent=sc.label;
+    document.getElementById("sceneActiveDesc").textContent=" — "+sc.description;
+    active.classList.add("show");
+  }else{
+    active.classList.remove("show");
+  }
+}
+function renderEmpty(n){
+  var box=document.getElementById("empty");
+  box.hidden=n>0;
+  if(n>0){box.innerHTML="";return;}
+  var msg;
+  if(state.favOnly && state.favorites.length===0)
+    msg="お気に入りはまだありません。各店カードの☆を押すと、この端末内に保存されます。";
+  else if(state.scene==="parking"||state.scene==="takeout"||state.scene==="lunch1000")
+    msg="このシーンは確認済みの情報がある店だけを表示します。エリアや他の条件をゆるめると見つかることがあります。";
+  else if(state.scene==="now"||state.scene==="late")
+    msg="本日の営業時間で確認できる店が、条件の中にありませんでした。時間帯やエリアをゆるめてみてください。";
+  else
+    msg="条件に合う店がありませんでした。絞り込みをゆるめてみてください。";
+  var btns="";
+  if(state.favOnly) btns+='<button type="button" data-relax="favOnly">お気に入りのみを解除</button>';
+  if(state.scene) btns+='<button type="button" data-relax="scene">シーンを解除</button>';
+  if(state.ward!=="すべて") btns+='<button type="button" data-relax="ward">エリアを札幌市全体に広げる</button>';
+  if(state.time!=="all") btns+='<button type="button" data-relax="time">'+(state.time==="now"?"「今営業中」を外す":"時間帯をすべてにする")+'</button>';
+  if(state.radius>0) btns+='<button type="button" data-relax="radius">距離指定を外す</button>';
+  if(state.cat!=="すべて") btns+='<button type="button" data-relax="cat">カテゴリーをすべてにする</button>';
+  if(state.keyword.trim()) btns+='<button type="button" data-relax="keyword">キーワードを消す</button>';
+  btns+='<button type="button" data-relax="reset">条件をリセット</button>';
+  box.innerHTML="<div>"+esc(msg)+'</div><div class="relax">'+btns+"</div>";
+  Array.prototype.forEach.call(box.querySelectorAll("[data-relax]"),function(btn){
+    btn.addEventListener("click",function(){
+      var k=btn.getAttribute("data-relax");
+      if(k==="favOnly") state.favOnly=false;
+      else if(k==="scene") state.scene=null;
+      else if(k==="ward"){state.ward="すべて";document.getElementById("ward").value="すべて";saveSettings();}
+      else if(k==="time"){state.time="all";buildTimes();}
+      else if(k==="radius"){state.radius=0;document.getElementById("radius").value="0";}
+      else if(k==="cat"){state.cat="すべて";buildChips();}
+      else if(k==="keyword"){state.keyword="";document.getElementById("keyword").value="";}
+        else if(k==="reset"){document.getElementById("reset").click();return;}
+      saveSettings(); render();
+    });
+  });
+}
+function buildChips(){
+  var wrap=document.getElementById("catChips");
+  wrap.innerHTML=CATEGORIES.map(function(c){
+    var n=c==="すべて"?RESTAURANTS.length:RESTAURANTS.filter(function(r){return r.category===c;}).length;
+    return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+
+      esc(c)+' '+n+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(wrap.querySelectorAll(".chip"),function(btn){
+    btn.addEventListener("click",function(){
+      state.cat=btn.getAttribute("data-cat"); saveSettings(); buildChips(); render();
+    });
+  });
+}
+function buildTimes(){
+  var wrap=document.getElementById("timeSeg");
+  wrap.innerHTML=TIMES.map(function(t){
+    return '<button type="button" data-time="'+t[0]+'" aria-pressed="'+(state.time===t[0])+'">'+t[1]+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(wrap.querySelectorAll("button"),function(btn){
+    btn.addEventListener("click",function(){
+      state.time=btn.getAttribute("data-time"); saveSettings(); buildTimes(); render();
+    });
+  });
+}
+function showNotice(msg){
+  var n=document.getElementById("notice");
+  if(msg){n.textContent=msg;n.classList.add("show");}
+  else{n.textContent="";n.classList.remove("show");}
+}
+function requestCurrentLocation(){
+  if(!navigator.geolocation){
+    showNotice("この端末では現在地を取得できないため、札幌駅を基準に表示しています。");
+    state.base="sapporo"; document.getElementById("base").value="sapporo"; saveSettings(); render(); return;
+  }
+  showNotice("現在地を取得しています…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    BASES.current.lat=pos.coords.latitude; BASES.current.lng=pos.coords.longitude;
+    showNotice(""); render();
+  },function(){
+    showNotice("現在地を取得できませんでした。位置情報の許可を確認してください。札幌駅を基準に表示しています。");
+    state.base="sapporo"; document.getElementById("base").value="sapporo"; saveSettings(); render();
+  },{timeout:10000});
+}
+
+var wardSel=document.getElementById("ward");
+wardSel.innerHTML=WARDS.map(function(w){
+  var n;
+  if(w==="すべて") n=RESTAURANTS.length;
+  else if(w==="篠路（北区のエリア）") n=RESTAURANTS.filter(function(r){return r.area==="篠路";}).length;
+  else n=RESTAURANTS.filter(function(r){return r.ward===w;}).length;
+  return '<option value="'+esc(w)+'">'+esc(w)+'（'+n+'件）</option>';
+}).join("");
+wardSel.addEventListener("change",function(){
+  state.ward=wardSel.value;
+  if(state.ward==="篠路（北区のエリア）" && state.base!=="current"){
+    state.base="shinoro"; document.getElementById("base").value="shinoro";
+  }
+  saveSettings();
+  render();
+});
+document.getElementById("keyword").addEventListener("input",function(e){
+  state.keyword=e.target.value; saveSettings(); render();
+});
+document.getElementById("base").addEventListener("change",function(e){
+  state.base=e.target.value;
+  saveSettings();
+  if(state.base==="current" && BASES.current.lat==null) requestCurrentLocation();
+  else {showNotice(""); render();}
+});
+document.getElementById("radius").addEventListener("change",function(e){
+  state.radius=parseFloat(e.target.value)||0; saveSettings(); render();
+});
+document.getElementById("sort").addEventListener("change",function(e){
+  state.sort=e.target.value; saveSettings(); render();
+});
+document.getElementById("favOnly").addEventListener("click",function(){
+  state.favOnly=!state.favOnly; saveSettings(); render();
+});
+function applyStateToControls(){
+  document.getElementById("keyword").value=state.keyword;
+  wardSel.value=state.ward;
+  document.getElementById("base").value=state.base;
+  document.getElementById("radius").value=String(state.radius);
+  document.getElementById("sort").value=state.sort;
+  buildChips(); buildTimes();
+}
+document.getElementById("reset").addEventListener("click",function(){
+  var favorites=state.favorites.slice();
+  state=JSON.parse(JSON.stringify(DEFAULT_STATE));
+  state.favorites=favorites; // 条件リセットではお気に入りは消さない
+  applyStateToControls(); saveSettings();
+  showNotice(""); render();
+});
+var clearArmed=false, clearTimer=null;
+document.getElementById("clearSaved").addEventListener("click",function(){
+  var btn=this;
+  if(!clearArmed){
+    clearArmed=true; btn.textContent="もう一度押すと保存データを消去します";
+    clearTimer=setTimeout(function(){clearArmed=false;btn.textContent="保存データを消去";},5000);
+    return;
+  }
+  clearTimeout(clearTimer); clearArmed=false; btn.textContent="保存データを消去";
+  state=JSON.parse(JSON.stringify(DEFAULT_STATE));
+  applyStateToControls(); clearSettings();
+  showNotice(""); render();
+});
+
+document.getElementById("metaTotal").textContent="掲載 "+RESTAURANTS.length+"件";
+var restoredSettings=loadSettings();
+if(restoredSettings){
+  state=restoredSettings;
+  applyStateToControls();
+  setSaveStatus("この端末に保存済み："+savedSettingsLabel()+"（前回の設定を復元しました）",false);
+}else if(!storageAvailable){
+  setSaveStatus("この環境では設定を保存できません。お気に入りや検索条件を選んでも、次回開くと初期状態に戻ります。プライベートモードやブラウザのサイトデータ設定をご確認ください。",true);
+}
+buildScenes(); buildChips(); buildTimes(); render();
+if(state.base==="current" && BASES.current.lat==null) requestCurrentLocation();
+setInterval(render,60000);
+</script>
+</body>
+</html>

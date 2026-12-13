@@ -1,9 +1,1321 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>おでかけ</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　おでかけ</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/zha-huang-ren-qi-supotutoyi-lan-xixm6xnxcxrbnxg8xk/Ov4jWe7deMd5plS_qk_8YzpYekNbsoJXh7w3NjQ9l10?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<meta name="page-updated" content="2026-12-12T20:44+09:00">
+<meta name="data-as-of" content="2026-12-12">
+<link rel="icon" href="data:,">
+<title>札幌人気スポット一覧</title>
+<style>
+  button, input { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eff8f6; --surface:#ffffff; --surface2:#e1f1ed;
+    --ink:#12312d; --muted:#4c6a64; --line:#c9e4dd;
+    --navy:#0a6e64; --navy-ink:#ffffff;
+    --accent:#d9530d; --accent-ink:#ffffff;
+    --friends:#d95d1e; --couple:#c93a68; --married:#6d4fa1; --family:#a96f06;
+    --shadow:0 10px 28px rgba(10,110,100,.15);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#06201d; --surface:#0c2c28; --surface2:#133a35;
+      --ink:#e8f6f2; --muted:#a3c6be; --line:#1f4a44;
+      --navy:#34d3be; --navy-ink:#052e2a;
+      --accent:#fb923c; --accent-ink:#331a05;
+      --friends:#ff9a5c; --couple:#ff8fb2; --married:#c4a6e8; --family:#f2c14e;
+      --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;
+    line-height:1.65; -webkit-text-size-adjust:100%;
+  }
+  h1,h2,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+  img{display:block; max-width:100%}
+  a{color:var(--navy)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; min-height:min(62vh,560px); display:flex; align-items:flex-end; overflow:hidden; background:#084f47}
+  .hero::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(4,51,46,.18) 0%, rgba(4,51,46,.05) 38%, rgba(4,51,46,.80) 100%)}
+  .hero-inner{position:relative; z-index:1; width:min(1120px,100%); margin:0 auto; padding:56px 20px 30px; color:#fff}
+  .hero .place{font-size:.85rem; letter-spacing:.35em; margin:0 0 6px; opacity:.92}
+  .hero h1{font-size:clamp(2rem,6.5vw,3.6rem); line-height:1.18; margin:0 0 10px; font-weight:700; text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero p.lead{margin:0; max-width:38em; font-size:clamp(.95rem,2.6vw,1.08rem); text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .hero-stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45);
+    backdrop-filter:blur(6px); border-radius:999px; padding:5px 14px; font-size:.85rem; font-weight:600}
+  .hero-stats span:first-child{background:#d9530d; border-color:#d9530d}
+  .city-badge{display:inline-block; vertical-align:middle; margin-left:12px; letter-spacing:.18em;
+    background:#d9530d; color:#fff; border-radius:999px; padding:3px 14px 3px 16px;
+    font-size:.8rem; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.3)}
+
+  .hero .updated-line{margin:14px 0 0; font-size:.86rem; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .wrap{width:min(1120px,100%); margin:0 auto; padding:0 16px 56px}
+
+  /* ---------- Filter ---------- */
+  .filterbar{
+    position:sticky; top:0; z-index:20; margin:0 -16px; padding:14px 16px 12px;
+    background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .filterbar .q{margin:0 0 10px; font-weight:700; font-size:1rem}
+  .cats{display:flex; flex-wrap:wrap; gap:8px}
+  .cat-btn{
+    display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; font-size:.95rem;
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .cat-btn svg{width:19px; height:19px; flex:none}
+  .cat-btn .n{font-size:.78rem; font-weight:700; background:var(--surface2); color:var(--muted);
+    border-radius:999px; padding:1px 8px}
+  .cat-btn[data-cat="friends"]{--c:var(--friends)} .cat-btn[data-cat="couple"]{--c:var(--couple)}
+  .cat-btn[data-cat="married"]{--c:var(--married)} .cat-btn[data-cat="family"]{--c:var(--family)}
+  .cat-btn[data-cat="all"]{--c:var(--navy)}
+  .cat-btn svg{color:var(--c)}
+  .cat-btn[aria-pressed="true"]{background:var(--c); border-color:var(--c); color:#fff}
+  .cat-btn[aria-pressed="true"] svg{color:#fff}
+  .cat-btn[aria-pressed="true"] .n{background:rgba(255,255,255,.28); color:#fff}
+  @media (prefers-color-scheme: dark){
+    .cat-btn[aria-pressed="true"]{color:#10181f}
+    .cat-btn[aria-pressed="true"] svg{color:#10181f}
+    .cat-btn[aria-pressed="true"] .n{background:rgba(0,0,0,.18); color:#10181f}
+    .cat-btn[data-cat="all"][aria-pressed="true"]{color:#052e2a}
+  }
+  .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center}
+  .search{flex:1 1 200px; position:relative}
+  .search input{
+    width:100%; font:inherit; font-size:.95rem; color:var(--ink);
+    background:var(--surface); border:2px solid var(--line); border-radius:999px; padding:8px 16px 8px 40px;
+  }
+  .search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted); pointer-events:none}
+  .rain-btn{
+    display:inline-flex; align-items:center; gap:7px; cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 16px;
+  }
+  .rain-btn svg{width:17px; height:17px; color:var(--navy)}
+  .rain-btn[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:var(--navy-ink)}
+  .rain-btn[aria-pressed="true"] svg{color:var(--navy-ink)}
+
+  /* ---------- Course panel ---------- */
+  .course{
+    margin-top:22px; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow);
+  }
+  .course h2{margin:0 0 4px; font-size:1.3rem}
+  .course .intro{margin:0 0 16px; color:var(--muted); font-size:.94rem}
+  .steps{display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:0; padding:0; list-style:none}
+  .steps li{
+    flex:1 1 150px; background:var(--surface2); border-radius:12px; padding:12px 14px; position:relative;
+  }
+  .steps li + li{margin-left:26px}
+  .steps li + li::before{
+    content:"›"; position:absolute; left:-21px; top:50%; transform:translateY(-50%);
+    font-size:1.5rem; font-weight:700; color:var(--muted);
+  }
+  .steps .when{display:block; font-size:.75rem; font-weight:700; letter-spacing:.08em; color:var(--navy)}
+  .steps .what{display:block; font-weight:700; margin-top:2px}
+  .steps .note{display:block; font-size:.82rem; color:var(--muted); margin-top:2px; line-height:1.5}
+  @media (max-width:640px){
+    .steps{flex-direction:column}
+    .steps li + li{margin-left:0; margin-top:24px}
+    .steps li + li::before{left:22px; top:-22px; transform:rotate(90deg)}
+  }
+
+  /* ---------- Grid / cards ---------- */
+  .countline{margin:26px 2px 12px; color:var(--muted); font-size:.92rem}
+  .countline strong{color:var(--ink); font-size:1.05rem}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:20px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .card[hidden]{display:none}
+  .card .ph{position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--surface2)}
+  .card .ph img{width:100%; height:100%; object-fit:cover}
+  .badges{position:absolute; top:10px; left:10px; display:flex; flex-wrap:wrap; gap:6px}
+  .badge{
+    font-size:.75rem; font-weight:700; color:#fff; border-radius:999px; padding:3px 11px;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  .badge.friends{background:#d95d1e}.badge.couple{background:#c93a68}
+  .badge.married{background:#6d4fa1}.badge.family{background:#a96f06}
+  .card .body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .card h3{margin:0; font-size:1.18rem; line-height:1.4}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.82rem; color:var(--muted); margin:0; padding:0; list-style:none}
+  .meta li{display:inline-flex; align-items:center; gap:5px}
+  .meta svg{width:14px; height:14px; flex:none}
+  .card p.desc{margin:0; font-size:.93rem}
+  .reason{
+    margin:2px 0 0; background:var(--surface2); border-radius:12px; padding:10px 13px; font-size:.88rem;
+  }
+  .reason b{display:block; font-size:.75rem; letter-spacing:.06em; color:var(--navy); margin-bottom:2px}
+  .access{margin:auto 0 0; padding-top:6px; font-size:.85rem; color:var(--muted);
+    display:flex; gap:6px; align-items:flex-start}
+  .access svg{width:15px; height:15px; flex:none; margin-top:4px; color:var(--navy)}
+  .empty{
+    display:none; text-align:center; padding:48px 20px; background:var(--surface);
+    border:1px dashed var(--line); border-radius:var(--radius); color:var(--muted);
+  }
+  .empty.show{display:block}
+  .empty button{
+    margin-top:12px; font:inherit; font-weight:700; cursor:pointer; border-radius:999px;
+    border:2px solid var(--navy); background:transparent; color:var(--navy); padding:8px 22px;
+  }
+
+  /* ---------- Seasonal ---------- */
+  .seasonrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center}
+  .seasonrow .lab{font-weight:700; font-size:.9rem; color:var(--muted)}
+  .season-btn{
+    cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:6px 15px; transition:border-color .15s, background .15s, color .15s;
+  }
+  .season-btn .n{font-size:.75rem; background:var(--surface2); color:var(--muted); border-radius:999px; padding:1px 7px; margin-left:5px}
+  .season-btn[data-season="spring"]{--c:#c2547a} .season-btn[data-season="summer"]{--c:#1a7a8c}
+  .season-btn[data-season="autumn"]{--c:#b85c14} .season-btn[data-season="winter"]{--c:#2b5ea7}
+  .season-btn[data-season="all"],.season-btn[data-season="year"]{--c:var(--navy)}
+  .season-btn[aria-pressed="true"]{background:var(--c); border-color:var(--c); color:#fff}
+  .season-btn[aria-pressed="true"] .n{background:rgba(255,255,255,.28); color:#fff}
+  @media (prefers-color-scheme: dark){
+    .season-btn[data-season="spring"]{--c:#ff9ec0} .season-btn[data-season="summer"]{--c:#5fd3e6}
+    .season-btn[data-season="autumn"]{--c:#ffb27a} .season-btn[data-season="winter"]{--c:#9cc4ff}
+    .season-btn[aria-pressed="true"]{color:#10181f}
+    .season-btn[aria-pressed="true"] .n{background:rgba(0,0,0,.18); color:#10181f}
+  }
+  .cal{margin-top:22px}
+  .cal h2{margin:0 0 4px; font-size:1.3rem}
+  .cal .intro{margin:0 0 14px; color:var(--muted); font-size:.94rem}
+  .cal-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  @media (max-width:760px){ .cal-grid{grid-template-columns:repeat(2,1fr)} }
+  .cal-card{
+    text-align:left; cursor:pointer; font:inherit; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-top:6px solid var(--c);
+    border-radius:14px; padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .cal-card[data-season-jump="spring"]{--c:#e58bb0} .cal-card[data-season-jump="summer"]{--c:#2fa3b8}
+  .cal-card[data-season-jump="autumn"]{--c:#d97c2e} .cal-card[data-season-jump="winter"]{--c:#5b8fd6}
+  .cal-card .sname{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; font-size:1.35rem; font-weight:700}
+  .cal-card .months{color:var(--muted); font-size:.82rem; font-weight:700; margin-left:6px}
+  .cal-card .now{display:none; background:var(--c); color:#fff; font-size:.72rem; font-weight:700; border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle}
+  .cal-card.is-now .now{display:inline-block}
+  .cal-card ul{margin:8px 0 0; padding:0; list-style:none; font-size:.88rem; line-height:1.55}
+  .cal-card li{padding:2px 0}
+  .cal-card .go{display:block; margin-top:10px; font-size:.82rem; font-weight:700; color:var(--navy)}
+  .divider{grid-column:1/-1; margin:14px 0 -4px}
+  .divider h2{margin:0; font-size:1.45rem}
+  .divider p{margin:4px 0 0; color:var(--muted); font-size:.94rem}
+  .badge.seasonal{background:#d9530d; outline:2px solid rgba(255,255,255,.85)}
+  .badge.year-round{background:#0a6e64; outline:2px solid rgba(255,255,255,.85)}
+  .divider[hidden]{display:none}
+  .meta li.period{color:var(--navy); font-weight:700}
+
+
+  /* ---------- Photo-free placeholders (rights-unconfirmed photos removed) ---------- */
+  .hero{background:linear-gradient(150deg,#07332e 0%,#0a6e64 52%,#12806f 78%,#d9530d 135%)}
+  .hero-art{position:absolute; inset:0; width:100%; height:100%}
+  .basis{margin:22px 0 4px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; box-shadow:var(--shadow)}
+  .basis h2{margin:0 0 6px; font-size:1.08rem}
+  .basis p{margin:0; font-size:.92rem; color:var(--muted)}
+  .basis p + p{margin-top:6px}
+  .card .ph{display:flex; align-items:center; justify-content:center}
+  .card .ph::before{content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 82% 18%, rgba(255,255,255,.34) 0 34px, transparent 35px),
+               radial-gradient(circle at 12% 88%, rgba(255,255,255,.20) 0 52px, transparent 53px),
+               radial-gradient(circle at 68% 92%, rgba(255,255,255,.14) 0 22px, transparent 23px)}
+  .card .ph::after{content:""; position:absolute; left:0; right:0; bottom:0; height:34%;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,.18))}
+  .ph-icon{position:relative; z-index:1; width:84px; height:84px; color:rgba(255,255,255,.95);
+    filter:drop-shadow(0 4px 14px rgba(0,0,0,.28))}
+  .badges{z-index:2}
+  .ph-teal{background:linear-gradient(140deg,#0a6e64,#17a08c)}
+  .ph-indigo{background:linear-gradient(140deg,#27356e,#4a5fb5)}
+  .ph-blue{background:linear-gradient(140deg,#0f5e8c,#1a9bb8)}
+  .ph-pink{background:linear-gradient(140deg,#b03a63,#e06a92)}
+  .ph-green{background:linear-gradient(140deg,#3d7a2e,#6fae4e)}
+  .ph-amber{background:linear-gradient(140deg,#a96f06,#d99a1f)}
+  .ph-purple{background:linear-gradient(140deg,#5b3f8f,#8663c4)}
+  .ph-red{background:linear-gradient(140deg,#9c3a2e,#c65a3a)}
+  .ph-orange{background:linear-gradient(140deg,#b85c14,#e08a2e)}
+  .ph-cyan{background:linear-gradient(140deg,#14707e,#22a3ad)}
+  .ph-rose{background:linear-gradient(140deg,#c2547a,#e58bb0)}
+  .ph-night{background:linear-gradient(140deg,#1d2a52,#3d4f8f)}
+  .official{margin:10px 0 0; padding-top:12px; border-top:1px dashed var(--line);
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:.85rem}
+  .official a{display:inline-flex; align-items:center; gap:5px; font-weight:700; text-decoration:none;
+    border:2px solid var(--navy); border-radius:999px; padding:5px 14px; min-height:2.25rem}
+  .official a:hover,.official a:focus-visible{background:var(--navy); color:var(--navy-ink)}
+  .official span{color:var(--muted)}
+  .common-footer{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
+  .common-footer p{margin:4px 0}
+  .common-footer .updated-line{color:var(--ink); font-weight:700}
+  .w-photo{background:linear-gradient(150deg,#27356e,#4a5fb5)}
+  #widget[data-season="spring"] .w-photo{background:linear-gradient(150deg,#b03a63,#e58bb0)}
+  #widget[data-season="summer"] .w-photo{background:linear-gradient(150deg,#0f5e8c,#22a3ad)}
+  #widget[data-season="autumn"] .w-photo{background:linear-gradient(150deg,#9c4a14,#d97c2e)}
+  #widget[data-season="winter"] .w-photo{background:linear-gradient(150deg,#1d2a52,#4a5fb5)}
+  .w-photo .w-art{position:absolute; inset:0; width:100%; height:100%; opacity:.5}
+
+  footer{margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem}
+  footer ul{margin:6px 0 0; padding-left:1.2em}
+  footer li{margin:3px 0}
+  footer a{padding:2px 0}
+
+  /* ---------- Home-screen widget ---------- */
+  #widget{display:none}
+  html[data-hatch-view="widget"] body{height:100dvh; overflow:hidden}
+  html[data-hatch-view="widget"] .hero,
+  html[data-hatch-view="widget"] .wrap{display:none}
+  html[data-hatch-view="widget"] #widget{
+    display:flex; width:100%; height:100dvh; overflow:hidden; color:var(--ink);
+  }
+  #widget[data-season="spring"]{--w-accent:#c2547a}
+  #widget[data-season="summer"]{--w-accent:#1a7a8c}
+  #widget[data-season="autumn"]{--w-accent:#b85c14}
+  #widget[data-season="winter"]{--w-accent:#2b5ea7}
+  @media (prefers-color-scheme: dark){
+    #widget[data-season="spring"]{--w-accent:#ff9ec0}
+    #widget[data-season="summer"]{--w-accent:#5fd3e6}
+    #widget[data-season="autumn"]{--w-accent:#ffb27a}
+    #widget[data-season="winter"]{--w-accent:#9cc4ff}
+  }
+  .w-photo{position:relative; flex:none; overflow:hidden}
+  .w-photo::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 42%, rgba(4,51,46,.68) 100%)}
+  .w-photo-text{position:absolute; left:24px; right:16px; bottom:16px; z-index:1; color:#fff}
+  .w-place{margin:0; font-size:11px; line-height:13px; letter-spacing:.3em; font-weight:700; opacity:.92}
+  .w-title{margin:2px 0 0; font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    font-size:30px; line-height:34px; font-weight:700; text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .w-sub{margin:2px 0 0; font-size:13px; line-height:18px; text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .w-body{flex:1; min-width:0; display:flex; flex-direction:column}
+  .w-title-small{display:none}
+  .w-head{margin:0; font-size:12px; line-height:16px; font-weight:700; color:var(--navy)}
+  .w-list{margin:2px 0 0; padding:0; list-style:none}
+  .w-list li{display:flex; flex-wrap:wrap; align-items:center; column-gap:8px; padding:4px 0; border-bottom:1px solid var(--line)}
+  .w-list li:last-child{border-bottom:none}
+  .w-name{flex:1 1 100%; min-width:0; font-size:14px; line-height:18px; font-weight:700;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .w-period{flex:1; min-width:0; font-size:12px; line-height:15px; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .w-pill{flex:none; font-size:11px; line-height:13px; font-weight:700; border-radius:999px; padding:3px 9px;
+    color:var(--w-accent); background:color-mix(in srgb, var(--w-accent) 14%, transparent)}
+  .w-pill.now{color:var(--accent-ink); background:var(--accent)}
+  .w-list li.ended{opacity:.55}
+  .w-list li.ended .w-pill{color:var(--muted); background:var(--surface2)}
+  .w-more{display:none; margin:6px 0 0; font-size:12px; line-height:16px; color:var(--muted)}
+  .w-cats{display:none; margin:auto 0 0; padding:6px 0 0; list-style:none; flex-wrap:wrap; gap:6px 14px}
+  .w-cats li{display:inline-flex; align-items:center; gap:6px; font-size:13px; line-height:18px; font-weight:700}
+  .w-cats .dot{width:9px; height:9px; border-radius:50%; flex:none}
+  .w-cats .n{color:var(--muted); font-weight:600}
+
+  /* small / watch: text only, one event */
+  html[data-hatch-size="small"] #widget,
+  html[data-hatch-size="watch"] #widget,
+  html[data-hatch-size="watch_round"] #widget{flex-direction:column}
+  html[data-hatch-size="small"] .w-photo,
+  html[data-hatch-size="watch"] .w-photo,
+  html[data-hatch-size="watch_round"] .w-photo{display:none}
+  html[data-hatch-size="small"] .w-body{padding:16px 24px 12px}
+  html[data-hatch-size="small"] .w-title-small .w-place{display:none}
+  html[data-hatch-size="small"] .w-pill{display:none}
+  html[data-hatch-size="small"] .w-more{margin-top:auto}
+  html[data-hatch-size="small"] .w-title-small,
+  html[data-hatch-size="watch"] .w-title-small,
+  html[data-hatch-size="watch_round"] .w-title-small{display:block}
+  .w-title-small .w-place{color:var(--w-accent); opacity:1}
+  .w-title-small .w-title{text-shadow:none}
+  .w-title-small .w-sub{color:var(--muted); text-shadow:none}
+  html[data-hatch-size="small"] .w-head,
+  html[data-hatch-size="watch"] .w-head,
+  html[data-hatch-size="watch_round"] .w-head{display:none}
+  html[data-hatch-size="small"] .w-list,
+  html[data-hatch-size="watch"] .w-list,
+  html[data-hatch-size="watch_round"] .w-list{margin-top:10px}
+  html[data-hatch-size="small"] .w-list li:nth-child(n+2),
+  html[data-hatch-size="watch"] .w-list li:nth-child(n+2),
+  html[data-hatch-size="watch_round"] .w-list li:nth-child(n+2){display:none}
+  html[data-hatch-size="small"] .w-list li,
+  html[data-hatch-size="watch"] .w-list li,
+  html[data-hatch-size="watch_round"] .w-list li{border-bottom:none; padding:0}
+  html[data-hatch-size="small"] .w-name{font-size:16px; line-height:20px; white-space:normal}
+  html[data-hatch-size="watch"] .w-name,
+  html[data-hatch-size="watch_round"] .w-name{font-size:15px; line-height:20px; white-space:normal; text-align:center}
+  html[data-hatch-size="small"] .w-more{display:block}
+
+  /* watch: centered, kept inside the circle */
+  html[data-hatch-size="watch"] .w-body,
+  html[data-hatch-size="watch_round"] .w-body{padding:24px 26px; justify-content:center; text-align:center}
+  html[data-hatch-size="watch"] .w-title,
+  html[data-hatch-size="watch_round"] .w-title{font-size:26px; line-height:30px}
+  html[data-hatch-size="watch"] .w-list li,
+  html[data-hatch-size="watch_round"] .w-list li{justify-content:center}
+  html[data-hatch-size="watch"] .w-title-small .w-place,
+  html[data-hatch-size="watch_round"] .w-title-small .w-place,
+  html[data-hatch-size="watch"] .w-title-small .w-sub,
+  html[data-hatch-size="watch_round"] .w-title-small .w-sub{display:none}
+  html[data-hatch-size="watch"] .w-period,
+  html[data-hatch-size="watch_round"] .w-period{flex:none; text-align:center}
+  html[data-hatch-size="watch"] .w-pill,
+  html[data-hatch-size="watch_round"] .w-pill{display:none}
+
+  /* medium: photo at the left edge, three events */
+  html[data-hatch-size="medium"] #widget{flex-direction:row}
+  html[data-hatch-size="medium"] .w-photo{width:38%}
+  html[data-hatch-size="medium"] .w-body{padding:14px 24px 10px 16px}
+  html[data-hatch-size="medium"] .w-title{font-size:24px; line-height:28px}
+  html[data-hatch-size="medium"] .w-list li:nth-child(n+4){display:none}
+
+  /* large: photo on top, all events plus category counts */
+  html[data-hatch-size="large"] #widget{flex-direction:column}
+  html[data-hatch-size="large"] .w-photo{height:26%}
+  html[data-hatch-size="large"] .w-title{font-size:34px; line-height:38px}
+  html[data-hatch-size="large"] .w-body{padding:12px 24px}
+  html[data-hatch-size="large"] .w-cats{display:grid; grid-template-columns:1fr 1fr; gap:4px 16px}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+
+<section id="widget" data-season="winter" aria-label="今の季節の札幌">
+  <div class="w-photo">
+    <svg class="w-art" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g fill="rgba(255,255,255,.7)"><circle cx="50" cy="60" r="3"/><circle cx="150" cy="40" r="2.4"/><circle cx="260" cy="80" r="3"/><circle cx="320" cy="45" r="2.2"/><circle cx="90" cy="150" r="2"/><circle cx="300" cy="170" r="2.4"/></g>
+      <g stroke="rgba(255,255,255,.85)" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M180 70v110M132 98l96 54M228 98l-96 54M180 70l-16 18M180 70l16 18M180 180l-16-18M180 180l16-18"/>
+      </g>
+    </svg>
+    <div class="w-photo-text">
+      <p class="w-place">SAPPORO</p>
+      <p class="w-title" id="wTitle">札幌・冬</p>
+      <p class="w-sub" id="wSub">雪と光の季節</p>
+    </div>
+  </div>
+  <div class="w-body">
+    <div class="w-title-small">
+      <p class="w-place">SAPPORO</p>
+      <p class="w-title" id="wTitleSmall">札幌・冬</p>
+      <p class="w-sub" id="wSubSmall">雪と光の季節</p>
+    </div>
+    <p class="w-head" id="wHead">冬限定イベント</p>
+    <ul class="w-list" id="wList">
+      <li><span class="w-name">ホワイトイルミネーション</span><span class="w-period">11/20〜3/14</span></li>
+      <li><span class="w-name">ファクトリーのツリー</span><span class="w-period">11/3〜12/25</span></li>
+      <li><span class="w-name">定山渓・雪灯路</span><span class="w-period">1/20〜2/28</span></li>
+      <li><span class="w-name">さっぽろ雪まつり</span><span class="w-period">2/4〜2/11</span></li>
+    </ul>
+    <p class="w-more" id="wMore"></p>
+    <ul class="w-cats" aria-label="カテゴリー別スポット数">
+      <li><span class="dot" style="background:var(--friends)"></span>友達同士<span class="n">15</span></li>
+      <li><span class="dot" style="background:var(--couple)"></span>カップル<span class="n">16</span></li>
+      <li><span class="dot" style="background:var(--married)"></span>夫婦<span class="n">17</span></li>
+      <li><span class="dot" style="background:var(--family)"></span>ファミリー<span class="n">14</span></li>
+    </ul>
+  </div>
+</section>
+
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g fill="rgba(255,255,255,.55)"><circle cx="90" cy="70" r="3"/><circle cx="240" cy="130" r="2.4"/><circle cx="430" cy="60" r="3"/><circle cx="640" cy="110" r="2.2"/><circle cx="830" cy="55" r="3"/><circle cx="1020" cy="120" r="2.4"/><circle cx="1140" cy="60" r="3"/><circle cx="520" cy="170" r="2"/><circle cx="940" cy="190" r="2"/></g>
+    <g fill="rgba(4,51,46,.42)">
+      <path d="M0 560V470h70v-60h55v60h60v-95h70v95h55v-45h80v45h60v-80h65v80h70v-55h60v55h75v-100h70v100h55v-50h80v50h60v-75h70v75h65v-40h80v130Z"/>
+    </g>
+    <g stroke="rgba(255,255,255,.75)" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M985 470 1015 250l30 220M995 400h40M1002 340h26M1015 250V205"/>
+    </g>
+    <circle cx="1015" cy="196" r="7" fill="#ffb27a"/>
+    <path d="M0 560c180-38 360-52 600-40s420 4 600-24v64Z" fill="rgba(255,255,255,.16)"/>
+  </svg>
+  <div class="hero-inner">
+    <p class="place">SAPPORO ・ HOKKAIDO<span class="city-badge">札幌</span></p>
+    <h1>札幌人気スポット一覧</h1>
+    <p class="lead">定番の名所16か所に、花火・イルミネーション・雪まつりなど季節限定13件を加えました。誰と行くか・どの季節に行くかで絞り込めます。</p>
+    <div class="hero-stats">
+      <span>全29スポット・イベント</span><span>季節限定13件</span><span>友達同士</span><span>カップル</span><span>夫婦</span><span>ファミリー</span>
+    </div>
+    <p class="updated-line">最終更新：<time class="page-updated-at" datetime="2026-12-12T20:44+09:00">2026年12月12日 20:44</time>（ページ更新）／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+
+  <section class="basis" aria-label="人気スポットの選定について">
+    <h2>「人気スポット」の選定について</h2>
+    <p>本ページの「人気」は、入場者数・口コミ数などによるランキングではありません。札幌観光協会（ようこそさっぽろ）等の公式・観光情報で定番として紹介される名所と、季節の代表的イベントの中から、誰と行くか（友達同士・カップル・夫婦・ファミリー）と季節で選べるよう、札幌生活ナビが選定した一覧です。順位付けは行っていません。</p>
+    <p>写真は掲載していません。各カードの公式・参考リンク先で、写真と最新情報をご確認ください。</p>
+  </section>
+
+  <div class="filterbar" role="group" aria-label="カテゴリーで絞り込み">
+    <p class="q">誰と行きますか？</p>
+    <div class="cats">
+      <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+        すべて<span class="n">29</span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="friends" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg>
+        友達同士<span class="n">15</span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="couple" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.8 5.1 5 7.5 5c1.8 0 3.5 1 4.5 2.6C13 6 14.7 5 16.5 5 18.9 5 21 6.8 21 9.6c0 3.7-3 6.9-9 10.9Z"/></svg>
+        カップル<span class="n">16</span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="married" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="14.5" r="5.5"/><circle cx="15.5" cy="14.5" r="5.5"/><path d="M9 9 7.6 5.4h2.8L9 9Z"/></svg>
+        夫婦<span class="n">17</span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="family" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7.5" r="2.8"/><path d="M2.8 19c.5-2.8 2.2-4.2 4.2-4.2s3.7 1.4 4.2 4.2"/><circle cx="16.5" cy="9" r="2.3"/><path d="M13.4 19c.4-2.2 1.6-3.4 3.1-3.4s2.7 1.2 3.1 3.4"/></svg>
+        ファミリー<span class="n">14</span>
+      </button>
+    </div>
+    <div class="seasonrow" role="group" aria-label="季節で絞り込み">
+      <span class="lab">季節</span>
+      <button type="button" class="season-btn" data-season="all" aria-pressed="true">すべて<span class="n">29</span></button>
+      <button type="button" class="season-btn" data-season="year" aria-pressed="false">通年スポット<span class="n">16</span></button>
+      <button type="button" class="season-btn" data-season="spring" aria-pressed="false">春<span class="n">18</span></button>
+      <button type="button" class="season-btn" data-season="summer" aria-pressed="false">夏<span class="n">20</span></button>
+      <button type="button" class="season-btn" data-season="autumn" aria-pressed="false">秋<span class="n">19</span></button>
+      <button type="button" class="season-btn" data-season="winter" aria-pressed="false">冬<span class="n">20</span></button>
+    </div>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="検索（例：花火、イルミネーション、夜景）" aria-label="スポットを検索">
+      </div>
+      <button type="button" class="rain-btn" id="rainBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 15a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 7 4.5 4.5 0 0 1 18 15.8"/><path d="M8 18.5v2M12.5 18.5v2M17 18.5v2"/></svg>
+        雨の日でもOK
+      </button>
+    </div>
+  </div>
+
+  <section class="cal" aria-label="季節限定カレンダー">
+    <h2>季節限定カレンダー</h2>
+    <p class="intro">札幌は季節ごとに街の顔が変わります。気になる季節をタップすると、その季節限定のイベントに続いて、通年行けるスポットも表示します。</p>
+    <div class="cal-grid">
+      <button type="button" class="cal-card" data-season-jump="spring">
+        <span class="sname">春</span><span class="months">4〜5月</span><span class="now">今の季節</span>
+        <ul><li>円山公園・北海道神宮の桜</li><li>さっぽろライラックまつり</li></ul>
+        <span class="go">春を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="summer">
+        <span class="sname">夏</span><span class="months">6〜8月</span><span class="now">今の季節</span>
+        <ul><li>YOSAKOIソーラン祭り</li><li>真駒内・豊平川の花火大会</li><li>大通ビアガーデン</li></ul>
+        <span class="go">夏を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="autumn">
+        <span class="sname">秋</span><span class="months">9〜11月</span><span class="now">今の季節</span>
+        <ul><li>モエレ沼芸術花火</li><li>さっぽろオータムフェスト</li><li>定山渓・中島公園の紅葉</li></ul>
+        <span class="go">秋を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="winter">
+        <span class="sname">冬</span><span class="months">11〜3月</span><span class="now">今の季節</span>
+        <ul><li>ホワイトイルミネーション</li><li>ミュンヘン・クリスマス市</li><li>定山渓 雪灯路／さっぽろ雪まつり</li></ul>
+        <span class="go">冬を見る ›</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="course" aria-live="polite">
+    <h2 id="courseTitle">まずは定番を押さえる1日コース</h2>
+    <p class="intro" id="courseIntro">札幌が初めてならこの順番。中心部を歩いて回れるので、移動の負担が少なく楽しめます。</p>
+    <ol class="steps" id="courseSteps"></ol>
+  </section>
+
+  <p class="countline" id="countline"><strong>29スポット・イベント</strong>を表示中</p>
+
+  <main class="grid" id="grid">
+
+    <div class="divider" id="yearDivider">
+      <h2>通年スポット</h2>
+      <p>季節を問わず、いつでも楽しめるスポットです。</p>
+    </div>
+
+    <article class="card" data-cats="friends family" data-rain="0" data-key="大通公園 テレビ塔 雪まつり イルミネーション 中央区 公園 展望台">
+      <div class="ph ph-teal" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21 9.5 8h5L12 21Z"/><path d="M7 21h10M10 13h4M12 8V4"/><circle cx="12" cy="3" r="1"/></svg>
+        <div class="badges"><span class="badge friends">友達同士</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>大通公園・さっぽろテレビ塔</h3>
+        <ul class="meta"><li>中央区</li><li>屋外＋展望台</li><li>目安 1〜2時間</li></ul>
+        <p class="desc">東西約1.5kmに広がる札幌の顔。冬は雪まつりとホワイトイルミネーション、夏はビアガーデンと、季節ごとに表情が変わります。東端のテレビ塔展望台（地上約90m）からは公園を一望できます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>とうきびワゴンで焼きとうもろこしを買って、芝生でのんびりするのが札幌らしい過ごし方です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://odori-park.jp/" target="_blank" rel="noopener">公式サイト（大通公園）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married" data-rain="0" data-key="藻岩山 夜景 ロープウェイ 展望台 中央区">
+      <div class="ph ph-night" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 8l4 6 2.5-3.5L21 19Z"/><circle cx="17.5" cy="5.5" r="2"/></svg>
+        <div class="badges"><span class="badge couple">カップル</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>藻岩山・もいわ山ロープウェイ</h3>
+        <ul class="meta"><li>中央区</li><li>屋外・展望台</li><li>目安 1.5〜2時間</li></ul>
+        <p class="desc">標高531mの山頂から札幌の街明かりを一望できる、日本新三大夜景のひとつ。ロープウェイとミニケーブルカーを乗り継いで山頂へ。夕暮れから夜にかけての移り変わりが特におすすめです。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>日没の30分前に着くと、夕景と夜景の両方を楽しめます。山頂は冷えるので上着を忘れずに。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>市電「ロープウェイ入口」から徒歩・無料シャトルバス</p>
+        <p class="official"><a href="https://mt-moiwa.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple friends" data-rain="1" data-key="AOAO SAPPORO 水族館 ペンギン 狸小路 中央区 屋内">
+      <div class="ph ph-blue" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12c3-4.5 7-6.5 10.5-6.5 3 0 5.5 1.8 7.5 6.5-2 4.7-4.5 6.5-7.5 6.5C10 18.5 6 16.5 3 12Z"/><circle cx="16.5" cy="10.5" r=".6" fill="currentColor"/><path d="M7 8.5c1.5 2.3 1.5 4.7 0 7"/></svg>
+        <div class="badges"><span class="badge couple">カップル</span><span class="badge friends">友達同士</span></div></div>
+      <div class="body">
+        <h3>AOAO SAPPORO</h3>
+        <ul class="meta"><li>中央区・狸小路</li><li>屋内</li><li>目安 1.5〜2時間</li></ul>
+        <p class="desc">狸小路の複合施設moyuk SAPPORO内にある都市型水族館。ペンギンの展示や光と水のネイチャーアクアリウムが人気で、夜は照明が落ちて幻想的な雰囲気に変わります。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>カフェでドリンクを片手にゆっくり観察できる、大人向けの水族館です。夕食前の立ち寄りにも便利。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」から徒歩約3分</p>
+        <p class="official"><a href="https://aoao-sapporo.blue/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family couple" data-rain="1" data-key="白い恋人パーク お菓子 工場見学 体験 西区 宮の沢">
+      <div class="ph ph-pink" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1"/><circle cx="14.5" cy="8.5" r="1"/><circle cx="10" cy="14.5" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+        <div class="badges"><span class="badge family">ファミリー</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>白い恋人パーク</h3>
+        <ul class="meta"><li>西区・宮の沢</li><li>屋内＋庭園</li><li>目安 2〜3時間</li></ul>
+        <p class="desc">北海道銘菓「白い恋人」のお菓子のテーマパーク。工場見学やお菓子作り体験、からくり時計塔のある中庭など見どころが多く、写真映えするスポットとしても人気です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>オリジナルの「白い恋人」作り体験は、思い出づくりにぴったり。カフェの窓際席もおすすめです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄東西線「宮の沢駅」から徒歩約7分</p>
+        <p class="official"><a href="https://www.shiroikoibitopark.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family" data-rain="0" data-key="円山動物園 ホッキョクグマ ゾウ 中央区 円山">
+      <div class="ph ph-green" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.5" cy="9" r="2"/><circle cx="10.5" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="18.5" cy="9.5" r="2"/><path d="M12.5 11c3.2 0 5.5 2.6 5.5 5.2 0 2-1.6 3.3-3.6 3.3-1.2 0-1.9-.4-3-.4s-1.8.4-3 .4c-2 0-3.6-1.3-3.6-3.3C4.8 13.6 9.3 11 12.5 11Z"/></svg>
+        <div class="badges"><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>札幌市円山動物園</h3>
+        <ul class="meta"><li>中央区・円山公園</li><li>屋外＋屋内展示</li><li>目安 2〜3時間</li></ul>
+        <p class="desc">北海道初の動物園。水中トンネルでホッキョクグマが泳ぐ姿を間近で見られる「ホッキョクグマ館」やゾウ舎が人気です。広すぎない園内は小さなお子さん連れでも回りやすい広さです。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>隣の円山公園や北海道神宮と合わせて半日コースに。ベビーカーでも移動しやすい園内です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「円山公園駅」からバス、または徒歩約15分</p>
+        <p class="official"><a href="https://www.city.sapporo.jp/zoo/index.html" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family friends" data-rain="0" data-key="モエレ沼公園 ガラスのピラミッド イサム・ノグチ 東区 アート 公園">
+      <div class="ph ph-cyan" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 21 19H3Z"/><path d="M12 4v15M7.5 11.5h9M5.5 15.5h13"/></svg>
+        <div class="badges"><span class="badge family">ファミリー</span><span class="badge friends">友達同士</span></div></div>
+      <div class="body">
+        <h3>モエレ沼公園</h3>
+        <ul class="meta"><li>東区</li><li>屋外</li><li>目安 2〜3時間</li></ul>
+        <p class="desc">彫刻家イサム・ノグチが公園全体をひとつの彫刻として設計したアートパーク。ガラスのピラミッドやモエレ山、夏の海の噴水など、どこを切り取っても絵になります。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>レンタサイクルで広い園内を一周するのがおすすめ。冬はモエレ山でそり遊びもできます。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「環状通東駅」からバス約25分</p>
+        <p class="official"><a href="http://moerenumapark.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="married family" data-rain="0" data-key="北海道神宮 円山公園 桜 参拝 中央区 神社">
+      <div class="ph ph-green" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6c3 1.2 15 1.2 18 0M5 9.5h14M7 9.5V20M17 9.5V20M12 9.5v4"/></svg>
+        <div class="badges"><span class="badge married">夫婦</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>北海道神宮・円山公園</h3>
+        <ul class="meta"><li>中央区・円山</li><li>屋外</li><li>目安 1〜1.5時間</li></ul>
+        <p class="desc">約18万㎡の杜に囲まれた北海道の総鎮守。春は円山公園の桜の名所としてにぎわい、秋は紅葉が美しい場所です。静かな参道を歩くだけで気持ちが整います。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>境内の茶屋で焼きたての「判官さま」を。円山動物園と組み合わせれば一日楽しめます。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「円山公園駅」から徒歩約15分</p>
+        <p class="official"><a href="http://www.hokkaidojingu.or.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="married friends" data-rain="1" data-key="時計台 歴史 中央区 重要文化財">
+      <div class="ph ph-amber" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+        <div class="badges"><span class="badge married">夫婦</span><span class="badge friends">友達同士</span></div></div>
+      <div class="body">
+        <h3>札幌市時計台</h3>
+        <ul class="meta"><li>中央区</li><li>屋内見学</li><li>目安 30分〜1時間</li></ul>
+        <p class="desc">旧札幌農学校演武場として建てられた、札幌を代表する歴史的建造物。明治の姿のまま時を刻み続ける時計は、館内でその仕組みも見学できます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>中心部にあるので、大通公園や赤れんが庁舎と合わせて徒歩で巡る歴史散歩がおすすめです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」から徒歩約5分</p>
+        <p class="official"><a href="https://sapporoshi-tokeidai.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="married couple" data-rain="1" data-key="赤れんが庁舎 北海道庁旧本庁舎 歴史 中央区 庭園">
+      <div class="ph ph-red" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V9l8-5 8 5v11M2.5 20h19M9.5 20v-5h5v5M12 4v3"/></svg>
+        <div class="badges"><span class="badge married">夫婦</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>北海道庁旧本庁舎（赤れんが庁舎）</h3>
+        <ul class="meta"><li>中央区</li><li>屋内＋庭園</li><li>目安 1時間</li></ul>
+        <p class="desc">1888年に建てられたアメリカ風ネオ・バロック様式の赤れんが建築。前庭の池や季節の花木も美しく、札幌駅から大通へ歩く途中に立ち寄れる名所です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>前庭は写真スポットとして人気。ゆっくり歩いて歴史の空気を味わう大人の散歩に。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>JR「札幌駅」から徒歩約7分</p>
+        <p class="official"><a href="https://www.pref.hokkaido.lg.jp/sm/zsk/fm/akarengarenewal/top.html" target="_blank" rel="noopener">公式サイト（北海道）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="married couple" data-rain="1" data-key="定山渓温泉 温泉 南区 渓谷 紅葉 宿泊">
+      <div class="ph ph-purple" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M5 16.5c2-1.6 4-1.6 6 0s4 1.6 6 0 2-.8 2-.8"/><path d="M8.5 12c-1.2-1.8 1.2-2.6 0-4.5M13 12c-1.2-1.8 1.2-2.6 0-4.5M17.5 12c-1.2-1.8 1.2-2.6 0-4.5"/></svg>
+        <div class="badges"><span class="badge married">夫婦</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>定山渓温泉</h3>
+        <ul class="meta"><li>南区</li><li>温泉街</li><li>目安 半日〜1泊</li></ul>
+        <p class="desc">札幌中心部から車で約1時間の「札幌の奥座敷」。豊平川の渓谷沿いに温泉宿が並び、秋の紅葉は格別です。日帰り入浴できる施設も多く、気軽に温泉を楽しめます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>市内観光の締めに1泊してゆっくり。渓谷の遊歩道散策と足湯めぐりもおすすめです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>JR「札幌駅」からバス約60分</p>
+        <p class="official"><a href="http://jozankei.jp/" target="_blank" rel="noopener">公式サイト（定山渓観光協会）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends married" data-rain="1" data-key="サッポロビール園 ジンギスカン ビール 博物館 東区 グルメ">
+      <div class="ph ph-amber" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h11v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M17 10.5h1.8a2.7 2.7 0 0 1 0 5.4H17M6 8c-1.5-2.8 1-4.8 3-3.6C9.8 2.8 12.8 2.6 13.6 4.6 15.8 4 17.6 5.8 17 8"/></svg>
+        <div class="badges"><span class="badge friends">友達同士</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>サッポロビール園・ビール博物館</h3>
+        <ul class="meta"><li>東区</li><li>屋内・グルメ</li><li>目安 2時間</li></ul>
+        <p class="desc">北海道遺産の赤レンガの建物で、ジンギスカンと新鮮な生ビールを楽しめる名所。隣接する日本最古のビール博物館では、開拓の歴史とビール造りの歩みを学べます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>博物館を見学してから乾杯するのが王道。ここでしか飲めない「サッポロファイブスター」もぜひ。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>JR「苗穂駅」から徒歩約8分／地下鉄「東区役所前駅」から徒歩約10分</p>
+        <p class="official"><a href="https://sapporo-bier-garten.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends married" data-rain="1" data-key="二条市場 海鮮丼 市場 グルメ 中央区 朝食">
+      <div class="ph ph-blue" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12c3-4.5 7-6.5 10.5-6.5 3 0 5.5 1.8 7.5 6.5-2 4.7-4.5 6.5-7.5 6.5C10 18.5 6 16.5 3 12Z"/><circle cx="16.5" cy="10.5" r=".6" fill="currentColor"/><path d="M7 8.5c1.5 2.3 1.5 4.7 0 7"/></svg>
+        <div class="badges"><span class="badge friends">友達同士</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>二条市場</h3>
+        <ul class="meta"><li>中央区</li><li>市場・グルメ</li><li>目安 1時間</li></ul>
+        <p class="desc">明治時代から続く札幌市民の台所。カニやウニ、ホタテなどの海産物が並び、場内の食堂で新鮮な海鮮丼を味わえます。中心部にありながら市場の活気を感じられる場所です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>朝食に海鮮丼を食べてから市内観光へ。お土産の海産物選びも楽しい時間です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」から徒歩約5分</p>
+        <p class="official"><a href="https://nijomarket.com/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends couple" data-rain="1" data-key="狸小路商店街 アーケード 買い物 食べ歩き 中央区 すすきの">
+      <div class="ph ph-orange" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1 12.5h-11Z"/><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4"/></svg>
+        <div class="badges"><span class="badge friends">友達同士</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>狸小路商店街</h3>
+        <ul class="meta"><li>中央区</li><li>アーケード商店街</li><li>目安 1〜2時間</li></ul>
+        <p class="desc">全長約900mのアーケードに約200店舗が並ぶ、札幌最古の商店街。お土産店や飲食店、スイーツ店がひしめき、雨や雪の日でも快適に食べ歩きと買い物が楽しめます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>AOAO SAPPOROや大通公園と組み合わせて半日散策に。夜はすすきのへそのまま繰り出せます。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」「すすきの駅」すぐ</p>
+        <p class="official"><a href="https://tanukikoji.or.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family married" data-rain="0" data-key="羊ヶ丘展望台 クラーク博士 羊 豊平区 展望台">
+      <div class="ph ph-green" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="17" cy="6" r="2.4"/><path d="M2.5 20c3-6 7-9 11-9 3.5 0 6 2.5 8 9M6 20c1.5-3 3.5-4.8 6-5.2"/></svg>
+        <div class="badges"><span class="badge family">ファミリー</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>さっぽろ羊ヶ丘展望台</h3>
+        <ul class="meta"><li>豊平区</li><li>屋外・展望台</li><li>目安 1〜1.5時間</li></ul>
+        <p class="desc">「Boys, be ambitious」で知られるクラーク博士像と、牧草地で草を食む羊の群れ。なだらかな丘陵の向こうに札幌市街と石狩平野が広がる、牧歌的な景色が魅力です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>クラーク博士像と同じポーズで記念撮影が定番。羊とのふれあいも子どもに人気です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「福住駅」からバス約10分</p>
+        <p class="official"><a href="https://www.hitsujigaoka.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family friends" data-rain="0" data-key="滝野すずらん丘陵公園 花 チューリップ 雪遊び 南区 公園">
+      <div class="ph ph-rose" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-2-1.8-2-5 0-6.3 2 1.3 2 4.5 0 6.3ZM14.2 12c1.8-2 5-2 6.3 0-1.3 2-4.5 2-6.3 0ZM12 14.2c2 1.8 2 5 0 6.3-2-1.3-2-4.5 0-6.3ZM9.8 12c-1.8 2-5 2-6.3 0 1.3-2 4.5-2 6.3 0Z"/></svg>
+        <div class="badges"><span class="badge family">ファミリー</span><span class="badge friends">友達同士</span></div></div>
+      <div class="body">
+        <h3>国営滝野すずらん丘陵公園</h3>
+        <ul class="meta"><li>南区</li><li>屋外・大型公園</li><li>目安 半日</li></ul>
+        <p class="desc">北海道で唯一の国営公園。春はチューリップ、夏はラベンダーなどの花畑が広がり、冬は「滝野スノーワールド」でそりやチューブ滑りなど雪遊びが満喫できます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>大型遊具や水遊び場もあり、一日遊べる広さ。お弁当を持ってピクニックがおすすめです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「真駒内駅」からバス約30分</p>
+        <p class="official"><a href="https://www.takinopark.com/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married" data-rain="0" data-key="北海道大学 イチョウ並木 ポプラ並木 北区 散歩 秋">
+      <div class="ph ph-amber" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 10 10 4.5 20 4c.5 10-5 15-14 15M5 19c2-5 5.5-8.5 10-11"/></svg>
+        <div class="badges"><span class="badge couple">カップル</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>北海道大学（イチョウ並木）</h3>
+        <ul class="meta"><li>北区</li><li>屋外・散歩</li><li>目安 1時間</li></ul>
+        <p class="desc">札幌駅のすぐ北に広がる緑豊かなキャンパス。約380mのイチョウ並木は秋に黄金色に染まり、ポプラ並木や大野池など、四季を通じて散歩が楽しい場所です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>札幌駅から歩いて行ける静けさが魅力。カフェで休憩しながらゆったり散策を。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>JR「札幌駅」から徒歩約7分（正門）</p>
+        <p class="official"><a href="https://www.hokudai.ac.jp/sub/faq.html" target="_blank" rel="noopener">公式サイト（北海道大学）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <div class="divider" id="seasonDivider">
+      <h2>季節限定イベント</h2>
+      <p>花火・イルミネーション・お祭りなど、その季節にしか出会えない13件。開催日程は年により変わるため、お出かけ前に公式情報をご確認ください。</p>
+    </div>
+
+    <article class="card" data-cats="family married" data-rain="0" data-season="spring" data-key="桜 花見 円山公園 北海道神宮 春 イベント">
+      <div class="ph ph-rose" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-2-1.8-2-5 0-6.3 2 1.3 2 4.5 0 6.3ZM14.2 12c1.8-2 5-2 6.3 0-1.3 2-4.5 2-6.3 0ZM12 14.2c2 1.8 2 5 0 6.3-2-1.3-2-4.5 0-6.3ZM9.8 12c-1.8 2-5 2-6.3 0 1.3-2 4.5-2 6.3 0Z"/></svg>
+        <div class="badges"><span class="badge seasonal">春限定</span><span class="badge family">ファミリー</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>円山公園・北海道神宮の桜</h3>
+        <ul class="meta"><li class="period">例年4月下旬〜5月上旬</li><li>中央区・円山</li><li>目安 1〜2時間</li></ul>
+        <p class="desc">札幌の桜は本州より約1か月遅く、ゴールデンウィークが見頃の中心。エゾヤマザクラなど約160本が咲く円山公園と、参道沿いに桜が続く北海道神宮は、市内屈指の花見スポットです。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>円山動物園や神宮参拝と合わせて半日コースに。開花時期は年により前後するので、直前の開花情報をチェックしてから出かけましょう。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「円山公園駅」から徒歩約15分</p>
+        <p class="official"><a href="https://www.callcenter.city.sapporo.jp/sapporo/cc/web/knowledge2112.html" target="_blank" rel="noopener">参考（札幌市）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married" data-rain="0" data-season="spring" data-key="ライラックまつり 大通公園 花 春 イベント ワイン">
+      <div class="ph ph-purple" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-2-1.8-2-5 0-6.3 2 1.3 2 4.5 0 6.3ZM14.2 12c1.8-2 5-2 6.3 0-1.3 2-4.5 2-6.3 0ZM12 14.2c2 1.8 2 5 0 6.3-2-1.3-2-4.5 0-6.3ZM9.8 12c-1.8 2-5 2-6.3 0 1.3-2 4.5-2 6.3 0Z"/></svg>
+        <div class="badges"><span class="badge seasonal">春限定</span><span class="badge couple">カップル</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>さっぽろライラックまつり</h3>
+        <ul class="meta"><li class="period">例年5月中旬〜下旬</li><li>大通公園ほか</li><li>目安 1〜2時間</li></ul>
+        <p class="desc">札幌の木「ライラック」が約400株咲く大通公園で開かれる、爽やかな初夏の風物詩。音楽ステージや野だて、北海道産ワインと料理のフードコーナーが並びます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>甘い香りに包まれながらワインガーデンでゆっくり。急に冷え込む「リラ冷え」の時期なので、羽織るものを1枚持って行くと安心です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://www.sapporo.travel/lilacfes/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends family" data-rain="0" data-season="summer" data-key="YOSAKOI ソーラン祭り よさこい 踊り 大通公園 夏 イベント">
+      <div class="ph ph-orange" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <div class="badges"><span class="badge seasonal">夏限定</span><span class="badge friends">友達同士</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>YOSAKOIソーラン祭り</h3>
+        <ul class="meta"><li class="period">例年6月上旬</li><li>大通公園ほか市内各所</li><li>目安 2〜3時間</li></ul>
+        <p class="desc">鳴子を手に「ソーラン節」のフレーズで踊る、札幌の初夏を代表する一大イベント。全国・海外から集まるチームの迫力ある演舞が、大通公園や市内各会場を熱くします。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>大通公園西8丁目のメインステージと、通りを進むパレード会場の両方を見ると楽しさ倍増。人気チームの演舞時間は事前にチェックを。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」「西11丁目駅」など会場により異なる</p>
+        <p class="official"><a href="https://www.yosakoi-soran.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple friends" data-rain="0" data-season="summer" data-key="真駒内花火大会 花火 音楽 スタジアム 南区 夏 イベント 有料">
+      <div class="ph ph-night" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4M6.5 4.5 9 8M17.5 4.5 15 8M4 10h4.5M15.5 10H20M7 15l2.5-2M17 15l-2.5-2"/><circle cx="12" cy="10" r="1.4"/><path d="M10 21c.8-2.5 3.2-2.5 4 0"/></svg>
+        <div class="badges"><span class="badge seasonal">夏限定・花火</span><span class="badge couple">カップル</span><span class="badge friends">友達同士</span></div></div>
+      <div class="body">
+        <h3>真駒内花火大会</h3>
+        <ul class="meta"><li class="period">例年7月上旬〜中旬</li><li>南区・真駒内セキスイハイムスタジアム</li><li>有料指定席</li></ul>
+        <p class="desc">約22,000発の花火に音楽・照明・炎の演出がシンクロする、道内最大級の花火エンターテインメント。スタジアム全体がステージになる没入感が魅力です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>全席有料指定席なので、チケットは早めの確保がおすすめ。人気店の屋台も出店するので、開演前から楽しめます。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「真駒内駅」から徒歩約15分</p>
+        <p class="official"><a href="https://www.makomanai-hanabi.com/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple friends family" data-rain="0" data-season="summer" data-key="道新 UHB 花火大会 豊平川 花火 夏 イベント 無料">
+      <div class="ph ph-indigo" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4M6.5 4.5 9 8M17.5 4.5 15 8M4 10h4.5M15.5 10H20M7 15l2.5-2M17 15l-2.5-2"/><circle cx="12" cy="10" r="1.4"/><path d="M10 21c.8-2.5 3.2-2.5 4 0"/></svg>
+        <div class="badges"><span class="badge seasonal">夏限定・花火</span><span class="badge couple">カップル</span><span class="badge friends">友達同士</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>道新・UHB花火大会（豊平川）</h3>
+        <ul class="meta"><li class="period">例年7月下旬</li><li>豊平川河川敷（南大橋〜幌平橋）</li><li>無料観覧が中心</li></ul>
+        <p class="desc">札幌中心部から歩いて行ける、夏の風物詩。約4,000発の花火が豊平川の夜空を彩り、河川敷は浴衣姿の人々でにぎわいます。市内観光と組み合わせやすい都市型の花火大会です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>地下鉄南北線は大変混雑します。少し早めに会場入りし、帰りはすすきの方面へ歩くなど、混雑を避ける動き方を計画しておくと安心です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「中島公園駅」「幌平橋駅」から徒歩</p>
+        <p class="official"><a href="https://www.sapporo.travel/spot/" target="_blank" rel="noopener">参考（札幌観光協会）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends married" data-rain="0" data-season="summer" data-key="さっぽろ夏まつり 大通ビアガーデン ビール 大通公園 夏 イベント">
+      <div class="ph ph-amber" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h11v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M17 10.5h1.8a2.7 2.7 0 0 1 0 5.4H17M6 8c-1.5-2.8 1-4.8 3-3.6C9.8 2.8 12.8 2.6 13.6 4.6 15.8 4 17.6 5.8 17 8"/></svg>
+        <div class="badges"><span class="badge seasonal">夏限定</span><span class="badge friends">友達同士</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>さっぽろ夏まつり・大通ビアガーデン</h3>
+        <ul class="meta"><li class="period">例年7月中旬〜8月中旬</li><li>大通公園</li><li>目安 2時間</li></ul>
+        <p class="desc">大通公園が国内最大級のビアガーデンになる約1か月間。丁目ごとに異なるビールメーカーや世界のビールが楽しめ、涼しい札幌の夏の夜を満喫できます。盆踊りも開催されます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>夕方の明るいうちに入ると席を取りやすく、夜景とともに乾杯できます。丁目を変えて飲み比べするのも楽しい過ごし方です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://www.sapporo.travel/summerfes/event/#beer-garden" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple friends married" data-rain="0" data-season="autumn" data-key="モエレ沼芸術花火 北海道芸術花火 花火 モエレ沼公園 秋 イベント 有料">
+      <div class="ph ph-purple" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4M6.5 4.5 9 8M17.5 4.5 15 8M4 10h4.5M15.5 10H20M7 15l2.5-2M17 15l-2.5-2"/><circle cx="12" cy="10" r="1.4"/><path d="M10 21c.8-2.5 3.2-2.5 4 0"/></svg>
+        <div class="badges"><span class="badge seasonal">秋限定・花火</span><span class="badge couple">カップル</span><span class="badge friends">友達同士</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>モエレ沼芸術花火</h3>
+        <ul class="meta"><li class="period">例年9月上旬</li><li>東区・モエレ沼公園</li><li>有料・前売り制</li></ul>
+        <p class="desc">イサム・ノグチ設計の公園の地形を生かし、音楽とシンクロして打ち上がる芸術性の高い花火大会。澄んだ秋の夜空に映える、札幌の花火シーズンのフィナーレです。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>全席有料で当日券がない年もあるため、チケットとシャトルバスの手配は早めに。夜は冷えるので防寒対策を忘れずに。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「環状通東駅」からバス・シャトルバス</p>
+        <p class="official"><a href="https://www.moere.jp/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="friends married family" data-rain="0" data-season="autumn" data-key="さっぽろオータムフェスト グルメ 大通公園 秋 イベント 食">
+      <div class="ph ph-orange" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M8 9c0-1.8 2-1.8 2-3.6M13 9c0-1.8 2-1.8 2-3.6M7 21h10"/></svg>
+        <div class="badges"><span class="badge seasonal">秋限定</span><span class="badge friends">友達同士</span><span class="badge married">夫婦</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>さっぽろオータムフェスト</h3>
+        <ul class="meta"><li class="period">例年9月中旬〜10月上旬</li><li>大通公園</li><li>目安 2〜3時間</li></ul>
+        <p class="desc">北海道各地のご当地グルメや旬の食材、ラーメン、肉料理、海鮮、スイーツが大通公園に集結する食の祭典。2026年は9月11日〜10月3日に開催されました。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>丁目ごとにテーマが違うので、食べたいものに合わせて回るのがコツ。お腹を空かせて行き、シェアして種類を楽しみましょう。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://www.sapporo.travel/autumnfest/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married" data-rain="0" data-season="autumn" data-key="紅葉 中島公園 定山渓 北海道大学 イチョウ並木 秋">
+      <div class="ph ph-red" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 10 10 4.5 20 4c.5 10-5 15-14 15M5 19c2-5 5.5-8.5 10-11"/></svg>
+        <div class="badges"><span class="badge seasonal">秋限定</span><span class="badge couple">カップル</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>紅葉めぐり（中島公園・定山渓・北大）</h3>
+        <ul class="meta"><li class="period">10月中旬〜11月上旬</li><li>中央区・南区・北区</li><li>目安 半日</li></ul>
+        <p class="desc">札幌の紅葉は場所で時期がずれます。定山渓の渓谷は10月中旬頃、中島公園の水辺や北海道大学のイチョウ並木は10月下旬〜11月上旬が見頃で、長く秋を楽しめます。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>10月中旬なら定山渓で温泉と紅葉、10月末なら市街地の中島公園と北大イチョウ並木、と時期で行き先を選ぶのがおすすめです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>中島公園は地下鉄「中島公園駅」すぐ／定山渓は札幌駅からバス約60分</p>
+        <p class="official"><a href="https://www.callcenter.city.sapporo.jp/sapporo/cc/web/knowledge2113.html" target="_blank" rel="noopener">参考（札幌市）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married family" data-rain="0" data-season="winter" data-key="ホワイトイルミネーション ミュンヘンクリスマス市 大通公園 冬 イベント クリスマス">
+      <div class="ph ph-indigo" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5c4 3.5 14 3.5 18 0M3 11c4 3.5 14 3.5 18 0"/><circle cx="7" cy="7.6" r="1.3"/><circle cx="12" cy="8.4" r="1.3"/><circle cx="17" cy="7.6" r="1.3"/><circle cx="7" cy="13.6" r="1.3"/><circle cx="12" cy="14.4" r="1.3"/><circle cx="17" cy="13.6" r="1.3"/><path d="M12 17v4M9 21h6"/></svg>
+        <div class="badges"><span class="badge seasonal">冬限定・イルミネーション</span><span class="badge couple">カップル</span><span class="badge married">夫婦</span><span class="badge family">ファミリー</span></div></div>
+      <div class="body">
+        <h3>さっぽろホワイトイルミネーション＆ミュンヘン・クリスマス市</h3>
+        <ul class="meta"><li class="period">2026年11月20日〜2027年3月14日</li><li>大通公園・札幌駅前通ほか</li><li>16:30〜22:00頃</li></ul>
+        <p class="desc">雪と光が札幌の冬を彩る、日本初のイルミネーションイベント。大通会場は12月25日までで、同時開催のミュンヘン・クリスマス市ではホットワインやドイツ料理、クリスマス雑貨が楽しめます。駅前通会場は2027年2月11日まで、一部会場は3月14日まで点灯します。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>クリスマス市と合わせて見るなら12月25日までに。テレビ塔展望台から光の帯を眺めるのもおすすめです。防寒と滑りにくい靴でどうぞ。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://www.sapporo.travel/white-illumination/about/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family couple" data-rain="1" data-season="winter" data-key="サッポロファクトリー ジャンボクリスマスツリー イルミネーション 冬 イベント 屋内">
+      <div class="ph ph-green" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 7 10h3l-4 6h12l-4-6h3Z"/><path d="M12 16v5M8.5 21h7"/></svg>
+        <div class="badges"><span class="badge seasonal">冬限定・イルミネーション</span><span class="badge family">ファミリー</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>サッポロファクトリー ジャンボクリスマスツリー</h3>
+        <ul class="meta"><li class="period">2026年11月3日〜12月25日</li><li>中央区・サッポロファクトリー</li><li>16:00〜22:00点灯</li></ul>
+        <p class="desc">吹き抜けのアトリウムに高さ約15mのトドマツが登場する、1993年から続く冬の風物詩。約5万個のLEDとオーナメントで飾られ、毎時00分には音楽と光のショーが行われます。屋内なので寒い日や雪の日でも安心です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>買い物や食事と合わせて、毎時00分のショーに合わせて訪れるのがおすすめ。2階・3階から見下ろす眺めもきれいです。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>地下鉄「バスセンター前駅」から徒歩約3分</p>
+        <p class="official"><a href="https://www.sapporo.travel/news/sapporofactory_christmastree2026/" target="_blank" rel="noopener">参考（札幌観光協会）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="couple married" data-rain="0" data-season="winter" data-key="定山渓 雪灯路 ゆきとうろ 温泉 冬 イベント イルミネーション">
+      <div class="ph ph-night" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3.5h6M9 20.5h6M12 3.5v2M12 18.5v2"/><path d="M7 8.5c0-1.7 2.2-3 5-3s5 1.3 5 3v7c0 1.7-2.2 3-5 3s-5-1.3-5-3Z"/><path d="M9.5 6c-1 3.5-1 8.5 0 12M14.5 6c1 3.5 1 8.5 0 12"/></svg>
+        <div class="badges"><span class="badge seasonal">冬限定</span><span class="badge couple">カップル</span><span class="badge married">夫婦</span></div></div>
+      <div class="body">
+        <h3>定山渓・雪灯路（ゆきとうろ）</h3>
+        <ul class="meta"><li class="period">2027年1月20日〜2月28日</li><li>南区・定山渓温泉</li><li>18:00〜21:30</li></ul>
+        <p class="desc">温泉街の冬の夜を和の灯りが彩るイベント。手作りスノーキャンドルの形式は2026年で幕を閉じ、2027年は新たな演出で開催されます。定山渓神社の夜間特別拝観は宿泊者限定です。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>温泉に1泊して、夕食後に灯りの散歩へ。神社の夜間拝観は宿泊施設で配られる招待券が必要なので、チェックイン時に確認しましょう。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>JR「札幌駅」からバス約60分</p>
+        <p class="official"><a href="https://www.sapporo.travel/news/yukitouro2027/" target="_blank" rel="noopener">参考（札幌観光協会）を見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+    <article class="card" data-cats="family friends couple" data-rain="0" data-season="winter" data-key="さっぽろ雪まつり 雪像 氷像 大通公園 すすきの つどーむ 冬 イベント">
+      <div class="ph ph-blue" aria-hidden="false"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg>
+        <div class="badges"><span class="badge seasonal">冬限定</span><span class="badge family">ファミリー</span><span class="badge friends">友達同士</span><span class="badge couple">カップル</span></div></div>
+      <div class="body">
+        <h3>さっぽろ雪まつり</h3>
+        <ul class="meta"><li class="period">2027年2月4日〜2月11日</li><li>大通・すすきの・つどーむ会場</li><li>入場無料</li></ul>
+        <p class="desc">札幌最大の冬イベント。大通会場の大雪像、すすきの会場の氷像、つどーむ会場の雪のすべり台など、3会場で異なる楽しみ方ができます。夜のライトアップも見どころです。</p>
+        <p class="reason"><b>楽しみ方</b><span data-reason>昼の大通会場と夜のライトアップ、すすきのの氷像を組み合わせると一日楽しめます。期間中は宿泊が混み合うので、早めの予約が安心です。</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>大通会場は地下鉄「大通駅」すぐ</p>
+        <p class="official"><a href="https://www.snowfes.com/" target="_blank" rel="noopener">公式サイトを見る<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span>写真は公式サイトでご確認ください</span></p>
+      </div>
+    </article>
+
+  </main>
+
+  <div class="empty" id="empty">
+    <p>条件に合うスポットが見つかりませんでした。<br>検索ワードや条件を変えてみてください。</p>
+    <button type="button" id="resetBtn">条件をリセット</button>
+  </div>
+
+  <footer>
+    <p>営業時間・料金・休館日は季節や施設により変わります。季節限定イベントの日程は2026年12月時点の公式発表・例年の時期に基づきます。お出かけ前に公式情報をご確認ください。所要時間は目安です。</p>
+    <p>参考・公式情報</p>
+    <ul>
+      <li><a href="https://www.sapporo.travel/spot/" target="_blank" rel="noopener">ようこそさっぽろ（札幌観光協会）観光スポット一覧</a></li>
+      <li><a href="https://www.sapporo.travel/spot/feature/popular-attractions/" target="_blank" rel="noopener">札幌おすすめ定番観光スポット情報まとめ</a></li>
+      <li><a href="https://www.visit-hokkaido.jp/feature/sapporo" target="_blank" rel="noopener">HOKKAIDO LOVE! 札幌観光のおすすめスポット</a></li>
+      <li><a href="https://www.sapporo.travel/white-illumination/about/" target="_blank" rel="noopener">さっぽろホワイトイルミネーション公式</a></li>
+      <li><a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener">さっぽろ雪まつり公式（よくあるご質問）</a></li>
+      <li><a href="https://www.sapporo.travel/news/yukitouro2027/" target="_blank" rel="noopener">定山渓・雪灯路2027（ようこそさっぽろ）</a></li>
+      <li><a href="https://www.sapporo.travel/news/sapporofactory_christmastree2026/" target="_blank" rel="noopener">サッポロファクトリー ジャンボクリスマスツリー2026（ようこそさっぽろ）</a></li>
+    </ul>
+
+    <div class="common-footer">
+      <p>運営：札幌生活ナビ（札幌市等の公的機関とは関係のない非公式ページです）。</p>
+      <p class="updated-line">最終更新：<time class="page-updated-at" datetime="2026-12-12T20:44+09:00">2026年12月12日 20:44</time>（ページ更新）／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time>（正確な時刻は未確認のため日付のみ）</p>
+      <p>このページは自動更新されません。掲載情報は上記のデータ時点のもので、正確性・網羅性を保証しません。</p>
+      <p>営業時間・料金・開催可否などは各施設・主催者の公式情報でご確認ください。</p>
+      <p>掲載内容の訂正・削除、権利に関するご連絡は、札幌生活ナビのSNSアカウントのDMへお願いします。</p>
+      <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var COURSES = {
+    all: {
+      title: "まずは定番を押さえる1日コース",
+      intro: "札幌が初めてならこの順番。中心部を歩いて回れるので、移動の負担が少なく楽しめます。",
+      steps: [
+        ["午前", "二条市場", "海鮮丼の朝食でスタート"],
+        ["昼", "大通公園・テレビ塔", "公園散策と展望台"],
+        ["午後", "時計台・赤れんが庁舎", "歴史建築を徒歩で巡る"],
+        ["夜", "藻岩山の夜景", "日没前に山頂へ"]
+      ]
+    },
+    friends: {
+      title: "友達同士でワイワイ1日コース",
+      intro: "食べ歩きと買い物、最後は乾杯。にぎやかに札幌を満喫する組み合わせです。",
+      steps: [
+        ["午前", "二条市場", "海鮮丼をシェアして食べ比べ"],
+        ["昼", "大通公園・テレビ塔", "記念撮影ととうきびワゴン"],
+        ["午後", "狸小路商店街", "お土産探しとスイーツ食べ歩き"],
+        ["夜", "サッポロビール園", "ジンギスカンと生ビールで乾杯"]
+      ]
+    },
+    couple: {
+      title: "カップルでゆったりデートコース",
+      intro: "昼は静かな緑と水の世界、夜は日本新三大夜景で締めるロマンチックな1日です。",
+      steps: [
+        ["午前", "北海道大学", "イチョウ並木を散歩"],
+        ["昼", "AOAO SAPPORO", "ペンギンと光の水槽を眺める"],
+        ["午後", "狸小路でカフェ休憩", "買い物しながらひと息"],
+        ["夜", "藻岩山の夜景", "夕暮れから夜景へ"]
+      ]
+    },
+    married: {
+      title: "夫婦で味わう大人の札幌コース",
+      intro: "歴史と自然をゆっくり巡り、最後は温泉でくつろぐ、落ち着いた旅の組み立てです。",
+      steps: [
+        ["午前", "赤れんが庁舎・時計台", "明治の建築を巡る歴史散歩"],
+        ["昼", "二条市場", "旬の海の幸を味わう"],
+        ["午後", "北海道神宮・円山公園", "静かな杜を参拝・散策"],
+        ["夜", "定山渓温泉に1泊", "渓谷の景色と温泉でゆっくり"]
+      ]
+    },
+    family: {
+      title: "ファミリーで楽しむ1日コース",
+      intro: "動物とお菓子と広い公園。子どもの体力に合わせて、移動は無理のない順番にしました。",
+      steps: [
+        ["午前", "円山動物園", "ホッキョクグマの泳ぎを見学"],
+        ["昼", "北海道神宮・円山公園", "茶屋で休憩しながら散策"],
+        ["午後", "白い恋人パーク", "お菓子作り体験と中庭で遊ぶ"],
+        ["夕方", "大通公園", "テレビ塔から夕景を眺める"]
+      ]
+    }
+  };
+  var LABELS = { all:"", friends:"友達同士", couple:"カップル", married:"夫婦", family:"ファミリー" };
+  var SEASON_LABELS = { all:"", year:"通年", spring:"春", summer:"夏", autumn:"秋", winter:"冬" };
+  var SEASON_COURSES = {
+    spring: {
+      title: "春の札幌・季節プラン",
+      intro: "桜からライラックへ。札幌の春は短い分、次々と花が咲き替わります。",
+      steps: [
+        ["4月下旬〜5月上旬", "円山公園・北海道神宮の桜", "ゴールデンウィークが見頃の中心"],
+        ["5月上旬", "円山動物園", "花見と合わせて半日コースに"],
+        ["5月中旬〜下旬", "さっぽろライラックまつり", "大通公園でワインと音楽を"],
+        ["夕方", "藻岩山の夕景・夜景", "澄んだ春の空で締めくくり"]
+      ]
+    },
+    summer: {
+      title: "夏の札幌・季節プラン",
+      intro: "踊り、花火、ビアガーデン。涼しい夏の夜を楽しむイベントが続きます。",
+      steps: [
+        ["6月上旬", "YOSAKOIソーラン祭り", "大通公園の演舞に熱狂"],
+        ["7月上旬〜中旬", "真駒内花火大会", "音楽とシンクロする約22,000発"],
+        ["7月下旬", "道新・UHB花火大会", "豊平川で浴衣の夜を"],
+        ["7月中旬〜8月中旬", "大通ビアガーデン", "涼しい夜風と乾杯"]
+      ]
+    },
+    autumn: {
+      title: "秋の札幌・季節プラン",
+      intro: "芸術花火から食の祭典、紅葉へ。秋の札幌は味覚と色づきの季節です。",
+      steps: [
+        ["9月上旬", "モエレ沼芸術花火", "澄んだ秋空のフィナーレ花火"],
+        ["9月中旬〜10月上旬", "さっぽろオータムフェスト", "北海道グルメを食べ比べ"],
+        ["10月中旬", "定山渓の紅葉と温泉", "渓谷の色づきを眺めて入浴"],
+        ["10月下旬〜11月上旬", "北大イチョウ並木・中島公園", "黄金色の並木を散歩"]
+      ]
+    },
+    winter: {
+      title: "冬の札幌・季節プラン",
+      intro: "イルミネーションから雪まつりまで、雪と光のイベントが冬を通して続きます。",
+      steps: [
+        ["11月〜12月25日", "ホワイトイルミネーション", "ミュンヘン・クリスマス市と一緒に"],
+        ["11月3日〜12月25日", "ファクトリーのクリスマスツリー", "屋内で音楽と光のショー"],
+        ["1月20日〜2月28日", "定山渓・雪灯路", "温泉泊と灯りの夜散歩"],
+        ["2月4日〜11日", "さっぽろ雪まつり", "大雪像と氷像、夜のライトアップ"]
+      ]
+    }
+  };
+
+  var cat = "all", season = "all", rainOnly = false;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll(".cat-btn"));
+  var seasonBtns = Array.prototype.slice.call(document.querySelectorAll(".season-btn"));
+  var seasonDivider = document.getElementById("seasonDivider");
+  var yearDivider = document.getElementById("yearDivider");
+
+  // 通年スポット（季節限定でないカード）に「通年」バッジを付ける
+  cards.forEach(function(card){
+    if (card.getAttribute("data-season")) return;
+    var badges = card.querySelector(".badges");
+    if (!badges) return;
+    var badge = document.createElement("span");
+    badge.className = "badge year-round";
+    badge.textContent = "通年";
+    badges.insertBefore(badge, badges.firstChild);
+  });
+  var qInput = document.getElementById("q");
+  var rainBtn = document.getElementById("rainBtn");
+  var countline = document.getElementById("countline");
+  var empty = document.getElementById("empty");
+
+  function renderCourse(){
+    var c = SEASON_COURSES[season] || COURSES[cat];
+    document.getElementById("courseTitle").textContent = c.title;
+    document.getElementById("courseIntro").textContent = c.intro;
+    var ol = document.getElementById("courseSteps");
+    ol.innerHTML = "";
+    c.steps.forEach(function(s){
+      var li = document.createElement("li");
+      var when = document.createElement("span"); when.className = "when"; when.textContent = s[0];
+      var what = document.createElement("span"); what.className = "what"; what.textContent = s[1];
+      var note = document.createElement("span"); note.className = "note"; note.textContent = s[2];
+      li.appendChild(when); li.appendChild(what); li.appendChild(note);
+      ol.appendChild(li);
+    });
+  }
+
+  function apply(){
+    var q = qInput.value.trim().toLowerCase();
+    var shown = 0;
+    // 季節タブ（春・夏・秋・冬）では、その季節限定に加えて通年スポットも表示する
+    var isSeason = ["spring", "summer", "autumn", "winter"].indexOf(season) !== -1;
+    cards.forEach(function(card){
+      var cats = card.getAttribute("data-cats").split(" ");
+      var okCat = (cat === "all" || cats.indexOf(cat) !== -1);
+      var cardSeason = card.getAttribute("data-season") || "year";
+      var okSeason = (season === "all" || cardSeason === season || (isSeason && cardSeason === "year"));
+      var okRain = (!rainOnly || card.getAttribute("data-rain") === "1");
+      var hay = (card.textContent + " " + (card.getAttribute("data-key") || "")).toLowerCase();
+      var okQ = (!q || hay.indexOf(q) !== -1);
+      var show = okCat && okSeason && okRain && okQ;
+      card.hidden = !show;
+      // 季節タブでは季節限定を先に、通年スポットを後に並べる
+      card.style.order = isSeason
+        ? (cardSeason === "year" ? 3 : 1)
+        : (cardSeason === "year" ? 1 : 3);
+      if (show) shown++;
+    });
+    var seasonalShown = cards.some(function(card){
+      return !card.hidden && card.getAttribute("data-season");
+    });
+    var yearShown = cards.some(function(card){
+      return !card.hidden && !card.getAttribute("data-season");
+    });
+    if (seasonDivider) {
+      seasonDivider.hidden = !seasonalShown;
+      seasonDivider.style.order = isSeason ? 0 : 2;
+      var sdTitle = seasonDivider.querySelector("h2");
+      var sdText = seasonDivider.querySelector("p");
+      if (isSeason) {
+        sdTitle.textContent = SEASON_LABELS[season] + "限定イベント";
+        sdText.textContent = SEASON_LABELS[season] + "だけのイベントです。続いて、通年行けるスポットも表示しています。開催日程は年により変わるため、お出かけ前に公式情報をご確認ください。";
+      } else {
+        sdTitle.textContent = "季節限定イベント";
+        sdText.textContent = "花火・イルミネーション・お祭りなど、その季節にしか出会えない13件。開催日程は年により変わるため、お出かけ前に公式情報をご確認ください。";
+      }
+    }
+    if (yearDivider) {
+      yearDivider.hidden = !yearShown;
+      yearDivider.style.order = isSeason ? 2 : 0;
+    }
+    var label = (SEASON_LABELS[season] ? SEASON_LABELS[season] + " " : "") + (LABELS[cat] ? LABELS[cat] + "向け " : "");
+    countline.innerHTML = "";
+    var strong = document.createElement("strong");
+    strong.textContent = label + shown + "スポット・イベント";
+    countline.appendChild(strong);
+    countline.appendChild(document.createTextNode("を表示中" + (rainOnly ? "（雨の日でもOK）" : "")));
+    empty.classList.toggle("show", shown === 0);
+    renderCourse();
+  }
+
+  catBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      cat = btn.getAttribute("data-cat");
+      catBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      apply();
+    });
+  });
+  qInput.addEventListener("input", apply);
+  rainBtn.addEventListener("click", function(){
+    rainOnly = !rainOnly;
+    rainBtn.setAttribute("aria-pressed", rainOnly ? "true" : "false");
+    apply();
+  });
+  function setSeason(next){
+    season = next;
+    seasonBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-season") === season ? "true" : "false"); });
+    apply();
+  }
+  seasonBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ setSeason(btn.getAttribute("data-season")); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-season-jump]")).forEach(function(el){
+    el.addEventListener("click", function(){
+      setSeason(el.getAttribute("data-season-jump"));
+      document.getElementById("countline").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  (function markCurrentSeason(){
+    var m = new Date().getMonth() + 1;
+    var cur = (m >= 3 && m <= 5) ? "spring" : (m >= 6 && m <= 8) ? "summer" : (m >= 9 && m <= 11) ? "autumn" : "winter";
+    var el = document.querySelector('[data-season-jump="' + cur + '"]');
+    if (el) el.classList.add("is-now");
+  })();
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    cat = "all"; season = "all"; rainOnly = false; qInput.value = "";
+    seasonBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-season") === "all" ? "true" : "false"); });
+    catBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false"); });
+    rainBtn.setAttribute("aria-pressed", "false");
+    apply();
+  });
+
+  apply();
+})();
+</script>
+<script>
+(function(){
+  var SEASONS = {
+    spring: { title:"札幌・春", sub:"桜とライラックの季節", head:"春限定イベント", events:[
+      { name:"円山公園・北海道神宮の桜", period:"例年4月下旬〜5月上旬" },
+      { name:"さっぽろライラックまつり", period:"例年5月中旬〜下旬" }
+    ]},
+    summer: { title:"札幌・夏", sub:"花火とビアガーデンの季節", head:"夏限定イベント", events:[
+      { name:"YOSAKOIソーラン祭り", period:"例年6月上旬" },
+      { name:"真駒内花火大会", period:"例年7月上旬〜中旬" },
+      { name:"道新・UHB花火大会", period:"例年7月下旬" },
+      { name:"大通ビアガーデン", period:"例年7月中旬〜8月中旬" }
+    ]},
+    autumn: { title:"札幌・秋", sub:"食と紅葉の季節", head:"秋限定イベント", events:[
+      { name:"モエレ沼芸術花火", period:"例年9月上旬" },
+      { name:"さっぽろオータムフェスト", period:"例年9月中旬〜10月上旬" },
+      { name:"紅葉めぐり", period:"10月中旬〜11月上旬" }
+    ]},
+    winter: { title:"札幌・冬", sub:"雪と光の季節", head:"冬限定イベント", events:[
+      { name:"ホワイトイルミネーション", period:"11/20〜3/14", start:"2026-11-20", end:"2027-03-14" },
+      { name:"ファクトリーのツリー", period:"11/3〜12/25", start:"2026-11-03", end:"2026-12-25" },
+      { name:"定山渓・雪灯路", period:"1/20〜2/28", start:"2027-01-20", end:"2027-02-28" },
+      { name:"さっぽろ雪まつり", period:"2/4〜2/11", start:"2027-02-04", end:"2027-02-11" }
+    ]}
+  };
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var m = now.getMonth() + 1;
+  var key = (m >= 3 && m <= 5) ? "spring" : (m >= 6 && m <= 8) ? "summer" : (m >= 9 && m <= 11) ? "autumn" : "winter";
+  var data = SEASONS[key];
+
+  function statusOf(ev){
+    if (!ev.start) return null;
+    var start = new Date(ev.start + "T00:00:00");
+    var end = new Date(ev.end + "T00:00:00");
+    if (today > end) return { order:2, label:"終了", cls:"" };
+    if (today >= start) return { order:0, label:"開催中", cls:"now" };
+    var days = Math.round((start - today) / 86400000);
+    return { order:1, label:"あと" + days + "日", cls:"" };
+  }
+
+  var events = data.events.map(function(ev, i){
+    return { ev:ev, i:i, status:statusOf(ev) };
+  }).sort(function(a, b){
+    var ao = a.status ? a.status.order : 0;
+    var bo = b.status ? b.status.order : 0;
+    return (ao - bo) || (a.i - b.i);
+  });
+
+  var widget = document.getElementById("widget");
+  widget.setAttribute("data-season", key);
+  document.getElementById("wTitle").textContent = data.title;
+  document.getElementById("wSub").textContent = data.sub;
+  document.getElementById("wTitleSmall").textContent = data.title;
+  document.getElementById("wSubSmall").textContent = data.sub;
+  document.getElementById("wHead").textContent = data.head;
+
+  var list = document.getElementById("wList");
+  list.innerHTML = "";
+  events.forEach(function(item){
+    var li = document.createElement("li");
+    if (item.status && item.status.order === 2) li.className = "ended";
+    var name = document.createElement("span"); name.className = "w-name"; name.textContent = item.ev.name;
+    var period = document.createElement("span"); period.className = "w-period"; period.textContent = item.ev.period;
+    li.appendChild(name); li.appendChild(period);
+    if (item.status){
+      var pill = document.createElement("span");
+      pill.className = "w-pill" + (item.status.cls ? " " + item.status.cls : "");
+      pill.textContent = item.status.label;
+      li.appendChild(pill);
+    }
+    list.appendChild(li);
+  });
+
+  var rest = events.length - 1;
+  var firstStatus = events.length && events[0].status ? events[0].status.label + "｜" : "";
+  document.getElementById("wMore").textContent = rest > 0 ? (firstStatus ? firstStatus + "ほか" + rest + "件" : data.head.replace("イベント", "") + " ほか" + rest + "件") : firstStatus.replace("｜", "");
+})();
+</script>
+<script>
+(function(){
+  // 「最終更新」表示は <head> の page-updated / data-as-of から生成する。
+  // 再構築時はその1か所（と静的テキスト）を実際の更新時刻に書き換えること。
+  function fmtDateTime(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v || "");
+    return m ? (+m[1]) + "年" + (+m[2]) + "月" + (+m[3]) + "日 " + m[4] + ":" + m[5] : null;
+  }
+  function fmtDate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || "");
+    return m ? (+m[1]) + "年" + (+m[2]) + "月" + (+m[3]) + "日" : null;
+  }
+  var updMeta = document.querySelector('meta[name="page-updated"]');
+  var dataMeta = document.querySelector('meta[name="data-as-of"]');
+  var upd = updMeta && fmtDateTime(updMeta.getAttribute("content"));
+  var data = dataMeta && fmtDate(dataMeta.getAttribute("content"));
+  if (upd) Array.prototype.forEach.call(document.querySelectorAll(".page-updated-at"), function(el){
+    el.textContent = upd;
+    el.setAttribute("datetime", updMeta.getAttribute("content"));
+  });
+  if (data) Array.prototype.forEach.call(document.querySelectorAll(".data-as-of"), function(el){
+    el.textContent = data;
+    el.setAttribute("datetime", dataMeta.getAttribute("content"));
+  });
+})();
+</script>
+</body>
+</html>
