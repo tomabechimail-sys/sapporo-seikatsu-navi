@@ -1,9 +1,1338 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雪・凍結・灯油</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　雪・凍結・灯油</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/zha-huang-shi-dong-nokun-223d29b5-mxr6xogqxgxuxhx06/llO_iFix6cqHRkLK6mzYQoq41z-668zRjgxlSvmfzN0?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e7490">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7490'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23ffffff'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<title>札幌市 冬の困りごとナビ（共有用）</title>
+<style>
+:root{color-scheme:light dark;--bg:#e6f4fa;--surface:#fff;--text:#0b2b3a;--dim:#3d5c6e;--border:#b8dcea;--accent:#0e7490;--on-accent:#fff;--red:#d9480f;--green:#1e7d32;--blue:#0e7490;--amber:#e8a317}
+@media (prefers-color-scheme:dark){:root{--bg:#06222e;--surface:#0d3342;--text:#f2fbff;--dim:#a8cede;--border:#1d4f63;--accent:#4cc9e8;--on-accent:#042530}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:768px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:30px;line-height:1.25;margin:4px 0 8px}
+h2{font-size:24px;margin:0 0 4px}
+h3{font-size:18px;margin:0}
+p{font-size:16px;line-height:1.65}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+a{color:inherit}
+.kicker{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;margin:0;padding:4px 14px;border-radius:999px;font-size:14px}
+.lead{margin:8px 0 0}
+.sticky-bar{position:sticky;top:0;z-index:30;margin:16px -16px 0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.situation-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.situation-chip{flex:0 0 auto;min-height:48px;border-radius:999px;padding:8px 16px;background:var(--surface);font-weight:800;font-size:16px;white-space:nowrap}
+.situation-chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.search-row{display:flex;gap:8px;margin-top:4px}
+.search-row input[type=text]{flex:1;min-width:0;margin-top:0;background:var(--surface)}
+.kw-clear{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--surface);padding:8px 12px;font-weight:700;font-size:16px}
+.call119-mini{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--red);color:#fff;padding:8px 14px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.updated{margin:8px 0 0;font-size:15px;font-weight:700;color:var(--dim)}
+.situations{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:640px){.situations{grid-template-columns:1fr 1fr}}
+.situation{min-height:64px;border-radius:16px;background:var(--red);color:#fff;text-align:left;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.situation:active{opacity:.82}
+.situation b{display:block;font-size:18px;line-height:1.4}
+.situation span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.note{background:var(--surface);border-radius:12px;padding:12px;margin-top:12px}
+.share-note{border:2px solid var(--border)}
+section.card{background:var(--surface);border-radius:16px;padding:20px;margin-top:24px}
+.emergency-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.big-call{min-height:72px;border-radius:16px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.big-call b{font-size:30px;line-height:1.1}
+.big-call span{font-weight:700}
+.call119{background:var(--red)} .call110{background:var(--blue)}
+.subbox{background:var(--bg);border-radius:12px;padding:16px;margin-top:16px}
+.subbox p{margin:4px 0 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:56px;border-radius:12px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:16px;background:var(--bg);text-align:center}
+.btn.phone{background:var(--green);color:#fff;font-size:18px;flex:1 1 200px}
+.btn.official{background:var(--accent);color:var(--on-accent)}
+.btn.surface{background:var(--surface)}
+.btn.danger{background:var(--red);color:#fff}
+details.card{background:var(--surface);border-radius:16px;padding:16px;margin-top:20px}
+details.sub{background:var(--bg);border-radius:12px;padding:16px;margin-top:12px}
+summary{cursor:pointer;font-size:18px;font-weight:800;min-height:36px;display:flex;align-items:center}
+ol,ul{font-size:16px;line-height:1.65}
+ol li,ul li{margin:6px 0}
+.warn{border:2px solid var(--red);border-radius:10px;padding:12px}
+.warn h3{color:var(--red)}
+label.field{display:block;font-weight:700;font-size:16px;margin-top:12px}
+input[type=text],input[type=tel],select{width:100%;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:4px}
+.primary{min-height:56px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;padding:10px 20px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.chips.scroll .chip{flex:0 0 auto;white-space:nowrap}
+.chip{min-height:48px;border-radius:999px;padding:8px 16px;background:var(--surface);font-weight:700;font-size:16px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.chip.inbox{background:var(--bg)}
+.urgency{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+@media(min-width:640px){.urgency{grid-template-columns:repeat(4,1fr)}}
+.urgency button{min-height:52px;border-radius:12px;background:var(--surface);font-weight:800;font-size:16px;padding:8px}
+.urgency button[aria-pressed=true]{background:var(--red);color:#fff}
+.filters{background:var(--surface);border-radius:16px;padding:16px;margin-top:16px}
+.filter-grid{display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:640px){.filter-grid{grid-template-columns:1fr 1fr 1fr;gap:12px}}
+.count{font-size:18px;font-weight:800;margin:16px 0 0}
+.provider{background:var(--surface);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.fav-star{color:#b97d0a}
+.provider-actions{display:flex;gap:8px;margin-top:12px}
+.provider-actions .btn.phone{flex:1 1 auto;min-width:0}
+.detail-toggle{flex:0 0 auto;min-height:56px;border-radius:12px;background:var(--bg);padding:10px 16px;font-weight:800;font-size:16px}
+.provider-detail{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.more-btn{width:100%;min-height:60px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;margin-top:16px;padding:12px 20px}
+.all-shown{background:var(--surface);border-radius:16px;padding:16px;text-align:center;font-weight:700;font-size:16px;margin-top:16px}
+.provider-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.provider h3{font-size:20px;line-height:1.4}
+.fav{min-width:48px;min-height:48px;border-radius:999px;background:var(--bg);font-size:24px;line-height:1;color:var(--accent)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{border-radius:999px;background:var(--bg);padding:4px 10px;font-size:14px;font-weight:700}
+.badge.red{background:var(--red);color:#fff}.badge.green{background:var(--green);color:#fff}
+.badge.blue{background:var(--blue);color:#fff}.badge.amber{background:var(--amber);color:#000}
+dl{margin:12px 0 0;font-size:16px;line-height:1.65}
+dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;margin:0}
+.dim{color:var(--dim);font-size:14px}
+.check{width:100%;min-height:52px;border-radius:12px;background:var(--bg);text-align:left;padding:12px;font-size:17px;display:flex;gap:12px;align-items:center;margin-top:8px}
+.check .box{flex:0 0 auto;width:28px;height:28px;border:2px solid var(--dim);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.check[aria-pressed=true] .label{text-decoration:line-through;opacity:.6}
+.check[aria-pressed=true] .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.official-link{display:flex;align-items:center;min-height:56px;border-radius:12px;background:var(--bg);padding:10px 16px;font-size:17px;font-weight:700;text-decoration:none;margin-top:8px}
+.empty{background:var(--surface);border-radius:16px;padding:20px;font-size:18px;margin-top:16px}
+.kind{background:var(--surface);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.freeze-badge{border-radius:999px;padding:4px 12px;font-size:16px;font-weight:800;color:#fff}
+.progress{height:12px;overflow:hidden;border-radius:999px;background:var(--bg);margin-top:8px}
+.progress>div{height:100%;background:var(--green);width:0}
+.head-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.legal-footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:var(--dim)}
+.legal-footer p{font-size:14px;line-height:1.7;margin:0}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<main>
+<section>
+<p class="kicker">札幌市の冬の困りごと</p>
+<h1>今すぐ困っている</h1>
+<p class="lead">状況を選ぶと、すぐ対応できる業者・施設を先に表示します。最初は上位10件だけを表示し、続きは「さらに10件見る」で開けます。<span id="counts"></span></p>
+
+<p class="updated">最終更新：2026年12月13日 09:52（ページ更新）／掲載データ時点：2026年12月12日（時刻は未確認）</p>
+<div class="situations" id="situations"></div>
+<p class="note">賃貸・アパートの方は、まず大家さん・管理会社へ連絡を。水道管が凍ったときは、タオルを巻いてぬるま湯をゆっくりかけてください（直接お湯・直火は破裂や火災の危険）。</p>
+<p class="note share-note">掲載情報は<strong>2026年12月12日時点</strong>の固定データです。この共有ページは自動更新されません（ホーム画面ウィジェットもありません）。お気に入り・マイ緊急連絡先・冬支度チェックリスト・区・基準地点・検索条件は<strong>この端末内に保存されます。外部には送信されません</strong>。次回開いたときも復元されます（別の端末・ブラウザとは共有されず、ブラウザの履歴・サイトデータを消すと消えます）。現在地の座標と「電話する前の確認チェックリスト」は保存されません。今日の凍結注意だけは、開いたときに気象庁の予報を取得して表示します（取得できないときは「要確認」と表示します）。</p>
+<div class="btnrow">
+<button type="button" class="btn" id="clear-saved">保存データをすべて消去</button>
+<p id="clear-msg" role="status" style="margin:0"></p>
+</div>
+<p class="note warn" id="storage-status" role="status" hidden></p>
+</section>
+
+<div class="sticky-bar">
+<div class="situation-row" id="sticky-situations" role="group" aria-label="状況から探す（上部固定）"></div>
+<div class="search-row">
+<label class="sr-only" for="kw-sticky">キーワード検索（上部固定）</label>
+<input type="text" id="kw-sticky" placeholder="キーワード検索" autocomplete="off">
+<button type="button" class="kw-clear" id="kw-clear" aria-label="検索をクリア" hidden>クリア</button>
+<a class="call119-mini" href="tel:119" aria-label="119番 火事・救急に電話する（上部固定）">119 火事・救急</a>
+</div>
+</div>
+
+<section class="card" aria-label="今日の凍結注意">
+<div class="head-row"><h2>今日の凍結注意</h2><span class="freeze-badge" id="freeze-badge" style="background:#3d5c6e">確認中</span></div>
+<div id="freeze-body"><p>気象庁の予報を確認中…</p></div>
+<div class="btnrow">
+<button type="button" class="btn official" id="freeze-refresh">最新の予報を確認</button>
+<a class="btn" href="https://www.data.jma.go.jp/multi/warn/index.html?lang=jp" target="_blank" rel="noreferrer" aria-label="気象庁 警報・注意報">気象庁 警報・注意報 ↗</a>
+</div>
+</section>
+
+<section class="card">
+<h2>緊急連絡先</h2>
+<div class="emergency-grid">
+<a class="big-call call119" href="tel:119" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
+<a class="big-call call110" href="tel:110" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
+</div>
+<div id="emergency"></div>
+<p>札幌市役所 代表：<a href="tel:0112112111" aria-label="札幌市役所代表 011-211-2111に電話する"><strong>011-211-2111</strong></a>／札幌市コールセンター（年中無休8時～21時）：<a href="tel:0112224894" aria-label="札幌市コールセンター 011-222-4894に電話する"><strong>011-222-4894</strong></a></p>
+</section>
+
+<section class="card">
+<h2>マイ緊急連絡先</h2>
+<p>管理会社、契約中の灯油会社、自動車保険のロードサービス、よく頼む業者を入れておくと、ワンタップで電話できます。登録内容（名称・種類・電話番号・メモ）は<strong>この端末・ブラウザ内にのみ保存され、外部へ送信されません</strong>。次回開いたときも表示されます。消すときは各連絡先の「削除」→「本当に削除」を押してください（ブラウザの履歴・サイトデータを消しても消えます）。別の端末・ブラウザとは共有されません。共用の端末では登録しないでください。</p>
+<div id="contacts"></div>
+<form id="contact-form">
+<p style="font-size:18px;font-weight:800" id="contact-form-title">連絡先を登録</p>
+<label class="field">名称（必須）<input type="text" id="c-name" placeholder="例：○○不動産 管理部" autocomplete="off" maxlength="100"></label>
+<label class="field">種類<select id="c-kind"></select></label>
+<label class="field">電話番号（必須）<input type="tel" id="c-phone" placeholder="例：011-000-0000" autocomplete="off" maxlength="30"></label>
+<label class="field">メモ<input type="text" id="c-memo" placeholder="例：夜間は留守電、契約番号など" autocomplete="off" maxlength="200"></label>
+<div class="btnrow">
+<button type="submit" class="primary" id="c-submit">登録する</button>
+<button type="button" class="btn" id="c-cancel" hidden>編集をやめる</button>
+</div>
+<p id="c-msg" role="status"></p>
+</form>
+</section>
+
+<section class="card">
+<h2>自分でできる応急処置</h2>
+<p>業者を呼ぶ前に確認できる手順です。危険な作業は無理せず、業者や119へつないでください。</p>
+<div id="diy"></div>
+</section>
+
+<section class="card">
+<h2>福祉除雪・札幌市の制度</h2>
+<p>自力での除雪が難しい世帯向けの福祉除雪や、町内会向けの排雪制度など、札幌市の公式制度です（令和8年度＝2026年度の情報）。個人向けの屋根雪下ろし助成は、市の公式情報では確認できませんでした。</p>
+<div id="systems"></div>
+<p>福祉除雪の相談先は区社会福祉協議会です（中央011-281-6113、北011-757-2482、東011-741-6440、白石011-861-3700、厚別011-895-2483、豊平011-815-2940、清田011-889-2491、南011-582-2415、西011-641-6996、手稲011-681-2644）。</p>
+</section>
+
+<section class="card">
+<h2>冬支度チェックリスト</h2>
+<p>チェックはこの端末・ブラウザ内に保存され、次回開いたときも復元されます。すべて未完了に戻すときは下の「チェックをリセット」を使ってください。</p>
+<p id="prep-count"></p>
+<div class="progress" role="progressbar" aria-label="冬支度の進み具合" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="prep-progress"><div id="prep-bar"></div></div>
+<div id="winter-prep"></div>
+<div class="btnrow">
+<button type="button" class="btn" id="prep-reset">チェックをリセット</button>
+<p id="prep-msg" role="status" style="margin:0"></p>
+</div>
+</section>
+
+<details class="card">
+<summary>使い方ガイド（初めての方へ）</summary>
+<ol>
+<li>上の「今すぐ困っている」ボタン、画面上部に固定された状況ボタン、または下の目的カテゴリーを選びます。一覧は最初に上位10件だけ表示し、続きは「さらに10件見る」で追加できます。状況ボタン・検索欄・119はスクロール中も上部に固定されています。</li>
+<li>カードは名前・カテゴリ・営業状況・距離・電話ボタンのコンパクト表示です。「詳細」を押すと住所・営業時間・料金・公式リンク・お気に入りが開きます。</li>
+<li>「今すぐ／今日中／予約でよい」で緊急度を絞れます。「予約でよい」は、その時点で「今すぐ」「今日中」対応でない業者・施設（シーズン契約・事前予約が中心のほか、定休日や営業時間外などで今日対応できないもの）を表示します。曜日・時刻で対象が変わります。「今営業中」だけの表示もできます。</li>
+<li>キーワード検索は、名前・対応エリア・住所だけでなく、区・営業時間・定休日・料金・電話番号も対象です。スペースで区切ると複数語すべてを含むものに絞れます。全角・半角、ひらがな・カタカナ、電話番号のハイフンの有無などの表記ゆれにも対応しています。</li>
+<li>電話番号のボタンを押すと、そのまま電話がかけられます。</li>
+<li>カードの「詳細」を開いて「☆ お気に入りに保存」を押すとお気に入りに保存され、この端末・ブラウザ内に残ります。下の「お気に入り」ボタンで絞り込めます。もう一度押す（★）とお気に入りから外れます。</li>
+<li>料金は公式に書かれているものだけ表示しています。「料金は要確認」の業者は、電話で総額を確認してから頼んでください。</li>
+<li>冬支度チェックリスト、マイ緊急連絡先、区・基準地点・検索条件もこの端末内に保存されます。外部には送信されません。次回開いたときも復元され、別の端末・ブラウザとは共有されません。まとめて消すときは上部の「保存データをすべて消去」を使ってください。現在地の座標と電話前チェックは保存されません。</li>
+</ol>
+</details>
+
+<section id="list-section" style="margin-top:28px;scroll-margin-top:132px">
+<h2>業者・施設を探す</h2>
+<p class="note" id="scope-note"></p>
+<div class="chips scroll" id="cats" role="group" aria-label="目的カテゴリー"></div>
+<div id="yukisute-note" hidden></div>
+<div class="urgency" id="urgency" role="group" aria-label="緊急度"></div>
+<div class="filters">
+<label class="field" style="margin-top:0">キーワード検索<input type="text" id="kw" placeholder="例：北区 灯油、日曜、55000円" autocomplete="off"></label>
+<div class="filter-grid">
+<label class="field">所在地の区・エリア<select id="district"></select></label>
+<label class="field">距離の基準<select id="base"></select></label>
+<label class="field">並び替え<select id="sort">
+<option value="recommended">緊急対応・電話・料金を優先</option>
+<option value="distance">距離が近い順</option>
+<option value="name">名前順</option>
+</select></label>
+</div>
+<p id="pos-msg"></p>
+<p class="dim">区・基準地点・検索条件はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（外部に送信されず、保存もされません。次回開いたときは「現在地から」を選び直してください）。</p>
+<div class="chips" id="toggles"></div>
+</div>
+<p class="count" id="result-count" role="status"></p>
+<p id="fav-msg" role="status"></p>
+<div id="list"></div>
+<div id="list-more"></div>
+</section>
+
+<section class="card">
+<h2>電話する前の確認チェックリスト</h2>
+<p>業者に電話したら、作業を頼む前にこの項目を確認しましょう。タップでチェックできます（この電話前チェックは保存されません）。</p>
+<div id="checklist"></div>
+<div class="warn" style="margin-top:16px">
+<h3>高額請求トラブルを避けるために</h3>
+<ul>
+<li>「今すぐ契約しないと大変なことになる」と急かされても、その場で即決しない。</li>
+<li>作業前に総額と内訳を聞き、納得できない金額なら断る。緊急でない場合は複数の業者から見積りを取る（市の案内）。</li>
+<li>見積りが有料の場合もあるので、事前に確認する。</li>
+<li>水道局が凍結修繕を業者に委託することはありません。「市役所から来た」という訪問には注意を。</li>
+<li>困ったら札幌市消費者センター（011-728-2121）など公的な相談窓口へ。契約書・領収書は必ず受け取る。</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>札幌市の公式情報</h2>
+<div id="official"></div>
+<p>雪堆積場は年末年始（12月30日9時～1月3日17時）は原則閉鎖です。行く前に開設状況をご確認ください。札幌市コールセンター 011-222-4894（年中無休8時～21時）でも雪堆積場の開設状況を案内しています。</p>
+<p class="dim">営業時間・料金・対応可否は変わることがあります。電話で最新情報をご確認ください。距離は所在地の町名の位置からの目安です。掲載情報は2026年12月12日に公式情報で確認した固定データで、この共有ページでは自動更新されません。</p>
+</section>
+<footer class="legal-footer">
+<p>最終更新：2026年12月13日 09:52（ページ更新）／掲載データ時点：2026年12月12日（時刻は未確認）。この共有ページは自動更新されません。</p>
+<p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+<p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各事業者へ直接ご確認ください。緊急時は119・110へ。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>
+</footer>
+</main>
+<script>
+"use strict";
+var CATS=[
+{key:"josetsu",label:"除雪代行",icon:"❄"},
+{key:"yane",label:"屋根の雪下ろし",icon:"🏠"},
+{key:"yukisute",label:"雪捨て場",icon:"🚛"},
+{key:"suido",label:"水道凍結・水道修理",icon:"🚰"},
+{key:"kyuto",label:"給湯器・ボイラー故障",icon:"♨"},
+{key:"touyu",label:"灯油配送",icon:"🛢"},
+{key:"road",label:"車のバッテリー・ロードサービス",icon:"🚗"},
+{key:"tire",label:"タイヤ交換・保管",icon:"🛞"},
+{key:"danbo",label:"暖房・ストーブ修理",icon:"🔥"},
+{key:"rakusetsu",label:"落雪・氷柱対応",icon:"🧊"},
+{key:"josetsuki",label:"除雪機の修理・レンタル",icon:"🛠"}];
+function catLabel(k){for(var i=0;i<CATS.length;i++)if(CATS[i].key===k)return CATS[i].label;return k;}
+var SITUATIONS=[
+{label:"水道が凍った・水が出ない",short:"水道凍結",sub:"水道凍結・修理（今すぐ）へ",cat:"suido",urgency:"now"},
+{label:"お湯が出ない・給湯器が止まった",short:"給湯器",sub:"給湯器・ボイラー（今すぐ）へ",cat:"kyuto",urgency:"now"},
+{label:"車が動かない・バッテリー上がり",short:"車・バッテリー",sub:"ロードサービス（今すぐ）へ",cat:"road",urgency:"now"},
+{label:"屋根の雪・落雪が心配",short:"屋根雪・落雪",sub:"屋根の雪下ろし（今日中）へ",cat:"yane",urgency:"today"},
+{label:"ストーブが点かない・暖房が止まった",short:"ストーブ",sub:"暖房・ストーブ修理（今日中）へ",cat:"danbo",urgency:"today"},
+{label:"灯油が切れそう",short:"灯油",sub:"灯油配送へ（注文期限に注意）",cat:"touyu",urgency:"all"},
+{label:"除雪機が動かない・借りたい",short:"除雪機",sub:"除雪機の修理・レンタルへ（レンタル明示は4件）",cat:"josetsuki",urgency:"all"}];
+var OFFICIAL_LINKS=[
+{label:"札幌市 雪堆積場に関するお知らせ（一般受入31か所）",url:"https://www.city.sapporo.jp/s084/30231.html"},
+{label:"札幌市 雪堆積場開設状況（開いている場所を確認）",url:"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},
+{label:"札幌市 除排雪作業についてのお問合せ（除雪センター）",url:"https://www.city.sapporo.jp/s084/13113.html"},
+{label:"札幌市 パートナーシップ排雪制度",url:"https://www.city.sapporo.jp/s084/12967.html"},
+{label:"札幌市水道局 水道が凍結したら",url:"https://www.city.sapporo.jp/suido/s121/23680.html"},
+{label:"札幌市 修繕工事・凍結修理を行う指定給水装置工事事業者",url:"https://www.city.sapporo.jp/suido/s122/45136.html"},
+{label:"札幌市水道局 冬のくらしガイド（パンフレット）",url:"https://www.city.sapporo.jp/suido/s126/27688.html"},
+{label:"札幌市 福祉除雪事業",url:"https://www.city.sapporo.jp/s057/5719.html"},
+{label:"札幌市 市民助成トラック制度",url:"https://www.city.sapporo.jp/s084/12997.html"},
+{label:"札幌市 小型除雪機購入費補助",url:"https://www.city.sapporo.jp/s084/164281.html"},
+{label:"札幌市 砂箱（滑り止め砂）の利用",url:"https://www.city.sapporo.jp/s084/164325.html"}];
+var CHECKLIST=["料金の内訳（作業料・部品代・出張費は別か）","出張費・夜間や休日の割増があるか","作業範囲（どこまでやってもらえるか）","キャンセル料がかかるか、いつからか","支払い方法（現金・カード・振込）","見積りは無料かどうか","総額の上限を確認してから作業開始してもらう"];
+var BASES=[
+{key:"station",label:"札幌駅から",lat:43.06866,lng:141.35078},
+{key:"odori",label:"大通から",lat:43.06017,lng:141.352},
+{key:"shinoro",label:"篠路駅から",lat:43.14513,lng:141.36422},
+{key:"current",label:"現在地から",lat:0,lng:0}];
+var EMERGENCY=[
+{title:"停電",desc:"北海道電力ネットワークの停電情報。自動音声でも確認できます。",phone:"0120-165-597",phoneLabel:"停電情報 自動応答（24時間）",links:[{label:"停電情報マップ・一覧",url:"https://teiden-info.hepco.co.jp/teiden_top.html"},{label:"北海道電力ネットワーク 問い合わせ",url:"https://www.hepco.co.jp/network/stable_supply/safety/contact.html"}]},
+{title:"ガス漏れ・ガス臭い",desc:"火を使わず、換気扇や電気のスイッチにも触らず（火花の原因）、窓を開けて換気し、すぐ北ガスへ。プロパンは契約中の販売店へ。",phone:"0570-009190",phoneLabel:"北ガス ガス漏れ通報専用（24時間）",links:[{label:"北海道ガス 緊急連絡先",url:"https://www.hokkaido-gas.co.jp/utility/notice/index.html"},{label:"北海道ガス ガスくさいときは",url:"https://www.hokkaido-gas.co.jp/safety/gasmore.html"}]},
+{title:"水道の凍結・漏水",desc:"凍結修繕は水道局では行いません。市の名簿で凍結修繕○の指定給水装置工事事業者へ。道路の水漏れ・急な断水は水道局電話受付センター（24時間）へ。",phone:"011-211-7770",phoneLabel:"札幌市水道局 電話受付センター",links:[{label:"水道が凍結したら（札幌市水道局）",url:"https://www.city.sapporo.jp/suido/s121/23680.html"},{label:"凍結修理を行う指定事業者一覧",url:"https://www.city.sapporo.jp/suido/s122/45136.html"}]},
+{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道の除雪は除雪センター（12月1日～3月20日）。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"札幌市 除雪センター連絡先",url:"https://www.city.sapporo.jp/s084/13113.html"},{label:"道路緊急ダイヤル#9910（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
+{title:"JR・地下鉄・バスの運休",desc:"JR北海道の運行情報と、札幌市交通局・北海道中央バス・じょうてつバスの案内。",phone:"0570-200-600",phoneLabel:"北海道中央バス 札幌ターミナル",links:[{label:"JR北海道 列車運行情報",url:"https://www3.jrhokkaido.co.jp/webunkou/"},{label:"北海道中央バス お問い合わせ先",url:"https://www.chuo-bus.co.jp/support/telephone/index.html"},{label:"じょうてつバス 運行状況",url:"https://www.jotetsu.co.jp/bus/contact/opstatus.html"}]},
+{title:"気象警報・注意報",desc:"気象庁の警報・注意報。北海道→石狩地方→札幌市を選んで確認してください。",links:[{label:"気象庁 警報・注意報",url:"https://www.data.jma.go.jp/multi/warn/index.html?lang=jp"}]}];
+var DIY=[
+{title:"水道管の凍結を防ぐ（水抜き・保温）",steps:["寝る前・外出前・長く家を空ける前は、水抜栓で水抜きをする（やり方はいつもの手順・管理会社の案内に従う）。","屋外や寒い場所の配管・蛇口は、保温材やタオルで包んで冷気に当てない。","賃貸・アパートの方は、まず大家さん・管理会社へ連絡する。"],warn:"やり方が分からないまま無理にバルブを回さないでください。分からなければ管理会社・業者へ。",sourceLabel:"札幌市水道局 水道が凍結したら",source:"https://www.city.sapporo.jp/suido/s121/23680.html"},
+{title:"水道が凍ったときの解氷",steps:["軽い凍結なら、蛇口や配管にタオルを巻き、ぬるま湯をゆっくりかけて温める。","解氷パイプがある場合は、封板を外してぬるま湯をゆっくり注ぐ。","便器が凍った場合も、ぬるま湯をゆっくり注ぐ。","直らない・水が漏れる場合は、市の名簿で凍結修繕○の指定給水装置工事事業者へ依頼する（水道局では凍結修繕を行いません）。"],warn:"熱湯は絶対にかけないでください。急な温度変化で配管や便器が破損し、やけどの危険もあります。市販の解氷器は火災の恐れがあるので慎重に。",sourceLabel:"札幌市水道局 水道が凍結したら",source:"https://www.city.sapporo.jp/suido/s121/23680.html"},
+{title:"給湯器・ボイラーが止まったとき",steps:["灯油の残量と、電源が入っているかを確認する。","エラー表示（番号）をメモし、取扱説明書の対処を確認する。原因を直さずに何度もリセットしない。","給排気口・排気筒の周りに雪や屋根からの落雪がたまっていないか確認し、ふさがっていれば雪を取り除く。"],warn:"排気筒が外れている・ふさがっているときは使わないでください。排ガスが室内に漏れる危険があります。すす・煙・油漏れがあればすぐ使用を中止し、販売店・業者へ連絡を。内部の分解・調整はしないでください。",sourceLabel:"長府製作所 取扱説明書（メーカー公式）",source:"https://www.chofu.co.jp/user_data/document/tori/20838070.pdf"},
+{title:"車が雪でスタックしたとき",steps:["まずハザードランプを点け、安全に降りられる場合は停止表示器材を車の後方に置く。二次事故防止が最優先。","タイヤ周りの雪をスコップで除ける（なければ足で踏み固める）。","前後に少しずつゆっくり動かして雪を踏み固める。アクセルを強く踏まない。","砂箱の砂を駆動輪の周りにまくと滑りにくくなる。脱出用プレートは進行方向から差し込み、周りに人がいないことを確認してゆっくり発進する。"],warn:"プレートや布は飛び出すことがあるので人を近づけないでください。自力脱出が難しい・危険な場所では早めにロードサービスへ。待つ間はマフラーが雪でふさがると一酸化炭素中毒の危険があるため、エンジンは切って待つのが原則です。",sourceLabel:"JAF 雪道でスタックしたとき",source:"https://jaf.or.jp/common/kuruma-qa/category-natural/subcategory-snow/faq144"},
+{title:"バッテリーが上がったとき",steps:["ブースターケーブルと救援車がある場合のみジャンプスタートを。ケーブルの被覆破れ・断線・クリップの緩みがあれば使わない。","救援車はエンジンを止め、つなぐ順番は「上がった車の＋ → 救援車の＋ → 救援車の− → 上がった車のエンジン金属部」。外すときは逆順。","ATはP、MTはNでサイドブレーキを確認。救援車を始動して回転を少し上げてから、上がった車を始動する。"],warn:"トラック（24V）は救援車にできません。ハイブリッド車は救援側になれません。始動できてもバッテリー寿命や充電系故障の可能性があるので、早めに点検を。不安なときはJAF・ロードサービスへ。",sourceLabel:"JAF バッテリー上がりの対処",source:"https://jaf.or.jp/common/kuruma-qa/category-trouble/subcategory-support/faq267"},
+{title:"屋根雪・落雪・氷柱の危険回避",steps:["暖かい日は落雪・落氷が起きやすいので、軒下に近づかない・歩かない。子どもが軒下で遊ばないよう声をかける。","建物の管理者は、看板やロープで歩行者に注意を促す。","屋根の雪下ろしは複数人で声を掛け合い、滑り止め・ヘルメット・命綱を正しく使い、携帯電話を持って行う。"],warn:"高所作業は転落の危険が大きいので、一人で無理をしないでください。危険な場合は業者へ。けが・閉じ込めなど緊急時は119へ。",sourceLabel:"北海道警察 冬の事故防止",source:"http://www.police.pref.hokkaido.lg.jp/info/chiiki/snow/snow.html"}];
+
+var SYSTEMS=[
+{title:"福祉除雪事業（令和8年度）",target:"道路に面した一戸建てで、近くに手伝える家族がおらず、自力で除雪できない高齢者・障がいのある方の世帯（要介護1以上、重度身体障害1・2級、要支援1・2で介護保険サービス継続利用など）",body:"道路側出入口（幅約1.5m）と玄関までの通路（約80cm）を、市の道路除雪日に正午頃まで1日1回除雪します。期間は2026年12月1日～2027年3月20日。負担金は市民税非課税世帯5,000円、課税世帯10,000円、生活保護世帯は無料です。",how:"令和8年度の申込（2026年8月12日～9月14日）は終了しています。転入・退院などで新たに必要になった場合は、お住まいの区の社会福祉協議会へ相談してください。作業を手伝う「地域協力員（除雪ボランティア）」の登録は随時受け付けています。",links:[{label:"札幌市 福祉除雪事業",url:"https://www.city.sapporo.jp/s057/5719.html"}]},
+{title:"パートナーシップ排雪制度（令和8年度）",target:"町内会などの地域排雪組織（個人では申し込めません）",body:"市が排雪しない生活道路を、地域・市・業者が費用を分担してシーズン1回排雪します。地域負担は標準断面516,400円/km、抑制断面361,500円/kmです。",how:"申込は2026年12月18日～2027年1月6日（閉庁日を除く）に各区土木部維持管理課へ（FAX可）。",links:[{label:"札幌市 パートナーシップ排雪制度",url:"https://www.city.sapporo.jp/s084/12967.html"}]},
+{title:"市民助成トラック制度",target:"町内会など",body:"地域の排雪に使う運搬トラックをシーズン1回無料で貸し出します。雪の積み込みや交通整理は地域側で行います。",how:"令和8年度も利用できますが、申込日程は2026年12月12日時点で市のページに未掲載です。各区土木部維持管理課へ確認してください。",links:[{label:"札幌市 市民助成トラック制度",url:"https://www.city.sapporo.jp/s084/12997.html"}]},
+{title:"小型除雪機購入費補助（令和8年度）",target:"町内会・除雪ボランティア団体（個人・企業は対象外）",body:"安全装置付き手押し式小型除雪機の新品購入費の1/2（上限500,000円）を補助します。市道の地域除雪に主に使い、補助年度を含め3年度継続することが条件です。",how:"購入の2週間以上前に申請が必要です。受付は2026年9月16日から。",phone:"011-211-2682",phoneLabel:"札幌市建設局雪対策室計画課",links:[{label:"札幌市 小型除雪機購入費補助",url:"https://www.city.sapporo.jp/s084/164281.html"}]},
+{title:"砂箱（滑り止め砂）",target:"どなたでも利用できます",body:"札幌駅前通や地下鉄・JR駅、都心の交差点付近などにある砂箱の砂を、凍った道路・歩道にまくことができます。申込は不要です。",how:"凍結路面の通報は地区除雪センター・区土木部へ。",links:[{label:"札幌市 砂箱の利用について",url:"https://www.city.sapporo.jp/s084/164325.html"}]}];
+var WINTER_PREP=[
+{key:"mizunuki",label:"水抜き栓の場所とやり方を確認した（賃貸は管理会社の案内を確認）"},
+{key:"haikan",label:"屋外・寒い場所の配管と蛇口を保温材やタオルで包んだ"},
+{key:"touyu",label:"灯油の残量を確認し、定期配送や注文先を決めた"},
+{key:"danbo",label:"ストーブ・給湯器の点検と、給排気口・排気筒周りの雪の確認をした"},
+{key:"tire",label:"冬タイヤに交換し、夏タイヤの保管場所を決めた"},
+{key:"battery",label:"車のバッテリーを点検した（ブースターケーブルも確認）"},
+{key:"josetsuki",label:"除雪機の点検・燃料補給をした（使う場合）"},
+{key:"yane",label:"屋根雪・落雪・氷柱の対策（軒下に物を置かない等）を確認した"},
+{key:"tools",label:"スコップ、滑り止め砂、解氷剤を用意した"},
+{key:"contacts",label:"管理会社・灯油会社・保険の連絡先をマイ緊急連絡先に入れた"},
+{key:"emergency-kit",label:"懐中電灯、モバイルバッテリー、カイロ、非常食を用意した"},
+{key:"car-kit",label:"車に毛布・牽引ロープ・脱出用プレートを積んだ"}];
+var FREEZE_LEVELS={
+high:{label:"凍結の危険が高い",color:"#d9480f",advice:"今夜は水抜きを必ず行い、屋外・寒い場所の配管は保温を。給湯器の凍結予防運転も確認してください。"},
+caution:{label:"凍結に注意",color:"#e8590c",advice:"寝る前・外出前に水抜きを。蛇口や配管が冷気に当たっていないか確認してください。"},
+watch:{label:"凍結の可能性あり",color:"#b45309",advice:"長く家を空ける場合は水抜きを。賃貸の方は管理会社の案内に従ってください。"},
+low:{label:"凍結の心配は小さい",color:"#1e7d32",advice:"予報上は凍結の心配は小さいですが、放射冷却で局地的に冷えることがあります。"},
+unknown:{label:"要確認",color:"#3d5c6e",advice:"予報を取得できませんでした。気象庁の警報・注意報と最低気温を確認してください。"}};
+var CONTACT_KINDS=[{key:"management",label:"管理会社"},{key:"touyu",label:"灯油"},{key:"insurance",label:"保険・ロードサービス"},{key:"provider",label:"業者"},{key:"other",label:"その他"}];
+function kindLabel(k){for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i].key===k)return CONTACT_KINDS[i].label;return "その他";}
+/* Providers: 2026-12-12 snapshot of the original app (131件、雪堆積場31か所・除雪機レンタル明示4件含む). */
+var PROVIDERS=[{"address":"札幌市豊平区平岸1条9丁目6番1号","area":"豊平区を中心に札幌市内全域（管理マンション・駐車場・店舗）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"土日祝・年末年始","district":"豊平区","emergency":false,"hours":"9:00～18:00","id":1,"is24":false,"lat":43.03199,"lng":141.36409,"name":"株式会社ランドホーム","note":"降雪10cm以上で出動、作業は午前2時からと明示。","openTime":"09:00","phone":"011-811-1171","price":"スポット4tダンプ9,900円（税込）、2台目以降8,800円、重機16,500円/時（税込）；シーズン12/1～3/31は現地見積","source":"http://landhome.jp/jyosetu.php","urgency":["reservation"],"url":"http://landhome.jp/jyosetu.php"},{"address":"札幌市白石区川北一条三丁目3番2号","area":"白石区・厚別区","cats":["josetsu","yane"],"checkedAt":"2026-12-12","closeTime":"18:30","closed":"月曜","district":"白石区","emergency":false,"hours":"電話受付 火～土9:30～18:30、日・祝9:30～17:30","id":2,"is24":false,"lat":43.06721,"lng":141.43601,"name":"株式会社白石雪だるま・除雪センター","note":"屋根の雪下ろしも公式明示。","openTime":"09:30","phone":"080-9321-8000","price":"シーズン4t×10回55,000円（税込）、大容量99,000円、スポット9,900円、屋根・駐車場11,000円/時・延長5,500円/30分","source":"https://shiroishi-yukidaruma.co.jp/","urgency":["today","reservation"],"url":"https://shiroishi-yukidaruma.co.jp/"},{"address":"札幌市南区真駒内本町1丁目1番1号","area":"南区（真駒内・石山・藤野・中の沢・南沢・北の沢）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"南区","emergency":false,"hours":"","id":3,"is24":false,"lat":43.01049,"lng":141.35314,"name":"岡本興業株式会社","note":"令和8年度シーズン募集を明示。","openTime":"","phone":"011-841-1435","price":"2026年12月～2027年3月シーズン10回45,000円（税込）、スポット4t/6m³ 10,000円（税込）","source":"https://www.okamotogroup.co.jp/tokusetsu/haisetsu/","urgency":["reservation"],"url":"https://www.okamotogroup.co.jp/tokusetsu/haisetsu/"},{"address":"札幌市北区新琴似町548-3","area":"北区新琴似2–12条10–17丁目・屯田4–8条7–12丁目、手稲区新発寒・前田・曙・明日風・星置（一般住宅シーズン）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"北区","emergency":false,"hours":"","id":4,"is24":false,"lat":43.13234,"lng":141.30353,"name":"株式会社ケンタ工業","note":"2026年シーズンの新規契約は定員到達・受付終了と公式に明示。空きは電話で確認。","openTime":"","phone":"011-788-3807","price":"シーズン10回 4t×1台55,000円（税込）、×2台88,000円（税込）、新規登録料初年度1,000円（税別）","source":"https://kenta-kougyou.co.jp/prf8008/","urgency":["reservation"],"url":"https://kenta-kougyou.co.jp/stb26924/"},{"address":"札幌市白石区東米里2124-214","area":"札幌市内・江別市・岩見沢市・苫小牧市・千歳市・恵庭市（他は相談）","cats":["josetsu","yane"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"","district":"白石区","emergency":false,"hours":"8:00～18:00","id":5,"is24":false,"lat":43.09606,"lng":141.44797,"name":"向井塗装株式会社","note":"屋根作業は最低2名と明示。","openTime":"08:00","phone":"090-1381-6943","price":"年間契約40,000円～（税込）、2tトラック8,800円（税込）+札幌市内交通費2,200円、屋根フラット3,000円/人時・三角5,000円/人時（税別）+交通費2,000円（税別）","source":"https://mukai-toso.com/company/","urgency":["today","reservation"],"url":"https://mukai-toso.com/snow/"},{"address":"札幌市豊平区美園3条7丁目1番1号","area":"札幌市全区および近郊","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"不定休","district":"豊平区","emergency":true,"hours":"9:00～18:00","id":6,"is24":false,"lat":43.0401,"lng":141.39075,"name":"合同会社Suiren（便利屋Suiren）","note":"最速当日対応・見積無料・日祝夜間割増を明示し、雪庇落としも事業内容に明示。","openTime":"09:00","phone":"050-1721-7337","price":"8,800円/時（税込）+交通費（清田・厚別・豊平・白石・中央は無料、東・北・西・南・手稲は1,100円）","source":"https://www.benriya-suiren.com/companyprofile/","urgency":["today","reservation"],"url":"https://www.benriya-suiren.com/shovel-snow-off/"},{"address":"","area":"札幌市全域および近郊（江別・北広島・小樽・恵庭・当別・石狩）","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜","district":"市内全域","emergency":false,"hours":"8:00～17:00","id":7,"is24":false,"lat":null,"lng":null,"name":"みうらリサイクル","note":"料金・条件は電話で最新情報を確認。","openTime":"08:00","phone":"0120-30-3756","price":"手作業除雪5,500円/30分・11,000円/時、屋根・雪庇2階まで6,500円/30分・13,000円/時、3階以上7,500円/30分・15,000円/時（いずれも税別、最低1時間）","source":"https://www.miurarecycle.jp/","urgency":["today","reservation"],"url":"https://www.miurarecycle.jp/snow-removal/"},{"address":"","area":"札幌市全区","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"","district":"市内全域","emergency":true,"hours":"9:00～19:00","id":8,"is24":false,"lat":null,"lng":null,"name":"札幌除雪代行スワット","note":"氷柱落とし・雪庇落とし・屋根の雪下ろしを明示し、休日・時間外は予約で対応可能と明示。","openTime":"09:00","phone":"011-206-9688","price":"シーズン家庭契約12～3月60,000円/月～（見積による）","source":"https://jyosetu.com/area.html","urgency":["today","reservation"],"url":"https://jyosetu.com/index.html"},{"address":"札幌市西区八軒1条西1丁目2番5","area":"西区・手稲区・北広島市・石狩市を中心、他区は相談","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"西区","emergency":false,"hours":"","id":9,"is24":false,"lat":43.07703,"lng":141.31927,"name":"株式会社タイガ（TAIGA）","note":"法人・中大規模施設向けで、雪庇・氷柱・屋根雪のスポット契約を明示。","openTime":"","phone":"011-632-0011","price":"排雪のみ4t 6,500円～、10t 15,000円～、他は問合せ","source":"https://taiga-ss.com/company/","urgency":["reservation"],"url":"https://taiga-ss.com/winter/"},{"address":"札幌市東区北19条東2丁目1-2 メゾンドリラ102","area":"札幌市・江別市・北広島市・小樽市・恵庭市・千歳市等","cats":["rakusetsu"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日曜","district":"東区","emergency":true,"hours":"9:00～18:00","id":10,"is24":false,"lat":43.08782,"lng":141.37617,"name":"株式会社Fuji Planning","note":"雪庇除去は見積・見積無料、緊急対応は可能な限りと明示。","openTime":"09:00","phone":"011-313-1533","price":"","source":"https://fujiplanning-sapporo.co.jp/company/","urgency":["today","reservation"],"url":"https://fujiplanning-sapporo.co.jp/snow-cornice-removal/"},{"address":"札幌市中央区盤渓264番地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"中央区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩12:00～13:00）","id":11,"is24":false,"lat":43.03175,"lng":141.27946,"name":"札幌市雪堆積場 盤渓地区","note":"12月21日9時開設予定（それまでは利用不可）。手おろし受入可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-614-5800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市北区篠路町上篠路356","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"","closed":"土曜9時～日曜9時","district":"北区","emergency":true,"hours":"24時間（休憩12:30～13:30、0:30～1:30；3/21～3/31は9時～17時のみ）","id":12,"is24":true,"lat":43.13668,"lng":141.38664,"name":"札幌市雪堆積場 上篠路地区","note":"右折入場不可、手おろし受入可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"","phone":"011-771-4211","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["now","today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市東区中沼町44-2先 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"","closed":"日曜9時～月曜9時","district":"東区","emergency":true,"hours":"24時間（12月21日9時開設、休憩12:30～13:30、0:00～1:00）","id":13,"is24":true,"lat":43.13905,"lng":141.43386,"name":"札幌市雪堆積場 雁来大橋下流左岸","note":"12月21日9時開設予定（それまでは利用不可）。手おろし受入可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"","phone":"011-781-3521","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市白石区菊水元町6条1丁目先 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"白石区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩11:30～12:30）","id":14,"is24":false,"lat":43.0736,"lng":141.40694,"name":"札幌市雪堆積場 環状北大橋下流右岸","note":"12月21日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ、ファームトラック・軽トラ、6t車以上、手おろしは受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-864-8125","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市清田区有明274-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"","closed":"月曜9時～火曜9時","district":"清田区","emergency":true,"hours":"24時間（休憩11:30～12:30、00:00～1:00）","id":15,"is24":true,"lat":42.94012,"lng":141.4342,"name":"札幌市雪堆積場 有明第2地区","note":"ファームダンプ・8m以上ロングダンプ受入不可（PDF表記）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"","phone":"011-888-2800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["now","today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区真駒内381-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～17時","id":16,"is24":false,"lat":42.96567,"lng":141.3562,"name":"札幌市雪堆積場 真駒内地区","note":"ファーム・8m以上ロングダンプ受入不可、手おろし受入可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市西区福井423番地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"西区","emergency":false,"hours":"9時～17時（休憩11:30～12:30）","id":17,"is24":false,"lat":43.04581,"lng":141.25372,"name":"札幌市雪堆積場 五天山地区","note":"ファーム・ロングダンプ（4tファームロング除く）および6t車以上受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-667-3201","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市手稲区手稲前田440","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"土曜9時～日曜9時","district":"手稲区","emergency":false,"hours":"9時～17時（休憩11:30～12:30）","id":18,"is24":false,"lat":43.14454,"lng":141.25769,"name":"札幌市雪堆積場 前田地区","note":"左折入場不可、手おろし受入可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-681-4011","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市中央区南5条西15丁目2-3","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"中央区","emergency":true,"hours":"24時間","id":19,"is24":true,"lat":43.05592,"lng":141.36023,"name":"（株）IDEAL","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先も同番号と市一覧に明示。","openTime":"","phone":"0120-777-035","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_chuou.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市中央区大通西24丁目2-20","area":"札幌市全域・近郊","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"20:00","closed":"年始","district":"中央区","emergency":false,"hours":"7:00～20:00","id":20,"is24":false,"lat":43.05665,"lng":141.32094,"name":"（株）札幌水道サポート","note":"札幌市指定給水装置工事事業者（凍結修繕○）。","openTime":"07:00","phone":"0120-987-480","price":"解氷作業16,500～27,500円（税込）／水道管水漏れ11,000円（税込）～","source":"https://www.city.sapporo.jp/documents/45136/s261201_chuou.pdf","urgency":["today","reservation"],"url":"https://www.sapporosuidosupport.com/"},{"address":"札幌市北区新琴似4条2丁目2番1号-202","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"北区","emergency":true,"hours":"24時間","id":21,"is24":true,"lat":43.10631,"lng":141.32889,"name":"パイプライン","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先も同番号。","openTime":"","phone":"090-8123-7447","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_kita.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市東区北15条東12丁目2-2","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"東区","emergency":true,"hours":"24時間","id":22,"is24":true,"lat":43.08147,"lng":141.36756,"name":"クリア","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先も同番号と市一覧に明示。","openTime":"","phone":"011-214-0181","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_higasi.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市東区東雁来6条2丁目7番10号","area":"北海道広域（札幌含む、一部不可）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"20:00","closed":"年中無休","district":"東区","emergency":true,"hours":"7:00～20:00","id":23,"is24":false,"lat":43.08859,"lng":141.41686,"name":"（株）クラシアン札幌支社","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先も同番号と明示。","openTime":"07:00","phone":"0120-500-500","price":"給湯器等 事務手数料＋8,800円（税込）～","source":"https://www.city.sapporo.jp/documents/45136/s261201_higasi.pdf","urgency":["today","reservation"],"url":"https://www.qracian.co.jp/company/office/sapporo/"},{"address":"札幌市白石区栄通18丁目5番60号","area":"道内各地（札幌市内・近郊は最速20分と明示）","cats":["suido","kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"白石区","emergency":true,"hours":"24時間365日電話受付、夜間・早朝対応可","id":24,"is24":true,"lat":43.02802,"lng":141.43226,"name":"（株）クリアリンク","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急電話は0120-177-026。","openTime":"","phone":"0120-177-026","price":"給湯器修理8,800円（税込）～、交換38,500円～（公式ページ表記）","source":"https://www.city.sapporo.jp/documents/45136/s261201_siroisi.pdf","urgency":["now","today","reservation"],"url":"https://clearlink.co.jp/service/water-heater.html"},{"address":"札幌市厚別区もみじ台東4丁目10-11","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"厚別区","emergency":true,"hours":"24時間","id":25,"is24":true,"lat":43.03018,"lng":141.49778,"name":"クリアパイプ","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイトは8:00～20:00・定休日なしと記載（市の名簿は24時間）。","openTime":"","phone":"080-6280-3364","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_atubetu.pdf","urgency":["now","today","reservation"],"url":"https://clear-pipe.jp/"},{"address":"札幌市豊平区月寒東2条18丁目2番6号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"豊平区","emergency":true,"hours":"24時間","id":26,"is24":true,"lat":43.03305,"lng":141.40257,"name":"（株）アスナ工業","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急電話は090-5079-2133。","openTime":"","phone":"090-5079-2133","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_toyohira.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市清田区真栄1条2丁目19番10号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日・祝","district":"清田区","emergency":false,"hours":"8:00～18:00","id":27,"is24":false,"lat":42.99405,"lng":141.44357,"name":"（株）中川設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。","openTime":"08:00","phone":"011-881-1355","price":"パイプの凍結8,400円～、水道管破裂5,250円～（税表記なし・旧価格の可能性、要確認）","source":"https://www.city.sapporo.jp/documents/45136/s261201_kiyota.pdf","urgency":["today","reservation"],"url":"https://suido119.com/content/"},{"address":"札幌市南区藤野2条8丁目16番43号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"不定休","district":"南区","emergency":true,"hours":"8:00～19:00（緊急相談可）","id":28,"is24":false,"lat":42.96363,"lng":141.28985,"name":"アクアスマイル","note":"札幌市指定給水装置工事事業者（凍結修繕○）。","openTime":"08:00","phone":"090-6444-0573","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_minami.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市西区西野9条6丁目7番10号","area":"札幌市（特に西区・西野・平和・福井）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"西区","emergency":true,"hours":"24時間","id":29,"is24":true,"lat":43.06438,"lng":141.26185,"name":"北海道水道サービス（株）","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急070-8984-9331は24時間365日電話可（公式サイト）、通常011-556-4405（平日9時～17時）。市の名簿記載の080-6099-6196とは異なるため、公式サイトの緊急番号を表示しています。","openTime":"","phone":"070-8984-9331","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_nisi.pdf","urgency":["now","today","reservation"],"url":"https://hokkaidosuido.com/about/"},{"address":"札幌市手稲区前田2条3丁目6番19号","area":"札幌市","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"不定休","district":"手稲区","emergency":true,"hours":"24時間","id":30,"is24":true,"lat":43.11181,"lng":141.26361,"name":"（株）HIRAMASA","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先も同番号。","openTime":"","phone":"0120-214-996","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_teine.pdf","urgency":["now","today","reservation"],"url":"https://www.hiramasa.website/"},{"address":"札幌市東区北50条東13丁目1-27","area":"札幌市（東区・北区・手稲区）・石狩市中心、他区・江別・北広島等も対応","cats":["kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"東区","emergency":true,"hours":"年中無休・24時間受付","id":31,"is24":true,"lat":43.12345,"lng":141.36103,"name":"ボイラー・ストーブサービスアース","note":"FF式石油暖房機・煙突式ストーブ・暖房ボイラー・セントラル暖房の緊急修理を明示。","openTime":"","phone":"0120-294102","price":"","source":"https://www.boiler-stove-earth.com/faq","urgency":["now","today","reservation"],"url":"https://www.boiler-stove-earth.com/"},{"address":"札幌市北区屯田九条11-3-17","area":"札幌市全10区、石狩・江別・岩見沢","cats":["kyuto"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"年中無休（年末年始除く）","district":"北区","emergency":true,"hours":"9:00～18:00（LINE相談24時間）","id":32,"is24":false,"lat":43.14429,"lng":141.31992,"name":"北海道ライフサービス","note":"最速当日・緊急対応を明示。","openTime":"09:00","phone":"090-7689-6448","price":"修理出張3,300円～（部品・夜間別）、交換標準工事44,000円～（本体別）","source":"https://hokkaido-life-service.com/","urgency":["today","reservation"],"url":"https://hokkaido-life-service.com/"},{"address":"札幌市北区屯田五条9-4-11","area":"札幌市全区および近郊","cats":["kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休受付","district":"北区","emergency":true,"hours":"24時間365日受付","id":33,"is24":true,"lat":43.13334,"lng":141.32297,"name":"イースマイル札幌営業所","note":"営業所電話011-771-6103。給湯器トラブル対応を公式に明示。","openTime":"","phone":"0120-091-053","price":"給湯器修理14,300円（税込）～（部品代込）／交換施工費38,500円（税込）～＋商品代","source":"https://www.esmile-24.com/branch/sapporo/","urgency":["now","today","reservation"],"url":"https://www.esmile-24.com/branch/sapporo/"},{"address":"札幌市北区新川4条19丁目4-14","area":"札幌市内全域、石狩・当別・江別","cats":["kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"","district":"北区","emergency":true,"hours":"受付8:30～19:00、土日祝8:30～12:30","id":34,"is24":false,"lat":43.11125,"lng":141.30328,"name":"彩基サービス（ストーブ・ボイラー修理専門店なおしや）","note":"石油ストーブ・灯油ボイラー修理と分解整備、販売・交換は見積無料と明示。","openTime":"08:30","phone":"011-790-7588","price":"ストーブ修理例 燃焼系4,800円～、点火しない等5,200円～／出張料2,200円（概算）","source":"https://s-naoshiya.com/?page_id=983","urgency":["today","reservation"],"url":"https://s-naoshiya.com/"},{"address":"札幌市手稲区前田13条10丁目11-22","area":"札幌、石狩・江別・北広島・小樽中心","cats":["kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"20:00","closed":"年中無休（日祝は午前のみ）","district":"手稲区","emergency":true,"hours":"月～土8:00～20:00、日・祝8:00～12:00","id":35,"is24":false,"lat":43.13531,"lng":141.2692,"name":"ホットクリーンサービス","note":"年中無休（日祝は午前のみ）、1年保証と公式に明示。","openTime":"08:00","phone":"0120-09-2440","price":"出張修理3,300円～（部品別）、FFストーブ分解整備16,500円（税込）、煙突式14,300円、ボイラー分解整備14,300円","source":"https://www.hotclean.jp/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E6%96%99%E9%87%91","urgency":["today","reservation"],"url":"https://www.hotclean.jp/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E6%96%99%E9%87%91"},{"address":"札幌市豊平区月寒東2条6丁目11-13","area":"札幌市全区・北広島市・江別市","cats":["kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"不定休","district":"豊平区","emergency":false,"hours":"電話受付8:00～18:00、予約制","id":36,"is24":false,"lat":43.03305,"lng":141.40257,"name":"ボイラーセンターサービス（BCS札幌）","note":"初回客の時間外折返しは行わないと明示。","openTime":"08:00","phone":"011-854-2131","price":"分解整備目安（札幌市内出張4,400円込・部品別）FE式31,900円～、FF式35,200円～、気化式37,400円～（税込）","source":"https://bcs-sapporo.com/service/oil-stove/","urgency":["reservation"],"url":"https://bcs-sapporo.com/service/oil-stove/"},{"address":"札幌市東区北32条東18丁目3-12","area":"札幌市（一部地域を除く）","cats":["kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"東区","emergency":false,"hours":"","id":37,"is24":false,"lat":43.09955,"lng":141.35013,"name":"株式会社リビングサービス","note":"長府・トヨトミ・ダイニチのアフターサービス指定店と明示。","openTime":"","phone":"011-782-5471","price":"出張料3,300円、技術料ストーブ3,300～8,800円・ボイラー3,300～33,000円（税込）","source":"https://livi77.jp/price","urgency":["reservation"],"url":"https://livi77.jp/"},{"address":"札幌市東区北24条東17丁目1-16","area":"札幌市全区、石狩・江別・北広島・恵庭","cats":["danbo"],"checkedAt":"2026-12-12","closeTime":"17:30","closed":"土日・お盆・年末年始","district":"東区","emergency":false,"hours":"9:30～17:30（フリーダイヤル0120-80-1226は平日9:30～17:30）","id":38,"is24":false,"lat":43.09523,"lng":141.3799,"name":"BIF株式会社","note":"出張引取・返却設置、貸出ストーブの場合ありと明示。","openTime":"09:30","phone":"011-873-3926","price":"分解整備（税込・部品別）FF小型16,800円、FF通常21,000円、FF気化式26,200円、壁置通常19,900円","source":"https://bif-web.com/","urgency":["reservation"],"url":"https://bif-web.com/stove.html"},{"address":"札幌市中央区北8条西18丁目35-100 エアリービル7階","area":"札幌市・石狩市（定期配送）","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"","district":"中央区","emergency":false,"hours":"月～金9:00～18:00、土9:00～16:00","id":39,"is24":false,"lat":43.06651,"lng":141.31848,"name":"株式会社エネコープ","note":"定期配送中心。","openTime":"09:00","phone":"0120-012-458","price":"定期149円/L（税込、2026-12-10時点）、電話注文は+10円/L","source":"https://enecoop.sapporo.coop/kerosene/price/sapporo/","urgency":["reservation"],"url":"https://enecoop.sapporo.coop/kerosene/price/sapporo/"},{"address":"札幌市白石区本通12丁目南3-10","area":"札幌市・近郊","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"土日祝、2026-12-26–2027-01-06","district":"白石区","emergency":false,"hours":"電話受付9:00～17:00（Web・LINEは24時間受付）","id":40,"is24":false,"lat":43.04052,"lng":141.42558,"name":"株式会社アイックス 出光アイックス灯油配送センター","note":"ホームタンク200L以上・100Lから配送、注文は希望日の3日前まで・配送は注文後3営業日、土日祝配送なし。","openTime":"09:00","phone":"0120-552-153","price":"定期149円/L、スポット154円/L（税込）","source":"https://toyu.idemitsu.com/shop?id=1","urgency":["reservation"],"url":"https://toyu.idemitsu.com/shop?id=1"},{"address":"札幌市東区伏古8条2丁目7番1号","area":"札幌市全域、石狩市一部・江別市・北広島市・岩見沢市・当別町・南幌町","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日・祝","district":"東区","emergency":false,"hours":"受付9:00～17:00","id":41,"is24":false,"lat":43.09299,"lng":141.39266,"name":"北ガスジェネックス株式会社「あんしん灯油」","note":"契約形態で単価が異なる。","openTime":"09:00","phone":"011-782-5111","price":"2026-12-08から札幌・千歳（税込）戸建パック154円/L、集合パック156円/L、一般電話159円/L等","source":"https://www.kg-genex.co.jp/support/kerosene_tpl/","urgency":["reservation"],"url":"https://www.kg-genex.co.jp/support/kerosene_tpl/"},{"address":"札幌市北区北28条西14丁目4-21","area":"北区中心、東区・西区・手稲区、石狩市（花川北・南）","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜、年末年始12/31–1/3","district":"北区","emergency":false,"hours":"受付8:30～17:00","id":42,"is24":false,"lat":43.09791,"lng":141.32574,"name":"さとう油機サービス","note":"電話注文は前日まで依頼、定期配送可、新規受付は2026-10-22再開と明示。","openTime":"08:30","phone":"011-709-2548","price":"2026-12-12時点 ホームタンク490/200L 150.7円/L（現金・振込）・154.0円/L（カード/QR）、90L・ポリ158.4/161.7円/L（税込）","source":"https://www.sato-yuki-service.com/cont1/main.html","urgency":["reservation"],"url":"https://www.sato-yuki-service.com/cont1/main.html"},{"address":"札幌市西区八軒六条西11-1-1","area":"札幌市各区（一部除外あり）、石狩・小樽銭函・当別・江別・北広島・恵庭","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"","district":"西区","emergency":false,"hours":"平日9:00～17:00（夏期・冬期休暇除く）","id":43,"is24":false,"lat":43.08869,"lng":141.31311,"name":"シナネン株式会社 札幌店","note":"200L以上ホームタンク、スポット電話注文は希望日の3営業日前まで、フォームは1週間以上前。","openTime":"09:00","phone":"0120-073-355","price":"2026-12-10時点 定期149円/L（税込）、注文配送+3円/L、セット割引143/146円/L","source":"https://sinanen.com/touyu/touyu-sapporo/","urgency":["reservation"],"url":"https://sinanen.com/touyu/touyu-sapporo/"},{"address":"札幌市手稲区前田10条11丁目1番5号","area":"札幌市","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"手稲区","emergency":false,"hours":"","id":44,"is24":false,"lat":43.13358,"lng":141.26146,"name":"株式会社いちたかガスワン 西店","note":"490Lホームタンク対象プラン、配送日時・数量指定不可と明示。価格は公式サイトの最新表示（2026-12-12確認時点でも2026-10-01時点の価格）。電話番号は公式サイトで確認。","openTime":"","phone":"","price":"2026-10-01時点（税込）定期154/158/162円/L、注文162/166/170円/L（セット別）","source":"https://www.ichitaka.co.jp/touyu/area/sapporo/","urgency":["reservation"],"url":"https://www.ichitaka.co.jp/touyu/area/sapporo/"},{"address":"札幌市豊平区月寒東5条17丁目6-17","area":"豊平区・白石区・清田区・厚別区","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"","district":"豊平区","emergency":true,"hours":"8:30～17:00","id":45,"is24":false,"lat":43.0233,"lng":141.42784,"name":"有限会社アークオイルサービス","note":"当日配送可と公式に明示。定期は490型のみ・90L/ポリ/半タンク配送不可、ネット注文は翌日以降。","openTime":"08:30","phone":"011-858-6325","price":"公式表記（2026-12-12確認）100～200L未満159円/L、200L以上指定154円/L、490型満タン200L以上149円/L、定期・振込148円/L（税込）","source":"https://arkoil.net/price.php","urgency":["today","reservation"],"url":"https://arkoil.net/price.php"},{"address":"","area":"全国（札幌市含む）","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"広域","emergency":true,"hours":"24時間・年中無休","id":46,"is24":true,"lat":null,"lng":null,"name":"JAFロードサービス","note":"救援要請は#8139も可。会員・非会員で料金が異なるため電話で確認。","openTime":"","phone":"0570-00-8139","price":"","source":"https://jaf.or.jp/common/call-road-service/phone","urgency":["now","today","reservation"],"url":"https://jaf.or.jp/common/call-road-service/phone"},{"address":"札幌市厚別区大谷地東5丁目2番20号","area":"北海道全道対応可能（札幌市内は到着目安15–60分圏を明示）","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"厚別区","emergency":true,"hours":"24時間365日受付・対応","id":47,"is24":true,"lat":43.02434,"lng":141.45799,"name":"有限会社エスケーロードサービス","note":"バッテリー・パンク・燃料・雪道スタック・レッカー対応、18:00～9:00は時間外割増明示。","openTime":"","phone":"011-894-4095","price":"","source":"https://sk-roadservice.co.jp/roadservice/","urgency":["now","today","reservation"],"url":"https://sk-roadservice.co.jp/roadservice/"},{"address":"札幌市厚別区上野幌1条3丁目1−22","area":"札幌近郊・道央エリア","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"厚別区","emergency":true,"hours":"24時間365日対応","id":48,"is24":true,"lat":43.0201,"lng":141.47296,"name":"札幌レッカー・ロードサービス株式会社","note":"保険付帯ロードサービス対応可否の確認を案内。","openTime":"","phone":"011-887-7013","price":"バッテリー上がり15,400円、スペアタイヤ交換13,200円、燃料切れ8,800円+燃料代、レッカー基本19,800円/15kmまで（税込、夜間・高速別）","source":"https://swr-s.com/price/","urgency":["now","today","reservation"],"url":"https://swr-s.com/service/"},{"address":"札幌市東区丘珠町573-25","area":"札幌市中央・東・西・南・北・手稲・豊平・白石・清田区、北広島・石狩一部・小樽・恵庭・千歳","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"東区","emergency":true,"hours":"24時間365日対応","id":49,"is24":true,"lat":43.12079,"lng":141.39443,"name":"ダイアモンドレスキュー（株式会社ダイアックス）","note":"バッテリー・パンク・燃料・レッカー・雪道スタック対応。","openTime":"","phone":"011-776-6005","price":"","source":"https://diamond-rescue.com/","urgency":["now","today","reservation"],"url":"https://diamond-rescue.com/"},{"address":"札幌市北区新琴似1条2丁目5-21","area":"札幌市中心に北海道全域","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"北区","emergency":true,"hours":"24時間365日","id":50,"is24":true,"lat":43.10988,"lng":141.31125,"name":"ワイズレッカー株式会社","note":"出張電話011-820-7611、本社電話011-790-7788、バッテリー・パンク・燃料・鍵・レッカー・雪道スタック対応。","openTime":"","phone":"011-820-7611","price":"","source":"https://ys-wrecker.jp/service","urgency":["now","today","reservation"],"url":"https://ys-wrecker.jp/service"},{"address":"札幌市清田区清田410-2","area":"店舗来店","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"水曜","district":"清田区","emergency":false,"hours":"受付10:00～19:00","id":51,"is24":false,"lat":42.98511,"lng":141.41997,"name":"タイヤワールド館BEST清田店","note":"保管は原則当店で外したタイヤ対象と案内。","openTime":"10:00","phone":"011-299-7733","price":"保管4本 軽4,400円～、15インチ以下6,600円～、16～18インチ7,700円～、19～20インチ9,900円～、21インチ以上11,000円～（原則半年更新）","source":"https://tyres-best.jp/kiyota/tire-keep/","urgency":["today","reservation"],"url":"https://tyres-best.jp/kiyota/tire-keep/"},{"address":"札幌市豊平区平岸7条14丁目2-15","area":"店舗来店","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"豊平区","emergency":false,"hours":"","id":52,"is24":false,"lat":43.02382,"lng":141.38463,"name":"有限会社アスクスポーツ","note":"年間保管料金も公式明示。","openTime":"","phone":"011-823-8000","price":"保管1シーズン（税込）5,500/7,700/8,800/9,900/11,000円（区分別）、交換オプション国産乗用1,100円/本・大型RV/輸入1,650円/本","source":"https://www.asksport.co.jp/tire/","urgency":["today","reservation"],"url":"https://www.asksport.co.jp/tire/"},{"address":"札幌市清田区真栄1条1丁目1-23","area":"店舗来店・出張（清田・南郷・北郷店）","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"","district":"清田区","emergency":false,"hours":"9:00～18:00","id":53,"is24":false,"lat":43.01309,"lng":141.44341,"name":"東日本自動車タイヤ株式会社 清田本店","note":"保管料金は公式に金額明示なし。","openTime":"09:00","phone":"011-882-1670","price":"脱着850～1,200円（サイズ/SUV別、税込）、出張基本3,300円/15kmまで+220円/km、保管6か月は問合せ","source":"https://ej-tire.jp/service/","urgency":["today","reservation"],"url":"https://ej-tire.jp/service/"},{"address":"札幌市東区東雁来7条1丁目16-1","area":"店舗来店","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"18:30","closed":"火曜","district":"東区","emergency":false,"hours":"10:00～18:30","id":54,"is24":false,"lat":43.09241,"lng":141.41911,"name":"タイヤ館275","note":"保管タイヤ引取は約1週間要と明示。","openTime":"10:00","phone":"011-782-5837","price":"保管1台16インチ以下・軽/乗用9,900円、17インチ以上/4WD 12,650円（最大8か月、交換料別）","source":"https://www.taiyakan.co.jp/shop/275/recommend/2172005/","urgency":["today","reservation"],"url":"https://www.taiyakan.co.jp/shop/275/recommend/2172005/"},{"address":"札幌市西区西町南13-1-35","area":"店舗来店","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"年中無休","district":"西区","emergency":false,"hours":"10:00～19:00／日曜・祝日10:00～18:00（3～5月・10～11月は日祝も19:00まで）","id":55,"is24":false,"lat":43.08194,"lng":141.28135,"name":"スーパーオートバックスSAPPORO","note":"北日本オートバックス全25店舗で有料タイヤ保管、夏タイヤは12月末まで・冬タイヤは6月末まで、料金は店舗別問合せ。","openTime":"10:00","phone":"011-662-8055","price":"","source":"https://kitanihon-autobacs.com/info/102902","urgency":["today","reservation"],"url":"https://kitanihon-autobacs.com/info/102902"},{"address":"札幌市中央区南4条西15丁目2-5","area":"店舗来店","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日・祝","district":"中央区","emergency":false,"hours":"9:00～18:00（最終受付17:30）","id":56,"is24":false,"lat":43.05631,"lng":141.35695,"name":"タイヤガーデン札幌中央","note":"専用倉庫で1シーズン最大9か月保管、料金はサイズ・インチ別と明示。","openTime":"09:00","phone":"011-563-2528","price":"","source":"https://www.y-yokohama.com/tire-garden-service/shop/1/blog/38709/detail","urgency":["today","reservation"],"url":"https://www.y-yokohama.com/tire-garden-service/shop/1/intro"},{"address":"札幌市北区新川807-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"","closed":"日曜9時～月曜9時","district":"北区","emergency":true,"hours":"24時間（12月10日開設、12/10～12/19は9時～17時のみ）","id":57,"is24":true,"lat":43.12405,"lng":141.29242,"name":"札幌市雪堆積場 新琴似8横","note":"12月10日開設。12/19までは9時～17時のみ。休憩時間は開設状況で確認。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"","phone":"011-771-4211","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["now","today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"北広島市大曲681-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"広域","emergency":false,"hours":"9時～17時（12月10日開設、休憩12:00～13:00）","id":58,"is24":false,"lat":42.9898,"lng":141.49494,"name":"札幌市雪堆積場 大曲地区","note":"12月10日開設。札幌市外（北広島市）の一般受入。右折入場不可。問合せは札幌市コールセンター。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-222-4894","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["today","reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市北区屯田町855-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"北区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩11:30～12:30）","id":59,"is24":false,"lat":43.14265,"lng":141.30979,"name":"札幌市雪堆積場 屯田西部地区","note":"12月21日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-771-4211","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市北区篠路町拓北1-2","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"","closed":"日曜9時～月曜9時","district":"北区","emergency":true,"hours":"24時間（12月21日9時開設、休憩11:30～12:30、0:00～1:00）","id":60,"is24":true,"lat":43.15082,"lng":141.40046,"name":"札幌市雪堆積場 拓北第2地区","note":"12月21日9時開設予定（それまでは利用不可）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"","phone":"011-771-4211","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区真駒内634","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"土曜8時～日曜8時","district":"南区","emergency":false,"hours":"8時～18時・21時～6時（12月20日開設、休憩12:00～13:00、1:00～2:00）","id":61,"is24":false,"lat":42.96567,"lng":141.3562,"name":"札幌市雪堆積場 澄川南地区","note":"12月20日開設予定（それまでは利用不可）。昼・夜の二部制。ファーム・ロングダンプ受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"08:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市清田区真栄488-4","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"清田区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩12:30～13:30）","id":62,"is24":false,"lat":42.97211,"lng":141.44479,"name":"札幌市雪堆積場 白旗山第2地区","note":"12月21日9時開設予定（それまでは利用不可）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-888-2800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市清田区真栄466-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"清田区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩11:30～12:30）","id":63,"is24":false,"lat":42.97211,"lng":141.44479,"name":"札幌市雪堆積場 白旗山地区","note":"12月21日9時開設予定（それまでは利用不可）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-888-2800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区簾舞611-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩12:30～13:30）","id":64,"is24":false,"lat":42.91704,"lng":141.25446,"name":"札幌市雪堆積場 簾舞地区","note":"12月21日9時開設予定（それまでは利用不可）。右折入退場不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区真駒内606","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～17時（12月21日9時開設）","id":65,"is24":false,"lat":42.96567,"lng":141.3562,"name":"札幌市雪堆積場 駒岡地区","note":"12月21日9時開設予定（それまでは利用不可）。ロングダンプ受入不可。休憩時間は開設状況で確認。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"石狩市新港西3丁目27-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"09:00","closed":"土曜9時～日曜9時","district":"広域","emergency":false,"hours":"17時～9時（12月20日開設、休憩0:30～1:30）","id":66,"is24":false,"lat":43.1621,"lng":141.25682,"name":"札幌市雪堆積場 石狩新港西地区","note":"12月20日開設予定（それまでは利用不可）。夜間のみ受入。札幌市外（石狩市）の一般受入。場内右側通行。問合せは札幌市コールセンター。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"17:00","phone":"011-222-4894","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市手稲区手稲山口264","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"手稲区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩12:30～13:30）","id":67,"is24":false,"lat":43.14498,"lng":141.21757,"name":"札幌市雪堆積場 手稲山口地区","note":"12月21日9時開設予定（それまでは利用不可）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-681-4011","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市手稲区手稲前田609","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"手稲区","emergency":false,"hours":"9時～17時（12月21日9時開設、休憩11:30～12:30）","id":68,"is24":false,"lat":43.14454,"lng":141.25769,"name":"札幌市雪堆積場 前田第3地区","note":"12月21日9時開設予定。一般受入は12/21～1/30、3/1～3/20の期間のみ。右折入退場不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-681-4011","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市中央区南24条西7丁目地先 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"中央区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩11:30～12:30）","id":69,"is24":false,"lat":43.02948,"lng":141.35198,"name":"札幌市雪堆積場 南22条橋上下流左岸","note":"1月11日9時開設予定（それまでは利用不可）。高さ制限（3.8m以下）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-614-5800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市白石区流通センター4丁目 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"白石区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩11:30～12:30）","id":70,"is24":false,"lat":43.03953,"lng":141.44489,"name":"札幌市雪堆積場 開栄橋下流左岸","note":"1月11日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ、6t車以上受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-864-8125","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市白石区流通センター5丁目 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"07:00","closed":"日曜9時～月曜9時","district":"白石区","emergency":false,"hours":"21時～7時（1月11日開設、休憩0:30～1:30）","id":71,"is24":false,"lat":43.03953,"lng":141.44489,"name":"札幌市雪堆積場 厚別橋下流左岸","note":"1月11日開設予定（それまでは利用不可）。夜間のみ受入。ファーム・ロングダンプ受入不可、高さ制限（3.5m以下）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"21:00","phone":"011-864-8125","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市厚別区下野幌テクノパーク2丁目","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"厚別区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩12:30～13:30）","id":72,"is24":false,"lat":43.03367,"lng":141.50126,"name":"札幌市雪堆積場 厚別地区","note":"1月11日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-897-3800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市豊平区月寒東3条11丁目","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"豊平区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩12:30～13:30）","id":73,"is24":false,"lat":43.02949,"lng":141.41739,"name":"札幌市雪堆積場 月寒東地区","note":"1月11日9時開設予定。一般受入は1/11～1/30の期間のみ。4t車以下（全長7m未満）のみ。ファーム・ロングダンプ受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-851-1681","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市清田区清田1条2丁目 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"清田区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩11:30～12:30）","id":74,"is24":false,"lat":42.98511,"lng":141.42,"name":"札幌市雪堆積場 北野橋上流両岸","note":"1月11日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ、6t車以上受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-888-2800","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区真駒内公園地先 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"07:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"21時～7時（1月11日開設）","id":75,"is24":false,"lat":42.96567,"lng":141.3562,"name":"札幌市雪堆積場 五輪大橋上流右岸","note":"1月11日開設予定（それまでは利用不可）。夜間のみ受入。右折入退場不可。休憩時間は開設状況で確認。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"21:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区川沿12条1丁目先 河川地","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"16:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～16時（1月11日9時開設、休憩12:30～13:30）","id":76,"is24":false,"lat":42.97707,"lng":141.33203,"name":"札幌市雪堆積場 藻南橋上流左岸","note":"1月11日9時開設予定（それまでは利用不可）。ファーム・ロングダンプ受入不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区藤野617-1","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～17時（1月11日9時開設、休憩11:30～12:30）","id":77,"is24":false,"lat":42.9365,"lng":141.29509,"name":"札幌市雪堆積場 藤野地区","note":"1月11日9時開設予定（それまでは利用不可）。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市南区小金湯558-2","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"16:00","closed":"日曜9時～月曜9時","district":"南区","emergency":false,"hours":"9時～16時（1月11日9時開設、休憩11:30～12:30）","id":78,"is24":false,"lat":42.9707,"lng":141.20946,"name":"札幌市雪堆積場 小金湯地区","note":"1月11日9時開設予定。一般受入は1/11～1/30、3/1～3/20の期間のみ。右折入退場不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"09:00","phone":"011-581-3811","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市手稲区手稲前田447","area":"一般受入（市民・業者が雪を運び込める雪堆積場）","cats":["yukisute"],"checkedAt":"2026-12-12","closeTime":"07:00","closed":"日曜9時～月曜9時","district":"手稲区","emergency":false,"hours":"21時～7時（1月11日開設、休憩1:00～2:00）","id":79,"is24":false,"lat":43.14454,"lng":141.25769,"name":"札幌市雪堆積場 前田第5地区","note":"1月11日開設予定（それまでは利用不可）。夜間のみ受入。左折入場不可。 年末年始（12/30 9時～1/3 17時）は原則閉鎖（一部開設日あり）。気象等で急遽一時閉鎖の場合あり。行く前に開設状況を確認。","openTime":"21:00","phone":"011-681-4011","price":"","source":"https://www.city.sapporo.jp/documents/30231/20261126193729.pdf","urgency":["reservation"],"url":"https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi"},{"address":"札幌市厚別区もみじ台東2丁目1番12号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日・祝","district":"厚別区","emergency":false,"hours":"8:00～17:00","id":80,"is24":false,"lat":43.03018,"lng":141.49778,"name":"（株）後藤設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイト未確認のため市の名簿の情報のみ。","openTime":"08:00","phone":"011-897-5533","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_atubetu.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市厚別区厚別西5条4丁目3番20号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"20:00","closed":"日曜","district":"厚別区","emergency":true,"hours":"8:00～20:00","id":81,"is24":false,"lat":43.03781,"lng":141.48453,"name":"（株）光新設備工業","note":"札幌市指定給水装置工事事業者（凍結修繕○）。緊急連絡先090-2816-8876（市名簿）。公式サイト未確認。","openTime":"08:00","phone":"011-895-0482","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_atubetu.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市西区八軒5条東1丁目2番25号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"不定休","district":"西区","emergency":true,"hours":"24時間","id":82,"is24":true,"lat":43.08925,"lng":141.31294,"name":"Ｎ設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。携帯090-3112-8744も市名簿に記載。公式サイト未確認。","openTime":"","phone":"011-688-8013","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_nisi.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市西区福井6丁目1番37号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"土日祝","district":"西区","emergency":true,"hours":"8:00～17:00（受付24時間）","id":83,"is24":false,"lat":43.05489,"lng":141.26597,"name":"（株）三玄設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。受付は24時間と市名簿に明示（土日祝は定休日）。公式サイト未確認。","openTime":"08:00","phone":"011-215-7513","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_nisi.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市中央区南24条西15丁目2番10号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"中央区","emergency":true,"hours":"24時間","id":84,"is24":true,"lat":43.02769,"lng":141.35233,"name":"（有）アイビー","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイト未確認のため市の名簿の情報のみ。","openTime":"","phone":"011-562-5544","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_chuou.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市中央区南4条西13丁目2番25号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"22:00","closed":"年中無休","district":"中央区","emergency":false,"hours":"6:00～22:00","id":85,"is24":false,"lat":43.05631,"lng":141.35695,"name":"（株）水もれ．つまり．修繕センター","note":"札幌市指定給水装置工事事業者（凍結修繕○）。代表011-802-6935。公式サイト未確認。","openTime":"06:00","phone":"0120-355-335","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_chuou.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市清田区真栄4条1丁目14番11号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"20:00","closed":"日・祝","district":"清田区","emergency":false,"hours":"9:00～20:00","id":86,"is24":false,"lat":42.97211,"lng":141.44479,"name":"（有）札幌水道設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイト未確認のため市の名簿の情報のみ。","openTime":"09:00","phone":"011-883-9978","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_kiyota.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市清田区里塚2条4丁目4番21号","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"日・祝","district":"清田区","emergency":false,"hours":"7:30～19:00","id":87,"is24":false,"lat":42.98105,"lng":141.46866,"name":"林水道設備","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイト未確認のため市の名簿の情報のみ。","openTime":"07:30","phone":"011-303-6294","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_kiyota.pdf","urgency":["today","reservation"],"url":""},{"address":"札幌市手稲区手稲本町5条1丁目6-12","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"土日","district":"手稲区","emergency":true,"hours":"24時間対応・応相談","id":88,"is24":false,"lat":43.11278,"lng":141.22877,"name":"オノテック","note":"札幌市指定給水装置工事事業者（凍結修繕○）。携帯090-8015-9618。市名簿では土日休み・24時間応相談（平日）。公式サイト未確認。","openTime":"","phone":"011-682-5450","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_teine.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市手稲区前田6条8丁目1-5","area":"要確認（札幌市指定給水装置工事事業者・凍結修繕○）","cats":["suido"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"手稲区","emergency":true,"hours":"24時間","id":89,"is24":true,"lat":43.13115,"lng":141.25153,"name":"北栄水道サービス","note":"札幌市指定給水装置工事事業者（凍結修繕○）。公式サイト未確認のため市の名簿の情報のみ。","openTime":"","phone":"080-1883-0386","price":"","source":"https://www.city.sapporo.jp/documents/45136/s261201_teine.pdf","urgency":["now","today","reservation"],"url":""},{"address":"札幌市白石区本通2丁目南3番4号","area":"白石区・豊平区、北区・東区","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"16:00","closed":"年末年始12/27–1/2","district":"白石区","emergency":false,"hours":"平日10:00～16:00（受付）","id":90,"is24":false,"lat":43.05252,"lng":141.40605,"name":"株式会社ビーグル","note":"2026年12月21日～2027年3月6日予定。シーズンプランは全地区申込終了と明示（スポットは要確認）。","openTime":"10:00","phone":"011-867-6399","price":"シーズンプラン55,000円（税込、4tダンプ1台分×10回）／スポット11,000円（税込、4t1台分）","source":"https://beegle.co.jp/snowmove/","urgency":["reservation"],"url":"https://beegle.co.jp/snowmove/"},{"address":"札幌市清田区平岡4条2丁目14-16","area":"清田区全域（一部不可）、白石区栄通の一部、豊平区月寒東の一部","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"清田区","emergency":false,"hours":"","id":91,"is24":false,"lat":43.00694,"lng":141.4537,"name":"株式会社矢田建業","note":"2026年9月1日以降の申込は追加料金ありと明示。","openTime":"","phone":"011-882-6055","price":"シーズン10回 清田・真栄・美しが丘 新規58,300円（税込）／平岡等 新規67,100円（税込）等","source":"http://www.yadakengyou.co.jp/index.php?id=56","urgency":["reservation"],"url":"http://www.yadakengyou.co.jp/index.php?id=56"},{"address":"札幌市清田区平岡5条4丁目8-45","area":"清田区真栄・美しが丘・平岡・北野、豊平区西岡・福住","cats":["josetsu","yane"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"年末年始","district":"清田区","emergency":false,"hours":"9:00～17:00","id":92,"is24":false,"lat":43.00694,"lng":141.4537,"name":"有限会社マイガーデン（排雪.com）","note":"2026-2027シーズン予約受付中。作業は12月中旬～3月中旬の10回。","openTime":"09:00","phone":"011-884-8739","price":"シーズン新規55,000円（税込）／継続49,500円（税込）／スポット4t1台8,800円（税込）／屋根雪下ろし1時間15,000円（税込）","source":"https://season-haisetsu.com/works.html","urgency":["reservation"],"url":"https://season-haisetsu.com/"},{"address":"札幌市東区中沼町66番地249","area":"篠路・拓北・太平・あいの里の一部限定／北区中心","cats":["josetsu","yane"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"","district":"東区","emergency":false,"hours":"受付10:00～19:00","id":93,"is24":false,"lat":43.13905,"lng":141.43386,"name":"株式会社プライム（プライム除排雪サービス）","note":"対応エリアは一部限定のため住所で確認を。","openTime":"10:00","phone":"011-594-8710","price":"シーズン7日に1回12回46,000円／スポット通常4t10,000円～（税込）／雪下ろしは別途見積","source":"https://prime-s.jp/snow/","urgency":["reservation"],"url":"https://prime-s.jp/snow/"},{"address":"札幌市清田区里塚3条3丁目6-7","area":"札幌市内全域（10区）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"清田区","emergency":true,"hours":"24時間・年中無休","id":94,"is24":true,"lat":42.98105,"lng":141.46866,"name":"便利屋タスク","note":"積雪・集中状況により即日対応が難しい場合ありと明示。","openTime":"","phone":"090-5224-5195","price":"除雪1時間4,000円／出張費1,000円／シーズン75,000円（税込）～／排雪軽トラック1台6,000円（税込）～","source":"https://sapporo-benriyatask.com/","urgency":["now","today","reservation"],"url":"https://sapporo-benriyatask.com/"},{"address":"札幌市清田区里塚2条2丁目13番15号","area":"清田区、厚別区上野幌（不可場所あり）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"","district":"清田区","emergency":false,"hours":"受付8:30～19:00","id":95,"is24":false,"lat":42.98105,"lng":141.46866,"name":"Hokkaiサービス","note":"スポット排雪は受付を止めている旨の記載があるため要確認。","openTime":"08:30","phone":"080-1888-5890","price":"2026年度シーズン全10回1台44,000円（税込）～、2台66,000円（税込）～／スポット1台8,000円（税込）～","source":"https://hokkai.org/page2","urgency":["reservation"],"url":"https://hokkai.org/page2"},{"address":"札幌市清田区清田6条2丁目1番5号","area":"清田区清田限定（清田2条～9条）","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"","district":"清田区","emergency":false,"hours":"平日9:00～17:00","id":96,"is24":false,"lat":42.98511,"lng":141.41997,"name":"丸福産業株式会社","note":"対応エリアは清田区清田地区限定。","openTime":"09:00","phone":"011-881-2103","price":"","source":"https://www.marufukusangyo-sapporo.com/cont3/main.html","urgency":["reservation"],"url":"https://www.marufukusangyo-sapporo.com/cont3/main.html"},{"address":"札幌市清田区北野6条1丁目13-15","area":"清田区北野6条1丁目・北野5条1丁目、豊平区月寒東18丁目付近／店舗除雪は清田区・豊平区広域","cats":["josetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"清田区","emergency":false,"hours":"","id":97,"is24":false,"lat":43.01918,"lng":141.44288,"name":"アップル除雪","note":"個宅シーズン除雪・店舗除雪・スポット排雪（4t）。","openTime":"","phone":"090-6699-3456","price":"","source":"https://josetu.net/kisha/","urgency":["reservation"],"url":"https://josetu.net/kisha/"},{"address":"札幌市清田区平岡5条3丁目7-1","area":"主に札幌市内・近郊","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日曜・祝日","district":"清田区","emergency":false,"hours":"9:00～18:00","id":98,"is24":false,"lat":43.00694,"lng":141.4537,"name":"株式会社トリム","note":"フリーダイヤル0120-727106。対象期間12月1日～3月31日。","openTime":"09:00","phone":"011-884-5511","price":"スポット排雪4tダンプ1台8,000円～／屋根雪下ろし2人初回1時間11,000円～、雪庇落とし1人1回1時間5,000円～（旧公式ページ）","source":"https://www.torim-sapporo.com/snowremoval","urgency":["reservation"],"url":"https://www.torim-sapporo.com/snowremoval"},{"address":"","area":"札幌10区全域、石狩・江別・恵庭・千歳・小樽・北広島","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"19:30","closed":"","district":"市内全域","emergency":true,"hours":"月～土8:30～19:30、冬期間（11月～2月）は24時間対応","id":99,"is24":false,"lat":null,"lng":null,"name":"便利屋七道","note":"手作業の除雪・雪下ろし。排雪・シーズン契約は行っていないと明示。住所未確認のため距離は表示されません。","openTime":"08:30","phone":"090-2695-1112","price":"除雪1時間3,300～4,400円／雪下ろし1時間4,400～5,500円／出張費札幌市内3,300～4,400円","source":"https://benriya-rentalservicesapporo.com/","urgency":["now","today","reservation"],"url":"https://benriya-rentalservicesapporo.com/"},{"address":"札幌市中央区南6条西16丁目1-20","area":"札幌市内","cats":["josetsu","yane","rakusetsu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"中央区","emergency":false,"hours":"","id":100,"is24":false,"lat":43.04585,"lng":141.37001,"name":"株式会社北祥（草刈りと除雪のホクショウ）","note":"トップページでは屋根20,000円からと表記が異なるため見積で確認を。必ず2名以上・見積提示後作業と明示。","openTime":"","phone":"011-302-2639","price":"屋根の雪下ろし15,000円から（屋根ページ）／凍った雪・雪庇を含む場合は40,000円～","source":"https://yukikaki-sapporo.com/","urgency":["reservation"],"url":"https://yukikaki-sapporo.com/"},{"address":"","area":"札幌市・札幌近郊（北海道全域対応）","cats":["yane"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"","district":"市内全域","emergency":true,"hours":"電話受付8:00～18:00（メール・問い合わせは24時間）","id":101,"is24":false,"lat":null,"lng":null,"name":"札幌便利屋2525本舗","note":"札幌周辺は出張料なしと明示。住所未確認のため距離は表示されません。","openTime":"08:00","phone":"011-312-5017","price":"1階屋根6,500円（1時間以内）／2階屋根1名15,000円（基本2名以上）","source":"https://www.2525honpo.com/johaisetu/yukiorosi.html","urgency":["today","reservation"],"url":"https://www.2525honpo.com/johaisetu/yukiorosi.html"},{"address":"","area":"札幌市および近郊中心（北海道全域）","cats":["yane"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"広域","emergency":true,"hours":"365日24時間営業","id":102,"is24":true,"lat":null,"lng":null,"name":"北海道片付け110番","note":"最短60分急行・最短即日対応と明示。運営者住所未確認のため距離は表示されません。","openTime":"","phone":"0120-538-902","price":"出張5,500円（税込）＋人件費1名1時間5,500円（税込）～／繁忙期12～2月は1名1時間8,250円（税込）～、最低2人","source":"https://hokkaido-kataduke110ban.com/roof-snow.html","urgency":["now","today","reservation"],"url":"https://hokkaido-kataduke110ban.com/roof-snow.html"},{"address":"札幌市北区篠路3条7丁目2番1号","area":"札幌市内","cats":["danbo","kyuto"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"土日祝・年末年始2026-12-30–2027-01-03","district":"北区","emergency":false,"hours":"月～金9:00～18:00","id":103,"is24":false,"lat":43.14408,"lng":141.36501,"name":"株式会社長府サービスステーション","note":"長府製作所指定店。","openTime":"09:00","phone":"011-772-5155","price":"","source":"https://chofu-sapporo.com/","urgency":["reservation"],"url":"https://chofu-sapporo.com/"},{"address":"札幌市西区西野6条10丁目30-2","area":"札幌、石狩、江別、北広島、小樽中心","cats":["danbo","kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"西区","emergency":false,"hours":"","id":104,"is24":false,"lat":43.07944,"lng":141.23928,"name":"セーフティサービス","note":"電話番号・営業時間は公式サイトで確認してください。","openTime":"","phone":"","price":"ストーブ分解整備（家庭用）煙突式15,180円～、FF式17,380円～、床暖付き19,580円～（部品代別）","source":"https://www.safety-s.net/","urgency":["reservation"],"url":"https://www.safety-s.net/"},{"address":"","area":"札幌市全域、石狩・江別・小樽","cats":["danbo","kyuto"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日曜","district":"市内全域","emergency":false,"hours":"電話受付9:00～18:00（月～土）","id":105,"is24":false,"lat":null,"lng":null,"name":"株式会社天円","note":"即日対応は予約状況による。対応エリアの原文に厚別区の記載なし。住所未確認のため距離は表示されません。","openTime":"09:00","phone":"090-5954-1440","price":"ストーブ修理9,900円（税込）～／分解整備 煙突式14,300円・FF式16,500円（税込）／冬季（11/22～3/31）出張費3,300円～","source":"https://ten-en.jp.net/","urgency":["today","reservation"],"url":"https://ten-en.jp.net/"},{"address":"札幌市南区南沢4条3丁目8-36","area":"豊平区・清田区、南区・中央区・北広島市の一部","cats":["danbo"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日曜・祝日","district":"南区","emergency":true,"hours":"9:00～18:00","id":106,"is24":false,"lat":42.98377,"lng":141.3042,"name":"有限会社ニシナ油機","note":"トヨトミ・ダイニチ修理整備指定店。緊急時には駆けつけると明示。","openTime":"09:00","phone":"011-571-4750","price":"","source":"https://www.nisinayuki.com/","urgency":["today","reservation"],"url":"https://www.nisinayuki.com/"},{"address":"札幌市厚別区大谷地東2丁目3-25","area":"要確認","cats":["kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"厚別区","emergency":false,"hours":"","id":107,"is24":false,"lat":43.0289,"lng":141.45262,"name":"株式会社エヌ・エス・シー 札幌サービスショップ","note":"ノーリツ系サービス拠点。メーカー修理受付は365日24時間0120-911-026（19時～翌8時は自動音声）。","openTime":"","phone":"011-801-5333","price":"","source":"https://www.nsc365.co.jp/company/","urgency":["reservation"],"url":"https://www.nsc365.co.jp/company/"},{"address":"札幌市豊平区西岡1条3丁目2-15","area":"主に札幌エリア（豊平区、南区、西区、中央区）","cats":["kyuto"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜・祝日","district":"豊平区","emergency":false,"hours":"受付月～土9:00～17:00","id":108,"is24":false,"lat":42.98659,"lng":141.36896,"name":"有限会社アネットサービス","note":"ノーリツサービス認定店・給湯器修理。","openTime":"09:00","phone":"011-858-7888","price":"","source":"https://anetservice.co.jp/coinfo/index.html","urgency":["reservation"],"url":"https://anetservice.co.jp/coinfo/index.html"},{"address":"札幌市白石区平和通16丁目南1-19","area":"要確認（メーカー修理受付）","cats":["danbo","kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休（修理受付）","district":"白石区","emergency":true,"hours":"修理受付365日24時間","id":109,"is24":true,"lat":43.03931,"lng":141.43232,"name":"株式会社コロナ コロナサービスセンター","note":"コロナ製品の修理受付。札幌支店011-864-0440（設置・在庫相談は平日9時～17時）。","openTime":"","phone":"0120-919-302","price":"","source":"https://www.corona.co.jp/support/service/","urgency":["now","today","reservation"],"url":"https://www.corona.co.jp/support/service/"},{"address":"札幌市中央区南7条東1丁目1番1","area":"要確認（メーカー修理受付）","cats":["kyuto"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休（修理受付）","district":"中央区","emergency":true,"hours":"修理受付365日24時間（相談は月～土9:00～18:00）","id":110,"is24":true,"lat":43.04585,"lng":141.37001,"name":"リンナイ株式会社 北海道支店","note":"リンナイ製品の修理受付。北海道支店011-530-5555。","openTime":"","phone":"0120-054321","price":"","source":"https://www.rinnai.co.jp/contact/repair/","urgency":["now","today","reservation"],"url":"https://www.rinnai.co.jp/contact/repair/"},{"address":"札幌市北区新琴似町555-35","area":"札幌市北区・東区・西区、石狩市","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"17:30","closed":"日曜・年末年始","district":"北区","emergency":false,"hours":"電話受付8:30～17:30／配達9:00～18:30","id":111,"is24":false,"lat":43.13234,"lng":141.30353,"name":"株式会社ヒロマサ燃料","note":"配達案内では年中無休と表記が異なるため、休業日は電話で確認を。","openTime":"08:30","phone":"011-768-7570","price":"定期配達156円/L（税込）／都度注文は2026-10-01現在159円/L～（税込、量・支払方法で異なる）","source":"https://www.hiromasa-touyu.com/company/","urgency":["reservation"],"url":"https://www.hiromasa-touyu.com/"},{"address":"札幌市南区川沿12条3丁目7-2","area":"札幌市内全域","cats":["touyu","kyuto","danbo"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜","district":"南区","emergency":false,"hours":"月～土・祝日9:00～17:00","id":112,"is24":false,"lat":42.97707,"lng":141.33203,"name":"ビルゴオイルサービス","note":"受付は平日・土曜・祝日9時～17時（公式サイト）。ただし日曜・祝日の配送はできないため、平日・土曜の注文を案内。前日午前中までの注文で最短翌日配達。ポリタンク3缶から。","openTime":"09:00","phone":"011-212-1453","price":"","source":"https://virgo-oil.jp/delivery/","urgency":["reservation"],"url":"https://virgo-oil.jp/delivery/"},{"address":"札幌市厚別区厚別中央1条5丁目1番10号","area":"要確認","cats":["touyu"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"厚別区","emergency":false,"hours":"","id":113,"is24":false,"lat":43.03614,"lng":141.47229,"name":"株式会社ホクレン油機サービス","note":"配達範囲・営業時間は公式サイト・電話で確認を。","openTime":"","phone":"011-892-1551","price":"札幌 2026-10-16現在 定期配送154円/L（税込）、電話注文160円/L（税込）","source":"https://e-yuki.com/kerosene-price/","urgency":["reservation"],"url":"https://e-yuki.com/touyu-delivery/"},{"address":"札幌市中央区大通東7丁目1-4","area":"要確認","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"","closed":"","district":"中央区","emergency":false,"hours":"店舗は24時間営業（タイヤ作業時間は要確認）","id":114,"is24":false,"lat":43.0633,"lng":141.36734,"name":"中和石油株式会社 ENEOSセルフサッポロファクトリー前","note":"予約推奨。タイヤ作業が24時間対応とは明示なし。","openTime":"","phone":"011-221-1148","price":"タイヤ交換1本 軽880円、普通1,100円、RV・1BOX1,320円（税込）","source":"https://chuwa.ne.jp/tire/","urgency":["reservation"],"url":"https://chuwa.ne.jp/tire/"},{"address":"札幌市清田区美しが丘1条3丁目1-10","area":"要確認","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"17:30","closed":"日曜・祝日・第2土曜休","district":"清田区","emergency":false,"hours":"月～金8:30～17:30、土8:30～15:30","id":115,"is24":false,"lat":42.98095,"lng":141.45601,"name":"日北自動車工業株式会社","note":"事前予約制。タイヤ保管料金は要問合せ。","openTime":"08:30","phone":"011-881-1111","price":"タイヤ交換1台 乗用車14インチまで3,300円、16インチまで4,400円、17インチ以上6,600円等","source":"https://nippoku.co.jp/safety/tire/","urgency":["reservation"],"url":"https://nippoku.co.jp/safety/tire/"},{"address":"札幌市手稲区稲穂3条3丁目10番40号","area":"要確認","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"18:30","closed":"水曜","district":"手稲区","emergency":false,"hours":"10:00～18:30","id":116,"is24":false,"lat":43.12814,"lng":141.22299,"name":"タイヤ館 手稲","note":"13:30～14:30は入店不可。予約推奨、当日対応できない場合あり。","openTime":"10:00","phone":"011-694-0311","price":"交換 軽1,100円/本～、乗用車17インチ以下1,540円/本～／保管 乗用車16インチまで12,650円/4本（半年）","source":"https://www.taiyakan.co.jp/shop/teine/services/","urgency":["reservation"],"url":"https://www.taiyakan.co.jp/shop/teine/"},{"address":"札幌市手稲区西宮の沢2条1丁目1番43号","area":"要確認","cats":["tire"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"日曜・祝日","district":"手稲区","emergency":false,"hours":"9:00～18:00","id":117,"is24":false,"lat":43.08545,"lng":141.2723,"name":"タイヤランド札幌西","note":"DUNLOP公式店舗ページ。土曜は隔週休みのため要確認。","openTime":"09:00","phone":"011-213-9800","price":"","source":"https://shop.dunlop.co.jp/shops/358949/","urgency":["reservation"],"url":"https://shop.dunlop.co.jp/shops/358949/"},{"address":"北広島市大曲南ヶ丘2丁目1-21","area":"札幌市中央・東・西・南・北・手稲・白石・豊平・清田区及び近郊","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"広域","emergency":true,"hours":"24時間365日対応","id":118,"is24":true,"lat":42.96899,"lng":141.47691,"name":"EXE WRECKER（株式会社Rooted）","note":"レッカー・雪や泥からの引き上げ・パンク・バッテリー等。概算見積無料、金額明示なし。対応エリア原文に厚別区の記載なし。","openTime":"","phone":"080-9812-3328","price":"","source":"https://exe-wrecker.com/","urgency":["now","today","reservation"],"url":"https://exe-wrecker.com/"},{"address":"札幌市厚別区厚別西5条6丁目","area":"要確認","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"厚別区","emergency":true,"hours":"24時間・年中無休（ロードサービス24時間365日）","id":119,"is24":true,"lat":43.03781,"lng":141.48453,"name":"サッポロ日昭自動車株式会社","note":"対応エリアは要確認。","openTime":"","phone":"0120-244-952","price":"保険付帯ロードサービス利用で無料（条件あり）","source":"https://www.sapporo-nissho.co.jp/","urgency":["now","today","reservation"],"url":"https://www.sapporo-nissho.co.jp/"},{"address":"","area":"北海道全域（札幌中心）","cats":["road"],"checkedAt":"2026-12-12","closeTime":"","closed":"年中無休","district":"広域","emergency":true,"hours":"24時間365日","id":120,"is24":true,"lat":null,"lng":null,"name":"株式会社ライズレッカー","note":"住所・電話番号未確認のため、公式サイトで確認してください。距離は表示されません。","openTime":"","phone":"","price":"","source":"https://rise-wrecker.com/","urgency":["now","today","reservation"],"url":"https://rise-wrecker.com/"},{"address":"札幌市東区東雁来6条2丁目7-20","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"","district":"東区","emergency":false,"hours":"9:00～18:00","id":121,"is24":false,"lat":43.09556,"lng":141.42953,"name":"株式会社岩佐商会 札幌店","note":"ホンダ認定・サービス指定店。除雪機の修理・点検・保管・レンタル。","openTime":"09:00","phone":"011-787-1800","price":"レンタル例 ヤナセ除雪機シーズン4ヶ月440,000円（税込）＋配送料","source":"https://www.iwasa-s.org/sapporo-honda-sb-service/","urgency":["reservation"],"url":"https://www.iwasa-s.org/sapporo-honda-sb-service/"},{"address":"札幌市中央区南28条西11丁目1-1","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"火曜・水曜・年末年始12/30–1/3","district":"中央区","emergency":false,"hours":"9:00～18:00","id":122,"is24":false,"lat":43.0224,"lng":141.34369,"name":"北海道除雪機サービス（株式会社横岡商会）","note":"ヤマハ／Willbe正規代理店。点検・修理・夏保管。繁忙期は火曜隔週営業。","openTime":"09:00","phone":"011-563-6021","price":"","source":"https://www.h-j-service.com/","urgency":["reservation"],"url":"https://www.h-j-service.com/"},{"address":"札幌市清田区清田2条3丁目1-45","area":"引取は札幌市内、江別、北広島、大曲、恵庭、石狩","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"水曜・日曜","district":"清田区","emergency":false,"hours":"冬期9:00～18:00、夏季10:00～18:00","id":123,"is24":false,"lat":42.98511,"lng":141.41997,"name":"高見道除雪機センター","note":"除雪機の保管・点検・修理。2026年3月19日改定料金。","openTime":"09:00","phone":"011-378-6207","price":"保管19,800円・点検15,400円・セット25,300円（税込、機種により異なる）","source":"https://takamido.com/josetsu/","urgency":["reservation"],"url":"https://takamido.com/josetsu/"},{"address":"札幌市西区宮の沢2条1丁目10-21","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"火曜・水曜（12～2月）","district":"西区","emergency":false,"hours":"9:00～18:00、日祝9:00～17:00（月により異なる）","id":124,"is24":false,"lat":43.08545,"lng":141.2723,"name":"YSP札幌西","note":"ヤマハ除雪機修理点検サービスパートナー（ヤマハ公式リスト）。料金は店舗で確認を。","openTime":"09:00","phone":"011-662-6526","price":"","source":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/","urgency":["reservation"],"url":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/"},{"address":"札幌市厚別区厚別中央3条1丁目1番43号","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"月曜・火曜（10～3月）","district":"厚別区","emergency":false,"hours":"10:00～19:00","id":125,"is24":false,"lat":43.03614,"lng":141.47229,"name":"（株）オートランド札幌","note":"ヤマハ除雪機修理点検サービスパートナー（ヤマハ公式リスト）。","openTime":"10:00","phone":"011-892-3323","price":"","source":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/","urgency":["reservation"],"url":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/"},{"address":"札幌市清田区清田2条2丁目5-5","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"水曜","district":"清田区","emergency":false,"hours":"9:00～18:00","id":126,"is24":false,"lat":42.98511,"lng":141.41997,"name":"YSP札幌清田","note":"ヤマハ除雪機修理点検サービスパートナー（ヤマハ公式リスト）。","openTime":"09:00","phone":"011-598-1888","price":"","source":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/","urgency":["reservation"],"url":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/"},{"address":"札幌市手稲区西宮の沢5条1丁目11-10","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"水曜","district":"手稲区","emergency":false,"hours":"10:00～19:00","id":127,"is24":false,"lat":43.09447,"lng":141.26198,"name":"マリンスポーツ ベアフット","note":"ヤマハ除雪機修理点検サービスパートナー（ヤマハ公式リスト）。","openTime":"10:00","phone":"011-667-3123","price":"","source":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/","urgency":["reservation"],"url":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/"},{"address":"札幌市手稲区前田4条10丁目3-13","area":"要確認","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"19:00","closed":"火曜","district":"手稲区","emergency":false,"hours":"9:00～19:00","id":128,"is24":false,"lat":43.14321,"lng":141.24729,"name":"みやたサイクル","note":"ヤマハ除雪機修理点検サービスパートナー（ヤマハ公式リスト）。","openTime":"09:00","phone":"011-683-5335","price":"","source":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/","urgency":["reservation"],"url":"https://www.yamaha-motor.co.jp/snowblower/shop/service-partner/001/"},{"address":"札幌市西区西野4条3丁目4-19","area":"札幌市内全域（西区は送料無料）、江別・恵庭・北広島・石狩・千歳","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"18:00","closed":"年中無休","district":"西区","emergency":false,"hours":"9:00～18:00（土日・祝日も可）","id":129,"is24":false,"lat":43.07223,"lng":141.27834,"name":"合同会社北塗ペイント（除雪機レンタル）","note":"除雪機の短期レンタル専門（時間貸し）。オペレーター派遣1時間2,000円、レンタル安心パック500円。支払いは現金のみ。予約状況は公式カレンダーで確認を。","openTime":"09:00","phone":"090-1387-7983","price":"除雪機レンタル HSS655c 1時間2,000円・4時間7,000円・8時間12,000円・48時間22,000円、HSS760n 1時間3,500円・48時間40,000円（配送料1,000円～、ガソリン代別）","source":"https://hokuto-paint.com/","urgency":["today","reservation"],"url":"https://hokuto-paint.com/"},{"address":"","area":"札幌市内全域と近郊","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"22:00","closed":"年中無休","district":"市内全域","emergency":false,"hours":"年中無休7:00～22:00（作業員直通）","id":130,"is24":false,"lat":null,"lng":null,"name":"北海道ロジネット（除雪機レンタル）","note":"除雪機のシーズンレンタル・販売・修理・保管。代表011-676-8367、作業員直通080-8290-0446（年中無休7時～22時）。住所未確認のため距離は表示されません。","openTime":"07:00","phone":"080-8290-0446","price":"シーズンレンタル（12月1日～3月31日）例：小型6馬力54,000円、中型8馬力74,000円（いずれも税別、盗難保険・配送料別）","source":"https://josetuki.logi-net.biz/areas/sapporo/","urgency":["today","reservation"],"url":"https://josetuki.logi-net.biz/areas/sapporo/"},{"address":"","area":"要確認（札幌営業所）","cats":["josetsuki"],"checkedAt":"2026-12-12","closeTime":"17:00","closed":"日曜・祝日","district":"市内全域","emergency":false,"hours":"電話受付9:00～17:00","id":131,"is24":false,"lat":null,"lng":null,"name":"除雪機レンタルどっとねっと 札幌営業所","note":"除雪機レンタル専門。短期（7日以内）プランあり、配送時に使い方の説明あり。住所未確認のため距離は表示されません。","openTime":"09:00","phone":"011-598-1911","price":"","source":"https://josetsukirental.net/contact","urgency":["reservation"],"url":"https://josetsukirental.net/contact"}];
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function distKm(aLat,aLng,bLat,bLng){var R=6371,dLat=(bLat-aLat)*Math.PI/180,dLng=(bLng-aLng)*Math.PI/180;var s=Math.pow(Math.sin(dLat/2),2)+Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.pow(Math.sin(dLng/2),2);return 2*R*Math.asin(Math.sqrt(s));}
+function hasPrice(price){
+ if(/\d[\d,]*\s*円/.test(price))return true;
+ return /無料/.test(price)&&!/見積|相談|貸出/.test(price);
+}
+/* ---- open-now judgement (same logic as the original app) ---- */
+var holidayCache={};
+function jpHolidays(year){
+ if(holidayCache[year])return holidayCache[year];
+ function key(m,d){return m+"/"+d;}
+ var set={},fixed=[[1,1],[2,11],[2,23],[4,29],[5,3],[5,4],[5,5],[8,11],[11,3],[11,23]],i;
+ for(i=0;i<fixed.length;i++)set[key(fixed[i][0],fixed[i][1])]=1;
+ function nthMonday(m,n){var first=new Date(year,m-1,1).getDay();return 1+((8-first)%7)+(n-1)*7;}
+ set[key(1,nthMonday(1,2))]=1;set[key(7,nthMonday(7,3))]=1;set[key(9,nthMonday(9,3))]=1;set[key(10,nthMonday(10,2))]=1;
+ function eq(base){return Math.floor(base+0.242194*(year-1980)-Math.floor((year-1980)/4));}
+ set[key(3,eq(20.8431))]=1;set[key(9,eq(23.2488))]=1;
+ Object.keys(set).forEach(function(k){var p=k.split("/").map(Number),m=p[0],d=p[1];
+  if(new Date(year,m-1,d).getDay()===0){var add=1;while(set[key(m,d+add)])add++;set[key(m,d+add)]=1;}});
+ for(var m=1;m<=12;m++){var days=new Date(year,m,0).getDate();
+  for(var d=1;d<=days;d++){if(set[key(m,d)])continue;
+   var prev=new Date(year,m-1,d-1),next=new Date(year,m-1,d+1),dow=new Date(year,m-1,d).getDay();
+   if(dow!==0&&set[key(prev.getMonth()+1,prev.getDate())]&&set[key(next.getMonth()+1,next.getDate())])set[key(m,d)]=1;}}
+ holidayCache[year]=set;return set;
+}
+function isJpHoliday(d){return !!jpHolidays(d.getFullYear())[(d.getMonth()+1)+"/"+d.getDate()];}
+function tokyoNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));}
+function seasonDate(now,m,d,h){
+ var seasonYear=now.getMonth()>=9?now.getFullYear():now.getFullYear()-1;
+ return new Date(m>=10?seasonYear:seasonYear+1,m-1,d,h||0);
+}
+function yukisuteOpensAt(p,now){
+ var m=p.hours.match(/(\d{1,2})月(\d{1,2})日(?:(\d{1,2})時)?開設/);
+ return m?seasonDate(now,Number(m[1]),Number(m[2]),m[3]?Number(m[3]):0):null;
+}
+function yukisuteInAcceptancePeriod(p,now){
+ var m=p.note.match(/一般受入は([0-9/～、]+)の期間のみ/);
+ if(!m||!m[1])return true;
+ var re=/(\d{1,2})\/(\d{1,2})～(\d{1,2})\/(\d{1,2})/g,r;
+ while((r=re.exec(m[1]))!==null){
+  var from=seasonDate(now,Number(r[1]),Number(r[2]));
+  var to=seasonDate(now,Number(r[3]),Number(r[4])+1);
+  if(now>=from&&now<to)return true;
+ }
+ return false;
+}
+function yukisuteAvailable(p,now){
+ var month=now.getMonth()+1;
+ if(month>=4&&month<=10)return false;
+ var opens=yukisuteOpensAt(p,now);
+ if(opens&&now<opens)return false;
+ return yukisuteInAcceptancePeriod(p,now);
+}
+function yukisuteYearEndClosed(now){
+ var m=now.getMonth()+1,d=now.getDate(),h=now.getHours();
+ return (m===12&&d===30&&h>=9)||(m===12&&d===31)||(m===1&&d<=2)||(m===1&&d===3&&h<17);
+}
+/* Regular closing day today (土日祝定休 etc.), ported from the original
+   app's closedDayToday so both judge the same provider the same way at
+   the same date/time. Explicit Saturday / Sunday-holiday hours override
+   the closing text. */
+function closedDayToday(p,now){
+ now=now||tokyoNow();
+ if(/年中無休/.test(p.closed)||/不定休|気まぐれ/.test(p.closed))return false;
+ var day=now.getDay(),month=now.getMonth()+1,holiday=isJpHoliday(now);
+ var dayKanji=["日","月","火","水","木","金","土"][day]||"";
+ var satHours=day===6&&/(?:第[1-5・、]+)?土(?:曜|日祝)?\s*\d{1,2}:\d{2}\s*[～〜~]\s*\d{1,2}:\d{2}/.test(p.hours);
+ var sunHours=(day===0||holiday)&&/(?:土日祝|日曜・祝日|日・祝日|日・祝|日祝)\s*\d{1,2}:\d{2}\s*[～〜~]\s*\d{1,2}:\d{2}/.test(p.hours);
+ if(satHours||sunHours)return false;
+ var main=p.closed;
+ var seasonalWd=main.match(/([日月火水木金土]曜(?:・[日月火水木金土]曜)*)（(\d{1,2})～(\d{1,2})月）/);
+ if(seasonalWd){
+  var from=Number(seasonalWd[2]),to=Number(seasonalWd[3]);
+  var inRange=from<=to?(month>=from&&month<=to):(month>=from||month<=to);
+  if(!inRange)main=main.replace(seasonalWd[0],"");
+ }
+ var seasonal=main.match(/（(\d{1,2})～(\d{1,2})月は([^）]*)）/);
+ if(seasonal){
+  main=main.replace(seasonal[0],"");
+  var inSeason=month>=Number(seasonal[1])&&month<=Number(seasonal[2]);
+  var inner=seasonal[3]||"";
+  if(inSeason&&((inner.indexOf("土")>=0&&day===6)||(inner.indexOf("日")>=0&&day===0)||(inner.indexOf("祝")>=0&&holiday)))return true;
+ }
+ if(/（夏季は土曜も休み）/.test(main)){
+  main=main.replace(/（夏季は土曜も休み）/,"");
+  if(day===6&&month>=6&&month<=9)return true;
+ }
+ main=main.replace(/（[^）]*）/g,"");
+ if(day===6){
+  var nth=Math.ceil(now.getDate()/7);
+  var rest=main.match(/第([1-5・、]+)土曜休/);
+  if(rest&&rest[1].split(/[・、]/).map(Number).indexOf(nth)>=0)return true;
+  var open=main.match(/第([1-5・、]+)土曜(?:営業|\s*\d)/);
+  if(open&&open[1].split(/[・、]/).map(Number).indexOf(nth)<0)return true;
+ }
+ main=main.replace(/第[1-5・、]+土曜[休営][業]?/g,"");
+ if(/土日祝|土・日・祝|土日|土・日/.test(main)&&(day===0||day===6))return true;
+ if(main.indexOf(dayKanji+"曜")>=0&&!(holiday&&sunHours))return true;
+ if(/日・祝|日祝/.test(main)&&day===0)return true;
+ if(main.indexOf("祝")>=0&&holiday)return true;
+ return false;
+}
+function effectiveUrgency(p,now){
+ now=now||tokyoNow();
+ if(p.cats.indexOf("yukisute")<0){
+  var st=openState(p,now);
+  /* Same judgement as the original app: a dated closure period, an
+     undated seasonal closure, or a regular closing day is never
+     「今すぐ/今日中」 (reservation only). Outside hours without 24h
+     reception wording, or unconfirmed weekend/holiday operation,
+     drops only 「今すぐ」 and keeps 「今日中」. */
+  if(st==="holidayClosed"||st==="seasonal")return ["reservation"];
+  if(st!=="contact"&&closedDayToday(p,now))return ["reservation"];
+  var set0={};p.urgency.forEach(function(u){set0[u]=1;});
+  if(st==="closed"&&!/24時間/.test(p.hours+" "+p.note))delete set0.now;
+  if(st==="unknown"&&(now.getDay()===0||now.getDay()===6||isJpHoliday(now)))delete set0.now;
+  return Object.keys(set0);
+ }
+ if(!yukisuteAvailable(p,now))return ["reservation"];
+ var state=openState(p,now);
+ if(state==="open"){
+  var set={};p.urgency.forEach(function(u){set[u]=1;});
+  set.today=1;set.reservation=1;
+  /* 時間限定受入中（例：新琴似8横の12/10～12/19は9時～17時のみ）は、
+     24時間受入ではないため「今すぐ」バッジ・今すぐ絞り込みの対象にしない。 */
+  if(isCurrently24(p,now))set.now=1;else delete set.now;
+  return Object.keys(set);
+ }
+ var reopensToday=true;
+ if(yukisuteYearEndClosed(now)){
+  reopensToday=now.getMonth()===0&&now.getDate()===3;
+ }else{
+  var weekly=p.closed.match(/^([日月火水木金土])曜(\d{1,2})時～([日月火水木金土])曜(\d{1,2})時$/);
+  if(weekly){
+   var days=["日","月","火","水","木","金","土"];
+   var from=days.indexOf(weekly[1])*1440+Number(weekly[2])*60;
+   var duration=((days.indexOf(weekly[3])-days.indexOf(weekly[1])+7)%7)*1440+(Number(weekly[4])-Number(weekly[2]))*60;
+   if(duration<=0)duration+=7*1440;
+   var cur=now.getDay()*1440+now.getHours()*60+now.getMinutes();
+   var rel=(cur-from+7*1440)%(7*1440);
+   if(rel<duration)reopensToday=days.indexOf(weekly[3])===now.getDay();
+  }
+ }
+ return reopensToday?["today","reservation"]:["reservation"];
+}
+function seasonal24Active(p,now){
+ var m=p.hours.match(/冬期間（(\d{1,2})月～(\d{1,2})月）は24時間/);
+ if(!m)return false;
+ var month=now.getMonth()+1,from=Number(m[1]),to=Number(m[2]);
+ return from<=to?(month>=from&&month<=to):(month>=from||month<=to);
+}
+function isCurrently24(p,now){
+ now=now||tokyoNow();
+ if((!p.is24&&!seasonal24Active(p,now))||openState(p,now)!=="open")return false;
+ var limited=p.hours.match(/(\d{1,2})\/(\d{1,2})～(\d{1,2})\/(\d{1,2})は(\d{1,2})時～(\d{1,2})時のみ/);
+ if(limited){
+  var fromD=seasonDate(now,Number(limited[1]),Number(limited[2]));
+  var toD=seasonDate(now,Number(limited[3]),Number(limited[4])+1);
+  if(now>=fromD&&now<toD)return false;
+ }
+ return true;
+}
+function seasonalClosure(p,now){
+ var text=p.closed+" "+p.hours;
+ var range=p.closed.match(/(\d{4})-(\d{2})-(\d{2})[–\-~～](\d{4})-(\d{2})-(\d{2})/);
+ if(range){
+  var from=new Date(Number(range[1]),Number(range[2])-1,Number(range[3]));
+  var to=new Date(Number(range[4]),Number(range[5])-1,Number(range[6])+1);
+  if(now>=from&&now<to)return "holidayClosed";
+ }
+ var md=p.closed.match(/年末年始\s*(\d{1,2})\/(\d{1,2})[–\-~～](\d{1,2})\/(\d{1,2})/);
+ if(md){
+  var from2=seasonDate(now,Number(md[1]),Number(md[2]));
+  var to2=seasonDate(now,Number(md[3]),Number(md[4])+1);
+  if(now>=from2&&now<to2)return "holidayClosed";
+  return null;
+ }
+ var month=now.getMonth()+1,date=now.getDate();
+ var yearEndWindow=(month===12&&date>=29)||(month===1&&date<=3);
+ if(/年末年始|冬期休暇|冬期休業/.test(text)&&yearEndWindow)return "seasonal";
+ if(/年始/.test(p.closed)&&month===1&&date<=3)return "seasonal";
+ if(/お盆|夏期[^）]*休暇|夏季休暇|夏期[^）]*休業|夏季休業/.test(text)&&month===8&&date>=13&&date<=16)return "seasonal";
+ return null;
+}
+function openState(p,now){
+ now=now||tokyoNow();
+ var state=openStateInner(p,now);
+ if(state==="closed"&&/(?:Web|LINE)[^。／]*24時間受付/.test(p.hours))return "contact";
+ return state;
+}
+function openStateInner(p,now0){
+ var curMin0=now0.getHours()*60+now0.getMinutes();
+ if(p.cats.indexOf("yukisute")>=0){
+  if(!yukisuteAvailable(p,now0))return "closed";
+  if(yukisuteYearEndClosed(now0))return "closed";
+ }else{
+  var seasonal=seasonalClosure(p,now0);
+  if(seasonal)return seasonal;
+ }
+ var weekly=p.closed.match(/^([日月火水木金土])曜(\d{1,2})時～([日月火水木金土])曜(\d{1,2})時$/);
+ if(weekly){
+  var days=["日","月","火","水","木","金","土"];
+  var from=days.indexOf(weekly[1])*1440+Number(weekly[2])*60;
+  var duration=((days.indexOf(weekly[3])-days.indexOf(weekly[1])+7)%7)*1440+(Number(weekly[4])-Number(weekly[2]))*60;
+  if(duration<=0)duration+=7*1440;
+  var curW=now0.getDay()*1440+curMin0;
+  var rel=(curW-from+7*1440)%(7*1440);
+  if(rel<duration)return "closed";
+  var breakAt=p.hours.indexOf("休憩");
+  if(breakAt>=0){
+   var seg=p.hours.slice(breakAt).split(/[；）]/)[0]||"";
+   var bre=/(\d{1,2}):(\d{2})～(\d{1,2}):(\d{2})/g,b;
+   while((b=bre.exec(seg))!==null){
+    var b0=Number(b[1])*60+Number(b[2]),b1=Number(b[3])*60+Number(b[4]);
+    if(curMin0>=b0&&curMin0<b1)return "closed";
+   }
+  }
+  var limited=p.hours.match(/(\d{1,2})\/(\d{1,2})～(\d{1,2})\/(\d{1,2})は(\d{1,2})時～(\d{1,2})時のみ/);
+  if(limited){
+   var fromD=seasonDate(now0,Number(limited[1]),Number(limited[2]));
+   var toD=seasonDate(now0,Number(limited[3]),Number(limited[4])+1);
+   if(now0>=fromD&&now0<toD){
+    return curMin0>=Number(limited[5])*60&&curMin0<Number(limited[6])*60?"open":"closed";
+   }
+  }
+  if(p.is24)return "open";
+  var split=p.hours.match(/^(\d{1,2})時～(\d{1,2})時・(\d{1,2})時～(\d{1,2})時/);
+  if(split){
+   var inWin=function(a,bb){return bb<=a?(curMin0>=a||curMin0<bb):(curMin0>=a&&curMin0<bb);};
+   return inWin(Number(split[1])*60,Number(split[2])*60)||inWin(Number(split[3])*60,Number(split[4])*60)?"open":"closed";
+  }
+  if(p.openTime&&p.closeTime){
+   var toMinW=function(t){var a=t.split(":").map(Number);return (a[0]||0)*60+(a[1]||0);};
+   var o=toMinW(p.openTime),c=toMinW(p.closeTime);
+   var withinW=c<=o?(curMin0>=o||curMin0<c):(curMin0>=o&&curMin0<c);
+   return withinW?"open":"closed";
+  }
+  return "unknown";
+ }
+ if(p.is24||seasonal24Active(p,now0))return "open";
+ if(!p.openTime||!p.closeTime)return closedDayToday(p,now0)?"closed":"unknown";
+ if(/不定休|気まぐれ/.test(p.closed))return "unknown";
+ var now=now0,day=now.getDay(),month=now.getMonth()+1,nth=Math.ceil(now.getDate()/7),holiday=isJpHoliday(now);
+ function toMin(t){var a=t.split(":").map(Number);return (a[0]||0)*60+(a[1]||0);}
+ var openMin=toMin(p.openTime),closeMin=toMin(p.closeTime),text=p.closed+" "+p.hours,sunHours=false,m;
+ if(day===0||holiday){
+  m=p.hours.match(/(?:土日祝|日曜・祝日|日・祝日|日・祝|日祝)\s*(\d{1,2}):(\d{2})\s*[～〜~]\s*(\d{1,2}):(\d{2})/);
+  if(m){sunHours=true;openMin=Number(m[1])*60+Number(m[2]);closeMin=Number(m[3])*60+Number(m[4]);}
+  var season=text.match(/(\d{1,2})～(\d{1,2})月(?:・(\d{1,2})～(\d{1,2})月)?は日祝も(\d{1,2}):(\d{2})まで/);
+  if(season){
+   var inRange=function(a,bb){return a!==undefined&&bb!==undefined&&month>=Number(a)&&month<=Number(bb);};
+   if(inRange(season[1],season[2])||inRange(season[3],season[4]))closeMin=Number(season[5])*60+Number(season[6]);
+  }
+ }
+ var curMin=now.getHours()*60+now.getMinutes();
+ if(/自動音声案内/.test(text)&&(day===0||day===6||holiday)&&(!holiday||/祝/.test(text+" "+p.note))){
+  return curMin>=openMin&&curMin<closeMin?"contact":"closed";
+ }
+ if(day===0&&!sunHours&&(/月～金/.test(p.hours)&&!/日/.test(p.hours)))return "closed";
+ var closedUnknown=!p.closed||p.closed.indexOf("明示なし")>=0;
+ if(closedUnknown&&(day===0||holiday)&&!sunHours&&!/年中無休|365日|毎日/.test(text)&&!/平日|月[〜～~]土/.test(p.hours))return "unknown";
+ var satHours=false;
+ if(day===6){
+  m=p.hours.match(/(?:第[1-5・、]+)?土(?:曜|日祝)?\s*(\d{1,2}):(\d{2})\s*[～〜~]\s*(\d{1,2}):(\d{2})/);
+  if(m){satHours=true;openMin=Number(m[1])*60+Number(m[2]);closeMin=Number(m[3])*60+Number(m[4]);}
+  else if(p.hours.indexOf("土曜午前のみ")>=0){satHours=true;closeMin=12*60;}
+ }
+ function nthList(re){var mm=text.match(re);return mm&&mm[1]?mm[1].split(/[・、]/).map(Number):null;}
+ if(day===6){
+  var rest=nthList(/第([1-5・、]+)土曜休/);
+  if(rest&&rest.indexOf(nth)>=0)return "closed";
+  var openL=nthList(/第([1-5・、]+)土曜(?:営業|\s*\d)/);
+  if(openL&&openL.indexOf(nth)<0)return "closed";
+ }
+ if(p.closed.indexOf("年中無休")<0){
+  var main=p.closed,seasonalM=main.match(/（(\d{1,2})～(\d{1,2})月は([^）]*)）/);
+  if(seasonalM){
+   main=main.replace(seasonalM[0],"");
+   var inSeason=month>=Number(seasonalM[1])&&month<=Number(seasonalM[2]),inner=seasonalM[3]||"";
+   if(inSeason&&((inner.indexOf("土")>=0&&day===6)||(inner.indexOf("日")>=0&&day===0)||(inner.indexOf("祝")>=0&&holiday)))return "closed";
+  }
+  if(/（夏季は土曜も休み）/.test(main)){
+   main=main.replace(/（夏季は土曜も休み）/,"");
+   if(day===6&&month>=6&&month<=9)return "closed";
+  }
+  var seasonalWd=main.match(/([日月火水木金土]曜(?:・[日月火水木金土]曜)*)（(\d{1,2})～(\d{1,2})月）/);
+  if(seasonalWd){
+   var sFrom=Number(seasonalWd[2]),sTo=Number(seasonalWd[3]);
+   var sIn=sFrom<=sTo?(month>=sFrom&&month<=sTo):(month>=sFrom||month<=sTo);
+   if(!sIn)main=main.replace(seasonalWd[0],"");
+  }
+  main=main.replace(/（[^）]*）/g,"").replace(/第[1-5・、]+土曜[休営][業]?/g,"");
+  var dayKanji=["日","月","火","水","木","金","土"][day]||"";
+  if(/土日祝|土・日・祝|土日|土・日/.test(main)&&(day===0||day===6)&&!satHours)return "closed";
+  if(main.indexOf(dayKanji+"曜")>=0&&!(day===6&&satHours)&&!(holiday&&sunHours)){
+   if(new RegExp(dayKanji+"曜隔週営業").test(p.note)&&(month===12||month<=3))return "unknown";
+   return "closed";
+  }
+  if(/日・祝|日祝/.test(main)&&day===0)return "closed";
+  if(main.indexOf("祝")>=0&&holiday)return "closed";
+  if(p.hours.indexOf("平日")>=0&&(day===0||(day===6&&!satHours)))return "closed";
+  if(/月[〜～~]土/.test(p.hours)&&day===0)return "closed";
+  if(p.hours.indexOf("日・祝日以外")>=0&&(day===0||holiday))return "closed";
+ }
+ var summerH=p.hours.match(/夏季\s*(\d{1,2}):(\d{2})\s*[～〜~]\s*(\d{1,2}):(\d{2})/);
+ if(summerH&&month>=6&&month<=9){
+  openMin=Number(summerH[1])*60+Number(summerH[2]);
+  closeMin=Number(summerH[3])*60+Number(summerH[4]);
+ }
+ var cur=now.getHours()*60+now.getMinutes();
+ var within=closeMin<=openMin?(cur>=openMin||cur<closeMin):(cur>=openMin&&cur<closeMin);
+ if(!within)return "closed";
+ if(new RegExp(["日","月","火","水","木","金","土"][day]+"曜は?隔週休み").test(p.note+" "+p.closed+" "+p.hours))return "unknown";
+ if(holiday&&!/祝|年中無休|365日|毎日|無休/.test(text+" "+p.note))return "unknown";
+ return "open";
+}
+
+/* ---- on-device storage (localStorage): favorites / my contacts / winter prep /
+   district, base point and other search conditions.
+   Saved only in this device/browser; never sent anywhere. The current-location
+   coordinates and the pre-call checklist are never saved. Corrupted or stale
+   data is dropped and the page falls back to a safe initial state. */
+var STORAGE_KEYS={
+ favorites:"sapporo-winter-navi-share:v1:favorites",
+ contacts:"sapporo-winter-navi-share:v1:contacts",
+ prep:"sapporo-winter-navi-share:v1:winter-prep",
+ prefs:"sapporo-winter-navi-share:v1:prefs"};
+var storageAvailable=true,storageProblems=[];
+function noteStorageProblem(msg){
+ if(storageProblems.indexOf(msg)<0)storageProblems.push(msg);
+ var el=document.getElementById("storage-status");
+ if(el){el.hidden=false;el.textContent=storageProblems.join(" ");}
+}
+function storageSave(key,value){
+ try{window.localStorage.setItem(key,JSON.stringify(value));return true;}
+ catch(e){
+  storageAvailable=false;
+  noteStorageProblem("このブラウザでは保存できませんでした。お気に入り・マイ緊急連絡先・冬支度チェックリスト・区・基準地点・検索条件の変更は、このページを開いている間だけ反映され、閉じると消えます（プライベートモードやブラウザの設定、保存容量をご確認ください）。");
+  return false;
+ }
+}
+function storageLoad(key,label){
+ var raw=null;
+ try{raw=window.localStorage.getItem(key);}
+ catch(e){storageAvailable=false;return null;}
+ if(raw==null)return null;
+ try{return JSON.parse(raw);}
+ catch(e){
+  try{window.localStorage.removeItem(key);}catch(e2){}
+  noteStorageProblem("保存されていた"+label+"のデータが壊れていたため、初期状態に戻しました。");
+  return null;
+ }
+}
+(function checkStorage(){
+ try{
+  var k="sapporo-winter-navi-share:v1:probe";
+  window.localStorage.setItem(k,"1");window.localStorage.removeItem(k);
+ }catch(e){storageAvailable=false;}
+ if(!storageAvailable)
+  noteStorageProblem("このブラウザでは保存できないため、お気に入り・マイ緊急連絡先・冬支度チェックリスト・区・基準地点・検索条件はページを閉じると消えます（プライベートモードやブラウザの設定をご確認ください）。");
+})();
+function loadFavorites(){
+ var data=storageLoad(STORAGE_KEYS.favorites,"お気に入り"),out={},valid={},i;
+ for(i=0;i<PROVIDERS.length;i++)valid[PROVIDERS[i].id]=true;
+ var ids=Array.isArray(data)?data:(data&&typeof data==="object"?Object.keys(data).filter(function(k){return data[k];}):[]);
+ ids.forEach(function(id){var n=Number(id);if(valid[n])out[n]=true;});
+ return out;
+}
+function loadPrep(){
+ var data=storageLoad(STORAGE_KEYS.prep,"冬支度チェックリスト"),out={},valid={};
+ WINTER_PREP.forEach(function(item){valid[item.key]=true;});
+ var keys=Array.isArray(data)?data:(data&&typeof data==="object"?Object.keys(data).filter(function(k){return data[k];}):[]);
+ keys.forEach(function(k){if(valid[k])out[k]=true;});
+ return out;
+}
+function loadContacts(){
+ var data=storageLoad(STORAGE_KEYS.contacts,"マイ緊急連絡先"),out=[],seen={};
+ if(!Array.isArray(data))return out;
+ data.slice(0,100).forEach(function(c){
+  if(!c||typeof c!=="object")return;
+  var name=typeof c.name==="string"?c.name.trim().slice(0,100):"";
+  var phone=typeof c.phone==="string"?c.phone.trim().slice(0,30):"";
+  if(!name||!phone||!/^[0-9+\-#() ]+$/.test(phone))return;
+  var kind=CONTACT_KINDS.some(function(k){return k.key===c.kind;})?c.kind:"other";
+  var memo=typeof c.memo==="string"?c.memo.trim().slice(0,200):"";
+  var id=Number(c.id);
+  if(!isFinite(id)||id<1||Math.floor(id)!==id||seen[id]){id=1;while(seen[id])id++;}
+  seen[id]=true;
+  out.push({id:id,name:name,kind:kind,phone:phone,memo:memo});
+ });
+ return out;
+}
+function saveFavorites(){
+ return storageSave(STORAGE_KEYS.favorites,Object.keys(favorites).map(Number));
+}
+function savePrep(){
+ return storageSave(STORAGE_KEYS.prep,WINTER_PREP.filter(function(i){return prepDone[i.key];}).map(function(i){return i.key;}));
+}
+function saveContacts(){
+ return storageSave(STORAGE_KEYS.contacts,contacts);
+}
+var DISTRICTS=["中央区","北区","東区","白石区","厚別区","豊平区","清田区","南区","西区","手稲区","市内全域","広域"];
+function defaultState(){
+ return{cat:"all",urgency:"all",keyword:"",district:"all",openOnly:false,h24Only:false,priceOnly:false,phoneOnly:false,favOnly:false,baseKey:"station",sort:"recommended"};
+}
+function loadPrefs(){
+ var data=storageLoad(STORAGE_KEYS.prefs,"区・基準地点・検索条件"),s=defaultState();
+ if(!data||typeof data!=="object")return s;
+ if(data.cat==="all"||CATS.some(function(c){return c.key===data.cat;}))s.cat=data.cat;
+ if(["all","now","today","reservation"].indexOf(data.urgency)>=0)s.urgency=data.urgency;
+ if(typeof data.keyword==="string")s.keyword=data.keyword.slice(0,100);
+ if(data.district==="all"||DISTRICTS.indexOf(data.district)>=0)s.district=data.district;
+ ["openOnly","h24Only","priceOnly","phoneOnly","favOnly"].forEach(function(k){s[k]=data[k]===true;});
+ /* "current" is never restored: coordinates are not saved, so the user
+    re-selects 現在地から and the position is fetched again on this device. */
+ if(BASES.some(function(b){return b.key===data.baseKey&&b.key!=="current";}))s.baseKey=data.baseKey;
+ if(["recommended","distance","name"].indexOf(data.sort)>=0)s.sort=data.sort;
+ return s;
+}
+var savedBaseKey="station";
+function savePrefs(){
+ if(state.baseKey!=="current")savedBaseKey=state.baseKey;
+ return storageSave(STORAGE_KEYS.prefs,{
+  cat:state.cat,urgency:state.urgency,keyword:state.keyword,district:state.district,
+  openOnly:state.openOnly,h24Only:state.h24Only,priceOnly:state.priceOnly,
+  phoneOnly:state.phoneOnly,favOnly:state.favOnly,baseKey:savedBaseKey,sort:state.sort});
+}
+
+/* ---- state ---- */
+var state=loadPrefs();
+savedBaseKey=state.baseKey;
+var favorites=loadFavorites(),currentPos=null,contacts=loadContacts(),editingId=null,confirmDeleteId=null;
+var PAGE_SIZE=10,visibleCount=PAGE_SIZE,expandedIds={};
+/* Any situation / category / search / district / base / filter / sort change
+   goes back to the first 10 and collapses card details. */
+function resetListView(){visibleCount=PAGE_SIZE;expandedIds={};}
+var contactSeq=contacts.reduce(function(m,c){return Math.max(m,c.id);},0)+1;
+var $=function(id){return document.getElementById(id);};
+
+function baseInfo(){
+ if(state.baseKey==="current"&&currentPos)return{label:"現在地から",lat:currentPos.lat,lng:currentPos.lng};
+ for(var i=0;i<BASES.length;i++)if(BASES[i].key===state.baseKey)return BASES[i];
+ return BASES[0];
+}
+function renderStatic(){
+ var h24=PROVIDERS.filter(function(p){return isCurrently24(p);}).length;
+ var open=PROVIDERS.filter(function(p){return openState(p)==="open";}).length;
+ $("counts").textContent="掲載"+PROVIDERS.length+"件／現在24時間対応"+h24+"件／今営業中"+open+"件。";
+ $("situations").innerHTML=SITUATIONS.map(function(s,i){
+  return '<button type="button" class="situation" data-situation="'+i+'"><b>'+esc(s.label)+'</b><span>'+esc(s.sub)+' →</span></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-situation]"),function(btn){
+  btn.addEventListener("click",function(){var s=SITUATIONS[Number(btn.getAttribute("data-situation"))];goSituation(s.cat,s.urgency);});
+ });
+ renderStickySituations();
+ $("emergency").innerHTML=EMERGENCY.map(function(e){
+  var h='<div class="subbox"><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p><div class="btnrow">';
+  if(e.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="tel:'+e.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(e.phoneLabel+" "+e.phone)+'に電話する">📞 '+esc(e.phoneLabel+" "+e.phone)+'</a>';
+  h+=e.links.map(function(l){return '<a class="btn surface" href="'+esc(l.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(l.label)+'">'+esc(l.label)+' ↗</a>';}).join("");
+  return h+"</div></div>";
+ }).join("");
+ $("diy").innerHTML=DIY.map(function(d){
+  return '<details class="sub"><summary>'+esc(d.title)+'</summary><ol>'+
+   d.steps.map(function(st){return "<li>"+esc(st)+"</li>";}).join("")+
+   '</ol><p class="warn"><strong>注意：</strong>'+esc(d.warn)+'</p>'+
+   '<a class="btn surface" href="'+esc(d.source)+'" target="_blank" rel="noreferrer" aria-label="出典 '+esc(d.sourceLabel)+'">出典：'+esc(d.sourceLabel)+' ↗</a></details>';
+ }).join("");
+ $("scope-note").textContent="掲載範囲：雪堆積場は札幌市の一般受入31か所すべて。水道は市の指定給水装置工事事業者名簿（凍結修繕○）から区ごとに分散して"+PROVIDERS.filter(function(p){return p.cats.indexOf("suido")>=0;}).length+"件を掲載しています（名簿の全件ではありません）。その他のカテゴリーは、公式サイト等で札幌市内対応を確認できた業者を掲載しており、市内の全業者ではありません。料金・営業時間・対応エリアは公式に明示されたものだけを表示し、確認できないものは「要確認」と明示しています。";
+ $("systems").innerHTML=SYSTEMS.map(function(s){
+  var h='<details class="sub"><summary>'+esc(s.title)+'</summary><dl>'+
+   '<div><dt>対象：</dt><dd>'+esc(s.target)+'</dd></div>'+
+   '<div><dt>内容：</dt><dd>'+esc(s.body)+'</dd></div>'+
+   '<div><dt>申込・相談：</dt><dd>'+esc(s.how)+'</dd></div></dl><div class="btnrow">';
+  if(s.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="tel:'+s.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(s.phoneLabel+" "+s.phone)+'に電話する">📞 '+esc(s.phoneLabel+" "+s.phone)+'</a>';
+  h+=s.links.map(function(l){return '<a class="btn surface" href="'+esc(l.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(l.label)+'">'+esc(l.label)+' ↗</a>';}).join("");
+  return h+"</div></details>";
+ }).join("");
+ renderWinterPrep();
+ $("official").innerHTML=OFFICIAL_LINKS.map(function(l){
+  return '<a class="official-link" href="'+esc(l.url)+'" target="_blank" rel="noreferrer">'+esc(l.label)+' ↗</a>';
+ }).join("");
+ $("c-kind").innerHTML=CONTACT_KINDS.map(function(k){return '<option value="'+k.key+'">'+esc(k.label)+"</option>";}).join("");
+ $("district").innerHTML='<option value="all">すべて</option>'+DISTRICTS.map(function(d){return '<option value="'+d+'">'+d+"</option>";}).join("");
+ $("base").innerHTML=BASES.map(function(b){return '<option value="'+b.key+'">'+esc(b.label)+"</option>";}).join("");
+ $("kw").value=state.keyword;$("kw-sticky").value=state.keyword;updateKwClear();$("district").value=state.district;
+ $("base").value=state.baseKey;$("sort").value=state.sort;
+ $("checklist").innerHTML=CHECKLIST.map(function(item,i){
+  return '<button type="button" class="check" aria-pressed="false" data-check="'+i+'"><span class="box" aria-hidden="true"></span><span class="label">'+esc(item)+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(btn){
+  btn.addEventListener("click",function(){
+   var on=btn.getAttribute("aria-pressed")!=="true";
+   btn.setAttribute("aria-pressed",on?"true":"false");
+   btn.querySelector(".box").textContent=on?"✓":"";
+  });
+ });
+}
+function renderStickySituations(){
+ var el=$("sticky-situations");if(!el)return;
+ var html='<button type="button" class="situation-chip" data-sticky-situation="all" aria-pressed="'+(state.cat==="all"&&state.urgency==="all")+'" aria-label="すべて表示（上部固定）">すべて</button>';
+ html+=SITUATIONS.map(function(s,i){
+  var active=state.cat===s.cat&&state.urgency===s.urgency;
+  return '<button type="button" class="situation-chip" data-sticky-situation="'+i+'" aria-pressed="'+active+'" aria-label="'+esc(s.label)+'（上部固定）">'+esc(s.short)+"</button>";
+ }).join("");
+ el.innerHTML=html;
+ Array.prototype.forEach.call(el.querySelectorAll("[data-sticky-situation]"),function(btn){
+  btn.addEventListener("click",function(){
+   var v=btn.getAttribute("data-sticky-situation");
+   if(v==="all")goSituation("all","all");
+   else{var s=SITUATIONS[Number(v)];goSituation(s.cat,s.urgency);}
+  });
+ });
+}
+function updateKwClear(){
+ var b=$("kw-clear");if(b)b.hidden=!state.keyword;
+}
+function renderFilters(){
+ var catHtml='<button type="button" class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">すべて（'+PROVIDERS.length+"）</button>";
+ catHtml+=CATS.map(function(c){
+  var n=PROVIDERS.filter(function(p){return p.cats.indexOf(c.key)>=0;}).length;
+  return '<button type="button" class="chip" data-cat="'+c.key+'" aria-pressed="'+(state.cat===c.key)+'">'+c.icon+" "+esc(c.label)+"（"+n+"）</button>";
+ }).join("");
+ $("cats").innerHTML=catHtml;
+ Array.prototype.forEach.call($("cats").querySelectorAll("[data-cat]"),function(btn){
+  btn.addEventListener("click",function(){state.cat=btn.getAttribute("data-cat");resetListView();savePrefs();renderFilters();renderList();});
+ });
+ var yn=$("yukisute-note");
+ if(state.cat==="yukisute"){
+  yn.hidden=false;
+  yn.innerHTML='<p class="note">札幌市の一般受入雪堆積場は公式一覧で31か所（北広島市・石狩市の2か所を含む）あり、そのすべてを掲載しています。開設日（12月10日・20日・21日、1月11日など）・週休日・休憩時間・年末年始閉鎖（12月30日9時～1月3日17時、原則）を「今営業中」判定に反映しています。気象などで急遽閉鎖する場合があるので、行く前に<a href="https://www4.city.sapporo.jp/cgi-bin/kensetsu/yuki/show_taiseki.cgi" target="_blank" rel="noreferrer"><strong>雪堆積場開設状況</strong></a>で開いているか確認してください。電話は各区土木センター（市外の2か所は札幌市コールセンター）です。利用料金は公式に金額の明示がないため「料金未確認」と表示しています（無料とは断定しません）。</p>';
+ }else if(state.cat==="josetsuki"){
+  yn.hidden=false;
+  var js=PROVIDERS.filter(function(p){return p.cats.indexOf("josetsuki")>=0;});
+  var rental=js.filter(function(p){return /レンタル/.test(p.note+" "+p.price);});
+  yn.innerHTML='<p class="note">除雪機を<strong>借りたい</strong>場合：掲載'+js.length+'件のうち、公式にレンタルを明示しているのは'+rental.length+'件（'+esc(rental.map(function(p){return p.name;}).join("、"))+'）だけです。他の'+(js.length-rental.length)+'件は修理・点検・保管が中心で、レンタルできるかどうかは要確認です。各カードの「レンタル明示」「修理・点検中心（レンタル要確認）」バッジで見分けられます。</p>';
+ }else{yn.hidden=true;yn.innerHTML="";}
+ var urg=[{k:"all",l:"緊急度すべて"},{k:"now",l:"今すぐ"},{k:"today",l:"今日中"},{k:"reservation",l:"予約でよい"}];
+ $("urgency").innerHTML=urg.map(function(u){
+  return '<button type="button" data-urgency="'+u.k+'" aria-pressed="'+(state.urgency===u.k)+'">'+u.l+"</button>";
+ }).join("");
+ Array.prototype.forEach.call($("urgency").querySelectorAll("[data-urgency]"),function(btn){
+  btn.addEventListener("click",function(){state.urgency=btn.getAttribute("data-urgency");resetListView();savePrefs();renderFilters();renderList();});
+ });
+ var toggles=[
+  {l:"今営業中",k:"openOnly"},{l:"24時間対応",k:"h24Only"},{l:"料金目安あり",k:"priceOnly"},
+  {l:"電話番号あり",k:"phoneOnly"},{l:"お気に入り（"+Object.keys(favorites).length+"）",k:"favOnly"}];
+ $("toggles").innerHTML=toggles.map(function(t){
+  return '<button type="button" class="chip inbox" data-toggle="'+t.k+'" aria-pressed="'+state[t.k]+'">'+(state[t.k]?"✓ ":"")+t.l+"</button>";
+ }).join("");
+ Array.prototype.forEach.call($("toggles").querySelectorAll("[data-toggle]"),function(btn){
+  btn.addEventListener("click",function(){var k=btn.getAttribute("data-toggle");state[k]=!state[k];resetListView();savePrefs();renderFilters();renderList();});
+ });
+ renderStickySituations();
+}
+/* 「予約でよい」は元アプリと同じ判定：その時点で有効な緊急度に
+   「今すぐ」も「今日中」も無いもの（予約・事前申込が中心のほか、
+   定休日・休業期間・営業時間外などで今日対応できないもの）。
+   曜日・時刻で対象が変わる。「予約中心」バッジも同じ判定で付ける。 */
+function isReservationUrgency(eff){
+ return eff.indexOf("now")<0&&eff.indexOf("today")<0;
+}
+/* ---- keyword search: district / hours / closed days / price / phone included,
+   multiple terms are AND, and common orthographic variants are normalized ---- */
+function kanjiNumeralsToDigits(s){
+ var digits={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+ var units={"十":10,"百":100,"千":1000,"万":10000,"億":100000000};
+ return s.replace(/[一二三四五六七八九十百千万億]+/g,function(seq){
+  if(seq.length===1&&units[seq])return seq;
+  var total=0,section=0,current=0,i,ch;
+  for(i=0;i<seq.length;i++){
+   ch=seq.charAt(i);
+   if(digits[ch])current=digits[ch];
+   else if(units[ch]>=10000){section=(section+current||1)*units[ch];total+=section;section=0;current=0;}
+   else if(units[ch]){section+=(current||1)*units[ch];current=0;}
+  }
+  return String(total+section+current);
+ });
+}
+function normalizeSearchText(value){
+ var s=String(value==null?"":value);
+ if(s.normalize)s=s.normalize("NFKC");
+ s=kanjiNumeralsToDigits(s.toLowerCase());
+ s=s.replace(/[ァ-ヶ]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-96);});
+ var small={"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ","ゕ":"か","ゖ":"け","ゐ":"い","ゑ":"え","ゔ":"ぶ"};
+ s=s.replace(/[ぁぃぅぇぉっゃゅょゎゕゖゐゑゔ]/g,function(ch){return small[ch]||ch;});
+ s=s.replace(/ぢ/g,"じ").replace(/づ/g,"ず").replace(/を/g,"お").replace(/[〇零]/g,"0");
+ s=s.replace(/[ー\-‐‑‒–—―~〜～]/g,"");
+ s=s.replace(/[・･.,、。:：;；\/／\\|()（）\[\]【】「」『』'"’‘“”!?！？+＋*＊#＃@＠]/g,"");
+ return s.replace(/\s+/g," ").trim();
+}
+var DISTRICT_READINGS={"中央区":"ちゅうおうく","北区":"きたく","東区":"ひがしく","白石区":"しろいしく","厚別区":"あつべつく","豊平区":"とよひらく","清田区":"きよたく","南区":"みなみく","西区":"にしく","手稲区":"ていねく","市内全域":"しないぜんいき","広域":"こういき"};
+var CATEGORY_SEARCH_ALIASES={
+ josetsu:"除雪代行 じょせつ 排雪 はいせつ",
+ yane:"屋根の雪下ろし やねのゆきおろし ゆきおろし 落雪",
+ yukisute:"雪捨て場 雪捨場 雪堆積場 ゆきすてば ゆきたいせきじょう 一般受入",
+ suido:"水道凍結 水道修理 すいどう とうけつ 解氷 かいひょう 漏水 ろうすい",
+ kyuto:"給湯器 給湯機 ボイラー きゅうとうき お湯が出ない",
+ touyu:"灯油配送 とうゆはいそう とうゆ 定期配送",
+ road:"ロードサービス バッテリー上がり レッカー 牽引",
+ tire:"タイヤ交換 タイヤ保管 たいやこうかん たいやほかん",
+ danbo:"暖房 ストーブ修理 暖房機 だんぼう",
+ rakusetsu:"落雪 氷柱 らくつら つらら",
+ josetsuki:"除雪機 除雪器 じょせつき 修理 点検 保管"};
+function providerSearchText(p){
+ var parts=[p.name,p.district,p.area,p.address,p.hours,p.closed,p.price,p.phone,p.note,
+  p.cats.map(catLabel).join(" ")];
+ parts.push("所在地 "+(p.district||"")+" "+(DISTRICT_READINGS[p.district]||""));
+ parts.push("営業時間 "+(p.hours||"営業時間未確認")+" 受付時間 "+(p.hours||""));
+ parts.push("定休日 "+(p.closed||"定休日未確認")+" "+(p.closed||"")+"定休 "+
+  (p.closed||"")+"休み 休業日 "+(p.closed||""));
+ parts.push(hasPrice(p.price)?("料金目安 料金 価格 値段 "+p.price):
+  ("料金目安 料金 価格 値段 料金未確認 料金は要確認 "+(p.price||"")));
+ parts.push(p.phone?("電話番号 電話 "+p.phone):"電話番号未確認");
+ p.cats.forEach(function(c){if(CATEGORY_SEARCH_ALIASES[c])parts.push(CATEGORY_SEARCH_ALIASES[c]);});
+ if(isReservationUrgency(effectiveUrgency(p)))parts.push("予約中心 予約でよい 事前予約 シーズン契約");
+ if(p.is24)parts.push("24時間 24時間対応 24h");
+ if(/\d+\/\d+～\d+\/\d+は\d+時～\d+時のみ/.test(p.hours))parts.push("時間限定受入 時間限定 受入時間限定");
+ if(/レンタル/.test(p.note+" "+p.price))parts.push("レンタル明示 貸出 貸し出し 借りられる");
+ var raw=parts.join(" ");
+ var expanded=raw
+  .replace(/(\d{1,2}):(\d{2})/g,function(m,h,min){
+   var hh=Number(h),padded=(hh<10?"0":"")+hh;
+   return m+" "+padded+":"+min+" "+hh+"時"+min+"分 "+padded+"時"+min+"分"+
+    (min==="00"?(" "+hh+"時 "+padded+"時"):"");
+  })
+  .replace(/(\d{1,2})\/(\d{1,2})/g,function(m,mo,d){
+   var mm=Number(mo),dd=Number(d);
+   return m+" "+mm+"月"+dd+"日 "+(mm<10?"0":"")+mm+"月"+(dd<10?"0":"")+dd+"日";
+  });
+ var normalized=normalizeSearchText(raw+" "+expanded);
+ return normalized+" "+normalized.replace(/\s+/g,"");
+}
+function keywordMatches(p,keyword){
+ var terms=String(keyword||"").split(/[\s、]+/)
+  .map(normalizeSearchText)
+  .filter(function(t){return t;});
+ if(!terms.length)return true;
+ var hay=providerSearchText(p);
+ return terms.every(function(t){return hay.indexOf(t.replace(/\s+/g,""))>=0;});
+}
+function filteredProviders(){
+ var base=baseInfo();
+ var rows=PROVIDERS.map(function(p){return{p:p,state:openState(p),cur24:isCurrently24(p),eff:effectiveUrgency(p),
+  dist:(p.lat!=null&&p.lng!=null&&base.lat!==0)?distKm(base.lat,base.lng,p.lat,p.lng):null};});
+ rows=rows.filter(function(x){
+  var p=x.p;
+  if(state.cat!=="all"&&p.cats.indexOf(state.cat)<0)return false;
+  if(state.urgency==="now"&&x.eff.indexOf("now")<0)return false;
+  if(state.urgency==="today"&&x.eff.indexOf("now")<0&&x.eff.indexOf("today")<0)return false;
+  if(state.urgency==="reservation"&&!isReservationUrgency(x.eff))return false;
+  if(state.district!=="all"&&p.district!==state.district)return false;
+  if(state.openOnly&&x.state!=="open")return false;
+  if(state.h24Only&&!x.cur24)return false;
+  if(state.priceOnly&&!hasPrice(p.price))return false;
+  if(state.phoneOnly&&!p.phone)return false;
+  if(state.favOnly&&!favorites[p.id])return false;
+  if(state.keyword.trim()&&!keywordMatches(p,state.keyword))return false;
+  return true;
+ });
+ rows.sort(function(a,b){
+  if(state.sort==="distance")return (a.dist==null?999:a.dist)-(b.dist==null?999:b.dist);
+  if(state.sort==="name")return a.p.name.localeCompare(b.p.name,"ja");
+  function score(x){return (x.cur24?4:0)+((x.p.emergency&&(x.state==="open"||x.state==="contact"))?3:0)+(x.state==="open"?2:0)+
+   (x.eff.indexOf("now")>=0?2:0)+
+   (state.cat==="josetsuki"&&/レンタル/.test(x.p.note+" "+x.p.price)?3:0)+
+   (x.p.phone?2.5:0)+(hasPrice(x.p.price)?1.5:0)+(favorites[x.p.id]?1:0)-
+   (/受付終了|申込終了|募集終了/.test(x.p.note)?6:0)-Math.min(x.dist==null?20:x.dist,20)/20;}
+  return score(b)-score(a);
+ });
+ return rows;
+}
+function renderList(){
+ var base=baseInfo(),rows=filteredProviders();
+ var visible=rows.slice(0,visibleCount),remaining=rows.length-visible.length;
+ $("result-count").textContent="全"+rows.length+"件中"+visible.length+"件を表示中";
+ if(!rows.length){
+  $("list").innerHTML='<p class="empty">条件に合う業者・施設がありません。絞り込みを減らしてみてください。</p>';
+  $("list-more").innerHTML="";
+  return;
+ }
+ $("list").innerHTML=visible.map(function(x){
+  var p=x.p,fav=!!favorites[p.id],badges="",isYuki=p.cats.indexOf("yukisute")>=0;
+  var isOpen=!!expandedIds[p.id],detailId="provider-detail-"+p.id;
+  badges+=p.cats.map(function(c){return '<span class="badge">'+esc(catLabel(c))+"</span>";}).join("");
+  if(x.cur24)badges+='<span class="badge red">24時間対応</span>';
+  if(p.emergency&&!x.cur24&&!(isYuki&&x.state!=="open")&&x.state!=="holidayClosed"&&x.state!=="seasonal"&&!closedDayToday(p))badges+='<span class="badge red">緊急・時間外対応</span>';
+  if(p.cats.indexOf("josetsuki")>=0)badges+=/レンタル/.test(p.note+" "+p.price)?'<span class="badge blue">レンタル明示</span>':'<span class="badge">修理・点検中心（レンタル要確認）</span>';
+  if(x.state==="open")badges+='<span class="badge green">今営業中</span>';
+  if(x.state==="closed")badges+='<span class="badge">'+(isYuki?"現在利用不可（開設前・週休・休憩など）":"営業時間外の可能性")+"</span>";
+  if(x.state==="holidayClosed")badges+='<span class="badge red">休業期間中</span>';
+  if(x.state==="unknown")badges+='<span class="badge">営業状況は要確認</span>';
+  if(x.state==="contact")badges+='<span class="badge blue">休業日・時間外も連絡手段あり</span>';
+  if(x.state==="seasonal")badges+='<span class="badge amber">年末年始・休暇は要確認</span>';
+  if(/受付終了|申込終了|募集終了/.test(p.note))badges+='<span class="badge red">新規受付・申込終了（要確認）</span>';
+  if(x.eff.indexOf("now")>=0)badges+='<span class="badge amber">今すぐ</span>';
+  if(isReservationUrgency(x.eff))badges+='<span class="badge">予約中心</span>';
+  if(x.dist!=null)badges+='<span class="badge">📍'+esc(base.label)+" 約"+x.dist.toFixed(1)+"km"+(p.district?"（所在地："+esc(p.district)+"）":"")+"</span>";
+  if(!p.phone)badges+='<span class="badge">電話番号未確認</span>';
+  if(!hasPrice(p.price))badges+='<span class="badge">料金未確認</span>';
+  var price=hasPrice(p.price)?p.price:(p.price?p.price+"／作業料金は要確認":"料金は要確認（公式に料金の明示なし）");
+  var hours=(p.hours||"営業時間未確認")+(p.closed?"／定休日："+p.closed:(p.is24?"":"／定休日未確認"));
+  /* Compact card: name, category, confirmed open state, distance only when
+     known, and the phone button. Phone and detail toggle are siblings
+     (never nested), so tapping the phone cannot open/close the detail. */
+  var h='<article class="provider"><h3>'+esc(p.name)+
+   (fav?'<span class="fav-star" aria-label="お気に入り登録済み"> ★</span>':"")+"</h3>"+
+   '<div class="badges">'+badges+"</div>";
+  h+='<div class="provider-actions">';
+  if(p.phone)h+='<a class="btn phone" href="tel:'+p.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(p.name+"に電話する "+p.phone)+'">📞 '+esc(p.phone)+"</a>";
+  else h+='<span class="btn phone" style="background:var(--bg);color:var(--text);font-size:16px">電話番号は公式サイトで確認</span>';
+  h+='<button type="button" class="detail-toggle" data-detail="'+p.id+'" aria-expanded="'+isOpen+'" aria-controls="'+detailId+'" aria-label="'+esc(p.name+"の詳細を"+(isOpen?"閉じる":"見る"))+'">'+(isOpen?"閉じる ▲":"詳細 ▼")+"</button></div>";
+  if(isOpen){
+   h+='<div class="provider-detail" id="'+detailId+'"><dl>'+
+    "<div><dt>料金目安：</dt><dd>"+esc(price)+"</dd></div>"+
+    "<div><dt>営業時間：</dt><dd>"+esc(hours)+"</dd></div>"+
+    "<div><dt>対応エリア：</dt><dd>"+esc(p.area||"要確認")+(p.district?"（所在地："+esc(p.district)+"）":"")+"</dd></div>";
+   if(p.address)h+="<div><dt>住所：</dt><dd>"+esc(p.address)+(x.dist!=null?"（"+esc(base.label)+" 約"+x.dist.toFixed(1)+"km）":"（距離未確認）")+"</dd></div>";
+   else if(x.dist==null)h+="<div><dt>距離：</dt><dd>距離未確認</dd></div>";
+   if(p.note)h+="<div>"+esc(p.note)+"</div>";
+   h+='<div class="dim">情報確認日：'+esc(p.checkedAt||"未確認")+'</div></dl><div class="btnrow">';
+   h+='<button type="button" class="btn" data-fav="'+p.id+'" aria-pressed="'+fav+'" aria-label="'+esc(p.name+"をお気に入り"+(fav?"から外す":"に保存"))+'">'+(fav?"★ お気に入り登録済み":"☆ お気に入りに保存")+"</button>";
+   if(p.url)h+='<a class="btn official" href="'+esc(p.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の公式サイト">公式サイト</a>';
+   var query=p.address?(p.address.indexOf("北海道")===0?p.address:"北海道"+p.address):"北海道札幌市 "+p.name;
+   h+='<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(query)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の地図">地図</a>';
+   if(p.source&&p.source!==p.url){
+    var isMeibo=p.source.indexOf("/documents/45136/")>=0;
+    h+='<a class="btn" href="'+esc(p.source)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name+(isMeibo?"の掲載名簿（札幌市の指定給水装置工事事業者名簿PDF）":"の出典"))+'">'+(isMeibo?"市の指定事業者名簿（PDF）":"出典")+"</a>";
+   }
+   h+="</div></div>";
+  }
+  return h+"</article>";
+ }).join("");
+ if(remaining>0){
+  $("list-more").innerHTML='<button type="button" class="more-btn" id="more-btn" aria-label="さらに10件見る（残り'+remaining+'件）">さらに10件見る（残り'+remaining+"件）</button>";
+  $("more-btn").addEventListener("click",function(){visibleCount+=PAGE_SIZE;renderList();});
+ }else{
+  $("list-more").innerHTML='<p class="all-shown" role="status">すべて表示しました（全'+rows.length+"件）</p>";
+ }
+ Array.prototype.forEach.call($("list").querySelectorAll("[data-detail]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-detail");
+   if(expandedIds[id])delete expandedIds[id];else expandedIds[id]=true;
+   renderList();
+  });
+ });
+ Array.prototype.forEach.call($("list").querySelectorAll("[data-fav]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-fav"),added=!favorites[id];
+   if(added)favorites[id]=true;else delete favorites[id];
+   var saved=saveFavorites();
+   renderFilters();renderList();
+   $("fav-msg").textContent=saved
+    ?(added?"お気に入りをこの端末に保存しました（"+Object.keys(favorites).length+"件）。次回開いたときも残ります。":"お気に入りから外し、この端末の保存を更新しました（"+Object.keys(favorites).length+"件）。")
+    :"保存できませんでした。お気に入りの変更は、このページを開いている間だけ反映されます。";
+  });
+ });
+}
+
+/* ---- winter prep checklist (saved on this device) ---- */
+var prepDone=loadPrep(),prepConfirmReset=false;
+function renderWinterPrep(){
+ var done=WINTER_PREP.filter(function(i){return prepDone[i.key];}).length;
+ $("prep-count").textContent=done+"/"+WINTER_PREP.length+"完了。"+(done===WINTER_PREP.length?"すべて完了です。冬の準備が整いました。":"");
+ $("prep-bar").style.width=(done/WINTER_PREP.length*100)+"%";
+ $("prep-progress").setAttribute("aria-valuenow",String(done));
+ $("winter-prep").innerHTML=WINTER_PREP.map(function(item){
+  var on=!!prepDone[item.key];
+  return '<button type="button" class="check" aria-pressed="'+on+'" data-prep="'+item.key+'"><span class="box" aria-hidden="true">'+(on?"✓":"")+'</span><span class="label">'+esc(item.label)+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call($("winter-prep").querySelectorAll("[data-prep]"),function(btn){
+  btn.addEventListener("click",function(){
+   var k=btn.getAttribute("data-prep");
+   if(prepDone[k])delete prepDone[k];else prepDone[k]=true;
+   var saved=savePrep();
+   prepConfirmReset=false;$("prep-reset").textContent="チェックをリセット";$("prep-reset").className="btn";
+   renderWinterPrep();
+   $("prep-msg").textContent=saved?"チェックをこの端末に保存しました。次回開いたときも残ります。":"保存できませんでした。チェックは、このページを開いている間だけ反映されます。";
+  });
+ });
+}
+$("prep-reset").addEventListener("click",function(){
+ if(!prepConfirmReset){
+  prepConfirmReset=true;this.textContent="本当にすべて未完了に戻す";this.className="btn danger";return;
+ }
+ prepDone={};prepConfirmReset=false;this.textContent="チェックをリセット";this.className="btn";
+ var saved=savePrep();
+ renderWinterPrep();
+ $("prep-msg").textContent=saved?"すべて未完了に戻し、この端末の保存も更新しました。":"すべて未完了に戻しましたが、保存できませんでした。次回開いたときに以前のチェックが再表示される場合があります。";
+});
+/* ---- freeze warning: fetched from JMA when the page is opened ---- */
+function freezeUnknown(){
+ var lv=FREEZE_LEVELS.unknown;
+ $("freeze-badge").textContent=lv.label;$("freeze-badge").style.background=lv.color;
+ $("freeze-body").innerHTML="<p>予報を取得できませんでした（要確認）。下の気象庁リンクで最低気温と警報・注意報を確認し、寒い夜は水抜きをしてください。</p>";
+}
+function loadFreeze(){
+ var btn=$("freeze-refresh");
+ btn.disabled=true;btn.textContent="確認中…";
+ var getJson=function(url){return fetch(url).then(function(r){if(!r.ok)throw new Error("fetch failed");return r.json();});};
+ Promise.all([
+  getJson("https://www.jma.go.jp/bosai/forecast/data/forecast/016000.json"),
+  getJson("https://www.jma.go.jp/bosai/forecast/data/overview_forecast/016000.json").catch(function(){return null;}),
+  getJson("https://www.jma.go.jp/bosai/warning/data/r8/016000.json").catch(function(){return null;})
+ ]).then(function(res){
+  var fc=res[0],ov=res[1],wn=res[2],first=fc&&fc[0];
+  if(!first||!first.timeSeries)throw new Error("no forecast");
+  var weatherSeries=first.timeSeries[0]||{},tempSeries=first.timeSeries[2]||{};
+  var ishikari=null,sapporo=null,i;
+  (weatherSeries.areas||[]).forEach(function(a){if(a.area&&a.area.name==="石狩地方")ishikari=a;});
+  (tempSeries.areas||[]).forEach(function(a){if(a.area&&a.area.name==="札幌")sapporo=a;});
+  var mins=[],nowMs=Date.now();
+  (tempSeries.timeDefines||[]).forEach(function(td,idx){
+   var v=Number(sapporo&&sapporo.temps?sapporo.temps[idx]:NaN);
+   if(/T00:00:00\+09:00$/.test(td)&&isFinite(v))mins.push({t:new Date(td).getTime(),v:v,td:td});
+  });
+  var upcoming=mins.filter(function(x){return x.t>nowMs;});
+  var chosen=upcoming.length?upcoming[0]:(mins.length?mins[mins.length-1]:null);
+  var minTemp=chosen?chosen.v:null;
+  var minDateLabel=chosen?Number(chosen.td.slice(5,7))+"月"+Number(chosen.td.slice(8,10))+"日明け方":"";
+  var WARN={"02":"暴風雪警報","03":"大雨警報","04":"洪水警報","05":"暴風警報","06":"大雪警報","07":"波浪警報","08":"高潮警報","10":"大雨注意報","12":"大雪注意報","13":"風雪注意報","14":"雷注意報","15":"強風注意報","16":"波浪注意報","17":"融雪注意報","18":"洪水注意報","19":"高潮注意報","20":"濃霧注意報","21":"乾燥注意報","22":"なだれ注意報","23":"低温注意報","24":"霜注意報","25":"着氷注意報","26":"着雪注意報"};
+  var warnings=[],headline="";
+  if(wn&&wn[0]){
+   headline=wn[0].headlineText||"";
+   var items=(wn[0].warning&&wn[0].warning.class20Items)||[],sw=null;
+   items.forEach(function(a){if(a.areaCode==="0110000")sw=a;});
+   ((sw&&sw.kinds)||[]).forEach(function(k){
+    if(k.code&&k.status!=="解除"&&WARN[k.code])warnings.push(WARN[k.code]);
+   });
+  }
+  if(!warnings.length)headline="";
+  if(!headline&&ov)headline=ov.headlineText||"";
+  var level=minTemp===null?"unknown":(minTemp<=-8?"high":(minTemp<=-4?"caution":(minTemp<=0?"watch":"low")));
+  var lv=FREEZE_LEVELS[level]||FREEZE_LEVELS.unknown;
+  var todayWeather=ishikari&&ishikari.weathers?ishikari.weathers[0]||"":"";
+  var tomorrowWeather=ishikari&&ishikari.weathers?ishikari.weathers[1]||"":"";
+  var reportAt=first.reportDatetime||"";
+  var checkedAt=new Date().toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  $("freeze-badge").textContent=lv.label;$("freeze-badge").style.background=lv.color;
+  var h="<p>札幌の最低気温の予報"+(minDateLabel?"（"+esc(minDateLabel)+"）":"")+"：<strong style=\"font-size:20px\">"+(minTemp!==null?esc(String(minTemp))+"℃":"要確認")+"</strong>";
+  if(todayWeather)h+="／今日："+esc(todayWeather);
+  if(tomorrowWeather)h+="／明日："+esc(tomorrowWeather);
+  h+="</p><p>"+esc(lv.advice)+"</p>";
+  h+=warnings.length?"<p><strong>札幌市に発表中の警報・注意報：</strong>"+esc(warnings.join("、"))+"</p>":"<p>札幌市に発表中の警報・注意報はありません（確認時点）。</p>";
+  if(headline)h+="<p>"+esc(headline)+"</p>";
+  h+='<p class="dim">出典：気象庁（札幌管区気象台'+(reportAt?" "+esc(reportAt.slice(5,10).replace("-","/"))+" "+esc(reportAt.slice(11,16))+"発表":"")+"）／確認："+esc(checkedAt)+"。凍結注意の判定は、今夜から明け方にかけての最低気温（上記の日付）の予報をもとにした目安です。</p>";
+  $("freeze-body").innerHTML=h;
+ }).catch(function(){freezeUnknown();}).then(function(){
+  btn.disabled=false;btn.textContent="最新の予報を確認";
+ });
+}
+$("freeze-refresh").addEventListener("click",loadFreeze);
+function goSituation(cat,urgency){
+ state.cat=cat;state.urgency=urgency;state.keyword="";state.district="all";
+ state.openOnly=false;state.h24Only=false;state.priceOnly=false;state.phoneOnly=false;state.favOnly=false;
+ $("kw").value="";$("kw-sticky").value="";updateKwClear();$("district").value="all";
+ resetListView();savePrefs();renderFilters();renderList();
+ $("list-section").scrollIntoView({behavior:"smooth"});
+}
+function useCurrent(){
+ resetListView();
+ var prevBase=baseInfo();
+ if(!navigator.geolocation){
+  $("pos-msg").textContent="この端末では現在地を取得できません。"+prevBase.label+"の距離で表示します。";
+  $("base").value=state.baseKey;renderList();return;
+ }
+ $("pos-msg").textContent="現在地を取得中です。取得できるまでは"+prevBase.label+"の距離で表示します。";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  currentPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  state.baseKey="current";$("base").value="current";savePrefs();
+  $("pos-msg").textContent="現在地からの距離で表示しています。現在地は距離計算のためこの端末内でのみ使います（保存されません）。";renderList();
+ },function(){
+  $("pos-msg").textContent="現在地を取得できませんでした。"+prevBase.label+"の距離で表示します。";
+  $("base").value=state.baseKey;renderList();
+ },{timeout:8000});
+}
+/* ---- my contacts (saved on this device only; never sent anywhere) ---- */
+function renderContacts(){
+ if(!contacts.length){
+  $("contacts").innerHTML='<p class="subbox">まだ登録がありません。下のフォームから、まず管理会社や灯油会社の電話番号を入れておきましょう（登録するとこの端末に保存され、次回も表示されます）。</p>';
+  return;
+ }
+ $("contacts").innerHTML=contacts.map(function(c){
+  var h='<div class="subbox"><h3>'+esc(c.name)+' <span class="kind">'+esc(kindLabel(c.kind))+"</span></h3>";
+  if(c.memo)h+="<p>"+esc(c.memo)+"</p>";
+  h+='<div class="btnrow"><a class="btn phone" href="tel:'+c.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(c.name+"に電話する "+c.phone)+'">📞 '+esc(c.phone)+"</a>"+
+   '<button type="button" class="btn surface" data-edit="'+c.id+'" aria-label="'+esc(c.name)+'を編集">編集</button>';
+  if(confirmDeleteId===c.id)h+='<button type="button" class="btn danger" data-del="'+c.id+'" aria-label="'+esc(c.name)+'の削除を確定">本当に削除</button>';
+  else h+='<button type="button" class="btn surface" data-confirm-del="'+c.id+'" aria-label="'+esc(c.name)+'を削除">削除</button>';
+  return h+"</div></div>";
+ }).join("");
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-edit]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=Number(btn.getAttribute("data-edit"));
+   for(var i=0;i<contacts.length;i++)if(contacts[i].id===id){
+    editingId=id;$("c-name").value=contacts[i].name;$("c-kind").value=contacts[i].kind;
+    $("c-phone").value=contacts[i].phone;$("c-memo").value=contacts[i].memo;
+   }
+   $("contact-form-title").textContent="連絡先を編集";$("c-submit").textContent="変更を保存";
+   $("c-cancel").hidden=false;$("c-msg").textContent="";
+  });
+ });
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-confirm-del]"),function(btn){
+  btn.addEventListener("click",function(){confirmDeleteId=Number(btn.getAttribute("data-confirm-del"));renderContacts();});
+ });
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-del]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=Number(btn.getAttribute("data-del"));
+   contacts=contacts.filter(function(c){return c.id!==id;});
+   if(editingId===id)resetContactForm();
+   confirmDeleteId=null;
+   var saved=saveContacts();
+   $("c-msg").textContent=saved?"連絡先を削除し、この端末の保存も更新しました。":"連絡先を削除しましたが、保存できませんでした。次回開いたときに再表示される場合があります。";
+   renderContacts();
+  });
+ });
+}
+function resetContactForm(){
+ editingId=null;$("c-name").value="";$("c-kind").value="management";$("c-phone").value="";$("c-memo").value="";
+ $("contact-form-title").textContent="連絡先を登録";$("c-submit").textContent="登録する";$("c-cancel").hidden=true;
+}
+$("contact-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("c-name").value.trim(),phone=$("c-phone").value.trim();
+ if(!name||!phone){$("c-msg").textContent="名称と電話番号を入力してください。";return;}
+ if(!/^[0-9+\-#() ]+$/.test(phone)){$("c-msg").textContent="電話番号は数字とハイフンで入力してください。";return;}
+ var data={name:name,kind:$("c-kind").value,phone:phone,memo:$("c-memo").value.trim()},wasEditing=editingId!=null;
+ if(wasEditing){
+  for(var i=0;i<contacts.length;i++)if(contacts[i].id===editingId){data.id=editingId;contacts[i]=data;}
+ }else{
+  data.id=contactSeq++;contacts.push(data);
+ }
+ var saved=saveContacts();
+ $("c-msg").textContent=saved
+  ?(wasEditing?"連絡先を更新し、この端末に保存しました。次回開いたときも表示されます。":"連絡先を登録し、この端末に保存しました。次回開いたときも表示されます。")
+  :"保存できませんでした。連絡先は、このページを開いている間だけ使えます。";
+ resetContactForm();renderContacts();
+});
+$("c-cancel").addEventListener("click",function(){resetContactForm();$("c-msg").textContent="";});
+function onKeyword(value,source){
+ state.keyword=value;resetListView();savePrefs();
+ if(source!=="kw")$("kw").value=value;
+ if(source!=="kw-sticky")$("kw-sticky").value=value;
+ updateKwClear();renderList();
+}
+$("kw").addEventListener("input",function(){onKeyword(this.value,"kw");});
+$("kw-sticky").addEventListener("input",function(){onKeyword(this.value,"kw-sticky");});
+$("kw-clear").addEventListener("click",function(){onKeyword("","clear");$("kw-sticky").focus();});
+$("district").addEventListener("change",function(){state.district=this.value;resetListView();savePrefs();renderList();});
+$("base").addEventListener("change",function(){
+ if(this.value==="current")useCurrent();
+ else{state.baseKey=this.value;resetListView();savePrefs();$("pos-msg").textContent="";renderList();}
+});
+$("sort").addEventListener("change",function(){state.sort=this.value;resetListView();savePrefs();renderList();});
+/* ---- erase everything saved on this device ---- */
+var clearConfirm=false;
+$("clear-saved").addEventListener("click",function(){
+ if(!clearConfirm){
+  clearConfirm=true;this.textContent="本当にすべて消去する";this.className="btn danger";
+  $("clear-msg").textContent="お気に入り・マイ緊急連絡先・冬支度チェックリスト・区・基準地点・検索条件を消去します。";
+  return;
+ }
+ clearConfirm=false;this.textContent="保存データをすべて消去";this.className="btn";
+ var ok=true;
+ Object.keys(STORAGE_KEYS).forEach(function(k){
+  try{window.localStorage.removeItem(STORAGE_KEYS[k]);}catch(e){ok=false;}
+ });
+ favorites={};contacts=[];contactSeq=1;editingId=null;confirmDeleteId=null;
+ prepDone={};prepConfirmReset=false;
+ $("prep-reset").textContent="チェックをリセット";$("prep-reset").className="btn";
+ state=defaultState();savedBaseKey=state.baseKey;currentPos=null;
+ $("kw").value="";$("kw-sticky").value="";updateKwClear();$("district").value="all";$("base").value=state.baseKey;$("sort").value=state.sort;resetListView();
+ $("pos-msg").textContent="";$("fav-msg").textContent="";$("prep-msg").textContent="";$("c-msg").textContent="";
+ resetContactForm();renderContacts();renderWinterPrep();renderFilters();renderList();
+ $("clear-msg").textContent=ok?"この端末に保存されていたデータをすべて消去しました。":"消去できませんでした。ブラウザのサイトデータ削除をお試しください。";
+});
+renderStatic();renderFilters();renderList();renderContacts();loadFreeze();
+</script>
+</body>
+</html>
