@@ -1,9 +1,620 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>イベント</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　イベント</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/zha-huang-shi-ibentoyi-lan-2ece26a3-uxu6xogxx98xjtxc/EK4uhzXj-cPwLIB_Di4XtoSQcfGkLkonJDPx8Ztbr7w?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A21CAF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A21CAF'/%3E%3Cpath d='M32 12l5.6 12.4L51 26l-10 9.2 2.8 13.3L32 41.8l-11.8 6.7L23 35.2 13 26l13.4-1.6z' fill='%23fff'/%3E%3C/svg%3E">
+<title>札幌市イベント一覧（共有用）</title>
+<style>
+:root{
+  --bg:#faf0fc; --surface:#ffffff; --ink:#2e0a35; --sub:#6b4a72; --line:#e9d2f0;
+  --navy:#a21caf; --teal:#86198f; --accent:#a21caf; --chip:#f3e0f7; --chip-on:#a21caf;
+  --tag:#fae8ff; --tag-ink:#701a75; --fav:#be185d; --fav-bg:#be185d; --link:#86198f;
+  --ended:#7c6a80;
+  --shadow:0 1px 3px rgba(162,28,175,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1e0a24; --surface:#2b1233; --ink:#f7e8fc; --sub:#d3a9de; --line:#4a2254;
+    --navy:#f0abfc; --teal:#a21caf; --accent:#e879f9; --chip:#3b1a45; --chip-on:#a21caf;
+    --tag:#3b1a45; --tag-ink:#f0abfc; --fav:#f9a8d4; --fav-bg:#be185d; --link:#f0abfc;
+    --ended:#b39ab8;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+header{background:linear-gradient(135deg,#701a75,#a21caf);color:#fff;padding:22px 16px 18px}
+.citybadge{display:inline-block;background:#fff;color:#86198f;font-size:.78rem;font-weight:800;
+  letter-spacing:.14em;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.wrap{max-width:880px;margin:0 auto}
+header h1{margin:0;font-size:1.45rem;line-height:1.35;letter-spacing:.02em}
+header .lead{margin:8px 0 0;font-size:.92rem;opacity:.92;line-height:1.6}
+header .todayline{display:inline-block;margin:10px 0 0;background:#fff;color:#86198f;
+  font-size:.88rem;font-weight:800;border-radius:999px;padding:4px 14px}
+header .meta{margin:12px 0 0;font-size:.8rem;line-height:1.7;background:rgba(255,255,255,.14);
+  border-radius:10px;padding:8px 12px}
+.controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 16px 10px;
+  border-bottom:1px solid var(--line)}
+.months{display:flex;gap:8px}
+.months button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer}
+.months button[aria-pressed="true"]{background:var(--chip-on);color:#fff;border-color:var(--chip-on)}
+.months button small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.search{margin-top:10px;display:flex;gap:8px}
+.search input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);padding:0 14px;font-size:1rem;min-width:0}
+.favtoggle{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--ink);font-size:.9rem;font-weight:700;padding:0 14px;cursor:pointer;white-space:nowrap}
+.favtoggle[aria-pressed="true"]{background:var(--fav-bg);border-color:var(--fav-bg);color:#fff}
+.togglerow{margin-top:10px;display:flex}
+.endedtoggle{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--ink);font-size:.88rem;font-weight:700;padding:4px 16px;cursor:pointer}
+.endedtoggle[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips .label{font-size:.78rem;color:var(--sub);align-self:center;margin-right:2px}
+.chip{min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--chip);
+  color:var(--ink);font-size:.85rem;padding:4px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+main{padding:14px 16px 8px}
+.count{font-size:.88rem;color:var(--sub);margin:2px 0 12px}
+.count strong{color:var(--ink);font-size:1.05rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px;display:flex;gap:14px}
+.datebadge{flex:0 0 58px;text-align:center;background:var(--chip);border-radius:12px;
+  padding:8px 2px;height:fit-content}
+.datebadge .m{font-size:.72rem;color:var(--sub);font-weight:700}
+.datebadge .d{font-size:1.5rem;font-weight:800;line-height:1.15;color:var(--navy)}
+.datebadge .w{font-size:.72rem;color:var(--sub)}
+.datebadge .span{font-size:.66rem;color:var(--sub);margin-top:3px;line-height:1.4}
+.card .body{flex:1;min-width:0}
+.card h2{margin:0;font-size:1.02rem;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0}
+.tag{font-size:.72rem;font-weight:700;background:var(--tag);color:var(--tag-ink);
+  border-radius:999px;padding:2px 9px}
+.tag.ward{background:var(--chip);color:var(--sub)}
+.tag.ended{background:transparent;border:1px solid var(--ended);color:var(--ended)}
+.tag.cancelled{background:#fbe3e8;color:#a11c3a}
+.tag.status{color:#fff}
+.desc{margin:8px 0 0;font-size:.88rem;line-height:1.65;color:var(--ink)}
+dl{margin:10px 0 0;font-size:.86rem;line-height:1.55}
+dl div{display:flex;gap:8px;margin-top:3px}
+dt{flex:0 0 3.2em;color:var(--sub);font-weight:700}
+dd{margin:0;min-width:0}
+.cardfoot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.src{color:var(--link);font-weight:700;font-size:.88rem;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:36px}
+.favbtn{margin-left:auto;min-height:40px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--sub);font-size:.86rem;font-weight:700;
+  padding:4px 14px;cursor:pointer}
+.favbtn[aria-pressed="true"]{color:var(--fav);border-color:var(--fav)}
+.favnotice{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);padding:12px 14px;margin:2px 0 12px;font-size:.86rem;line-height:1.7}
+.favnotice .favtitle{font-weight:800;margin:0 0 4px}
+.favnotice .favtitle .heart{color:var(--fav)}
+.favnotice p{margin:0}
+.favnotice .favrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.favstatus{font-weight:700;color:var(--sub)}
+.favstatus.warn{color:var(--fav)}
+.favclear{margin-left:auto;min-height:40px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:700;
+  padding:4px 14px;cursor:pointer;white-space:nowrap}
+.favclear:disabled{opacity:.45;cursor:default}
+.empty{text-align:center;color:var(--sub);padding:44px 16px;font-size:.95rem;line-height:1.8}
+footer{padding:10px 16px 34px;color:var(--sub);font-size:.8rem;line-height:1.8}
+footer .wrap{border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:480px){
+  .card{gap:10px;padding:12px}
+  .datebadge{flex-basis:50px}
+  header h1{font-size:1.28rem}
+}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<header>
+  <div class="wrap">
+    <span class="citybadge">札幌</span>
+    <h1>札幌市イベント一覧<br>2026年12月・2027年1月</h1>
+    <p class="lead">イルミネーション、クリスマス、初詣、コンサート、スポーツなど、札幌市内の冬のイベント全59件を日付順にまとめました。</p>
+    <p class="todayline" id="todayline" hidden></p>
+    <p class="meta"><strong>最終更新（ページ）：<span class="page-updated">2026年12月12日 20:41</span></strong><br>データ時点：2026年12月12日（正確な時刻は確認できないため、日付のみ表示しています。元アプリ「札幌市イベント一覧（12月・1月）」の内容を固定表示しています）。この共有用ページは自動更新されません。日程・料金・申込方法は変更される場合があるため、お出かけ前に各イベントの出典リンクで最新情報をご確認ください。<br>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。<br>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="months" role="group" aria-label="月で絞り込み">
+      <button type="button" data-month="all" aria-pressed="true">すべて<small id="c-all"></small></button>
+      <button type="button" data-month="dec" aria-pressed="false">12月<small id="c-dec"></small></button>
+      <button type="button" data-month="jan" aria-pressed="false">1月<small id="c-jan"></small></button>
+    </div>
+    <div class="search">
+      <input type="search" id="q" placeholder="イベント名・会場・キーワードで検索" aria-label="検索">
+      <button type="button" class="favtoggle" id="favonly" aria-pressed="false">♥ 気になる</button>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="カテゴリで絞り込み"><span class="label">カテゴリ</span></div>
+    <div class="chips" id="wards" role="group" aria-label="区で絞り込み"><span class="label">区</span></div>
+    <div class="togglerow">
+      <button type="button" class="endedtoggle" id="hideended" aria-pressed="false">終了したイベントを隠す</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="favnotice" aria-label="気になる・絞り込みの保存について">
+      <p class="favtitle"><span class="heart">♥</span> 気になる・絞り込みの保存について</p>
+      <p>カードの「♥ 気になる」と、月・カテゴリ・区・検索語・「終了したイベントを隠す」などの絞り込みは、この端末内に保存されます。外部には送信されません。次に開いたときも、♥と絞り込みがそのまま表示されます。保存するのは選んだイベントの番号と絞り込みの選択のみです。検索語も保存されるので、個人情報は入力しないでください。保存は端末・ブラウザごとなので、別の端末やブラウザでは表示されません。</p>
+      <p>消すときは、カードの♥をもう一度タップするか、下の「気になるをすべて消去」を押してください。絞り込みは「絞り込みをリセット」で初期状態に戻ります。ブラウザの履歴・サイトデータを削除しても消えます。</p>
+      <div class="favrow">
+        <span class="favstatus" id="favstatus" role="status" aria-live="polite"></span>
+        <button type="button" class="favclear" id="favclear">気になるをすべて消去</button>
+        <button type="button" class="favclear" id="filterclear">絞り込みをリセット</button>
+      </div>
+    </section>
+    <p class="count" id="count"></p>
+    <div id="list"></div>
+    <div class="empty" id="empty" hidden>条件に合うイベントがありません。<br>絞り込みを変えてみてください。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>最終更新（ページ）：<span class="page-updated">2026年12月12日 20:41</span>／データ時点：2026年12月12日（正確な時刻は確認できないため日付のみ）。この共有用ページは自動更新されません。</p>
+    <p>「♥ 気になる」と絞り込みは、この端末内に保存されます。外部には送信されません。消去方法は一覧上部の「気になる・絞り込みの保存について」をご覧ください。</p>
+    <p>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。</p>
+    <p>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+    <p>運営：札幌生活ナビ（札幌市等の公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので、正確性・網羅性を保証しません。開催可否・時刻は各主催者の公式情報でご確認ください。掲載内容の訂正・削除、権利に関するご連絡は、札幌生活ナビのSNSアカウントのDMへお願いします。</p>
+    <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+  </div>
+</footer>
+
+<script>
+var EVENTS = [{"id":29,"title":"わたしのつくりかた My Ways of Making","category":"文化・音楽","startDate":"2026-09-12","endDate":"2026-12-20","timeText":"9:30〜17:00","venue":"北海道立近代美術館 展示室A（中央区北1条西17丁目）","ward":"中央区","fee":null,"booking":"申込不要（チケット購入）","description":"近美コレクション展。月曜休館。","sourceUrl":"https://artmuseum.pref.hokkaido.lg.jp/knb/exhibition/program/","status":"scheduled"},
+{"id":27,"title":"五大浮世絵師展 歌麿に写楽、北斎と広重、そして国芳","category":"文化・音楽","startDate":"2026-10-10","endDate":"2027-01-11","timeText":"9:45〜17:00（入場16:30まで）","venue":"札幌芸術の森美術館（南区芸術の森2丁目）","ward":"南区","fee":"一般1,700円、高校・大学生1,100円、小・中学生700円","booking":"申込不要（チケット購入）","description":"歌麿・写楽・北斎・広重・国芳の代表作約140点を紹介。月曜休館（祝日の場合は翌日）、12/28〜1/4休館。","sourceUrl":"https://www.city.sapporo.jp/s380/240457.html","status":"scheduled"},
+{"id":28,"title":"札幌芸術の森美術館所蔵品展 五十嵐威暢 アニマルイラストレーション","category":"文化・音楽","startDate":"2026-10-10","endDate":"2027-01-11","timeText":"9:45〜17:00","venue":"札幌芸術の森美術館 B展示室（南区芸術の森2丁目）","ward":"南区","fee":"無料","booking":"申込不要","description":"デザイナー五十嵐威暢の動物イラストレーション展。","sourceUrl":"https://artping.app/areas/hokkaido-tohoku/","status":"scheduled"},
+{"id":5,"title":"サッポロファクトリー ジャンボクリスマスツリー","category":"クリスマス","startDate":"2026-11-03","endDate":"2026-12-25","timeText":"点灯 16:00〜22:00","venue":"サッポロファクトリー アトリウム（北2条東4丁目）","ward":"中央区","fee":"入場無料","booking":"申込不要","description":"高さ約15mのトドマツに約5万個のLED。1993年の開業から続く札幌の冬の風物詩です。","sourceUrl":"https://www.sapporo.travel/news/sapporofactory_christmastree2026/","status":"scheduled"},
+{"id":1,"title":"さっぽろホワイトイルミネーション 大通会場","category":"イルミネーション","startDate":"2026-11-20","endDate":"2026-12-25","timeText":"16:30〜22:00（12/23〜25は24:00まで）","venue":"大通公園 西3〜5丁目","ward":"中央区","fee":"無料","booking":"申込不要","description":"第46回。3丁目のメインオブジェがリニューアルされ、約82万個のLEDが大通公園を彩ります。","sourceUrl":"https://www.sapporo.travel/white-illumination/news/detail/1150/?utm_source=chatgpt.com","status":"scheduled"},
+{"id":2,"title":"ミュンヘン・クリスマス市 in Sapporo","category":"クリスマス","startDate":"2026-11-20","endDate":"2026-12-25","timeText":"11:00〜21:00（飲食ラストオーダー20:45）","venue":"大通公園 西1・2丁目","ward":"中央区","fee":"入場無料（飲食・買い物は有料）","booking":"申込不要","description":"第25回。姉妹都市ミュンヘンのクリスマスマーケット。2026年は西1丁目にも拡大し45店舗が出店、グリューワインやドイツ料理、雑貨が並びます。","sourceUrl":"https://www.sapporo.travel/white-illumination/news/detail/1150/?utm_source=chatgpt.com","status":"scheduled"},
+{"id":3,"title":"さっぽろホワイトイルミネーション 駅前通・南一条通会場","category":"イルミネーション","startDate":"2026-11-20","endDate":"2027-02-11","timeText":"16:30〜22:00（12/23〜25は24:00まで）","venue":"札幌駅前通（北4条〜南4条）・南1条通","ward":"中央区","fee":"無料","booking":"申込不要","description":"駅前通は色の移り変わりが楽しめる演出に進化。南一条通会場は3月14日まで点灯します。","sourceUrl":"https://www.sapporo.travel/white-illumination/news/detail/1150/?utm_source=chatgpt.com","status":"scheduled"},
+{"id":4,"title":"さっぽろホワイトイルミネーション 赤れんが・アカプラ・札幌駅南口会場","category":"イルミネーション","startDate":"2026-11-20","endDate":"2027-03-14","timeText":"16:30〜22:00（札幌駅南口駅前広場は24:00まで）","venue":"札幌市北3条広場（アカプラ）・赤れんが庁舎・札幌駅南口駅前広場","ward":"中央区","fee":"無料","booking":"申込不要","description":"赤れんが庁舎会場は2027年2月28日まで。アカプラと札幌駅南口駅前広場は3月14日まで点灯します。","sourceUrl":"https://www.sapporo.travel/white-illumination/news/detail/1150/?utm_source=chatgpt.com","status":"scheduled"},
+{"id":6,"title":"白い恋人パーク スイートイルミネーション2026","category":"イルミネーション","startDate":"2026-12-01","endDate":"2027-03-31","timeText":"点灯 16:00〜19:00（パーク営業10:00〜19:00）","venue":"白い恋人パーク（西区宮の沢）","ward":"西区","fee":"入場無料（有料エリア別料金）","booking":"申込不要","description":"「50th WINTER WITH LOVE」。白い恋人発売50周年を記念したイルミネーション。2027年1月1日・2日は休業。","sourceUrl":"https://www.shiroikoibitopark.jp/illumination/","status":"scheduled"},
+{"id":52,"title":"プラネタリウム祭り2026","category":"子ども・ファミリー","startDate":"2026-12-05","endDate":"2026-12-13","timeText":"開催日は12/5・6・12・13（時間は公式サイト参照）","venue":"札幌市青少年科学館 プラネタリウム（厚別区厚別中央1条5丁目）","ward":"厚別区","fee":"大人550円、高・大学生250円、中学生以下無料","booking":"当日券またはオンライン事前予約","description":"普段とは違う特別プログラムを上映。各回定員200人。","sourceUrl":"https://kosodate.city.sapporo.jp/event/atsubetsu/shisyusai/202611101131380001.html","status":"scheduled"},
+{"id":30,"title":"新道展70周年記念展 −継承する自由な表現","category":"文化・音楽","startDate":"2026-12-10","endDate":"2026-12-17","timeText":"9:30〜17:00","venue":"北海道立近代美術館 展示室B（中央区北1条西17丁目）","ward":"中央区","fee":"一般600円","booking":"申込不要（チケット購入）","description":"新道展創立70周年を記念した展覧会。","sourceUrl":"https://artmuseum.pref.hokkaido.lg.jp/knb/exhibition/program/","status":"scheduled"},
+{"id":53,"title":"令和8年度干支展「未」","category":"子ども・ファミリー","startDate":"2026-12-10","endDate":"2027-01-12","timeText":"9:30〜16:00（最終入園15:30）","venue":"札幌市円山動物園（中央区宮ケ丘3-1）","ward":"中央区","fee":"無料（別途入園料が必要）","booking":"申込不要（一部ワークショップは整理券）","description":"2027年の干支「未」にちなんだヒツジのパネル展・遊びブース・フォトスポット。12/23、12/29〜31は休園、1月1日から開園。","sourceUrl":"https://www.city.sapporo.jp/zoo/04event/r8/241777.html","status":"scheduled"},
+{"id":37,"title":"Endless SHOCK Memories -CONTINUE-","category":"文化・音楽","startDate":"2026-12-11","endDate":"2026-12-13","timeText":null,"venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"堂本光一 構成・演出・主演の舞台公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":12,"title":"北海道コンサドーレ札幌 vs カターレ富山（J2リーグ第22節）","category":"スポーツ","startDate":"2026-12-12","endDate":"2026-12-12","timeText":"13:45キックオフ","venue":"大和ハウス プレミストドーム（豊平区羊ケ丘1）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"2026年内最後のホームゲーム。Consadole Christmas限定グルメも登場します。","sourceUrl":"https://www.consadole-sapporo.jp/news/2026/11/16582/","status":"scheduled"},
+{"id":36,"title":"GLAY ARENA TOUR 2026-2027 “EXOFIRE” 札幌公演","category":"文化・音楽","startDate":"2026-12-12","endDate":"2026-12-13","timeText":"12/12 17:00開演、12/13 16:00開演","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"S席11,000円、A席9,000円、立見7,500円","booking":"チケット購入が必要（一般発売なし）","description":"全国アリーナツアーの北海道公演。電子チケットのみ。","sourceUrl":"https://remucat.com/glay-exofire-sapporo-kitae-guide-2026-17009","status":"scheduled"},
+{"id":55,"title":"開拓の村 ミニサンタクロースを探そう！","category":"子ども・ファミリー","startDate":"2026-12-12","endDate":"2026-12-25","timeText":"9:00〜16:30（最終入場16:00）","venue":"北海道開拓の村（厚別区厚別町小野幌）","ward":"厚別区","fee":"入村料 大人1,000円、中学生以下・65歳以上無料","booking":"申込不要","description":"村内の建物に隠れたミニサンタを探す宝さがし。松ぼっくりツリーづくりは12/20まで。月曜休村。","sourceUrl":"https://livejapan.com/ja/in-hokkaido/in-pref-hokkaido/in-sapporo_chitose/article-a1000616/","status":"scheduled"},
+{"id":38,"title":"Da-iCE DAY HALL PHASE 2026","category":"文化・音楽","startDate":"2026-12-15","endDate":"2026-12-15","timeText":"18:30開演","venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"Da-iCEのホール公演。","sourceUrl":"https://ticketen.jp/prefectures/hokkaido","status":"scheduled"},
+{"id":25,"title":"展望台ナイトヨガ","category":"スポーツ","startDate":"2026-12-17","endDate":"2026-12-17","timeText":null,"venue":"大和ハウス プレミストドーム 展望台（豊平区羊ケ丘1）","ward":"豊平区","fee":null,"booking":null,"description":"ドーム展望台で行われる夜のヨガイベント。詳細は公式サイトでご確認ください。","sourceUrl":"https://www.sapporo-dome.co.jp/","status":"scheduled"},
+{"id":59,"title":"第2回 屋久島マルシェin北海道","category":"食・マーケット","startDate":"2026-12-18","endDate":"2026-12-20","timeText":"10:00〜17:00","venue":"モユクサッポロ 地下2階モユクベース（中央区南2条西3丁目）","ward":"中央区","fee":null,"booking":"申込不要","description":"屋久島の4事業者が集結。たんかんのお菓子や生はちみつ、屋久杉の石鹸・木工品の販売と観光相談。","sourceUrl":"https://newscast.jp/smart/news/2955534","status":"scheduled"},
+{"id":13,"title":"レバンガ北海道 vs 川崎ブレイブサンダース","category":"スポーツ","startDate":"2026-12-19","endDate":"2026-12-19","timeText":"15:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":31,"title":"クラフトギャラリーVESTPOCKET「静かな冬、白い森」","category":"文化・音楽","startDate":"2026-12-19","endDate":"2027-03-14","timeText":"10:00〜16:00","venue":"札幌芸術の森工芸館内 クラフトギャラリー（南区芸術の森2丁目）","ward":"南区","fee":"無料","booking":"申込不要","description":"北海道内で活動するクラフト作家の作品が集まる展示。","sourceUrl":"https://japango.ufirst.jp/sapporo/category/exhibition","status":"scheduled"},
+{"id":39,"title":"ハラミちゃん コンサート","category":"文化・音楽","startDate":"2026-12-19","endDate":"2026-12-19","timeText":null,"venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"ポップスピアニスト・ハラミちゃんの札幌公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":40,"title":"Kitaraのクリスマス（札幌交響楽団）","category":"文化・音楽","startDate":"2026-12-19","endDate":"2026-12-19","timeText":"15:00開演","venue":"札幌コンサートホールKitara 大ホール（中央区中島公園1-15）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"札響によるクリスマスコンサート。","sourceUrl":"https://www.sso.or.jp/concerts/2026-2027/","status":"scheduled"},
+{"id":54,"title":"冬の感謝祭 〜円山動物園からちょっと早めのクリスマス〜","category":"子ども・ファミリー","startDate":"2026-12-19","endDate":"2026-12-19","timeText":"10:00〜","venue":"札幌市円山動物園 園内各所（中央区宮ケ丘3-1）","ward":"中央区","fee":"無料（別途入園料が必要）","booking":"申込不要（寄附のお礼品は当日9:00から整理券配布・先着280名）","description":"園内各所でクリスマス企画を実施。","sourceUrl":"https://www.city.sapporo.jp/zoo/event/2026/241894.html","status":"scheduled"},
+{"id":56,"title":"開拓の村 年末イベント（あずきかぼちゃ試食・もちつき・クリスマス礼拝）","category":"子ども・ファミリー","startDate":"2026-12-19","endDate":"2026-12-20","timeText":"12/19 あずきかぼちゃ試食11:00〜15:00、12/20 もちつき10:00〜15:00","venue":"北海道開拓の村（厚別区厚別町小野幌）","ward":"厚別区","fee":"入村料 大人1,000円、中学生以下・65歳以上無料","booking":"申込不要","description":"開拓時代の年末の暮らしを再現する催し。つきたての餅の試食や旧浦河公会会堂でのクリスマス礼拝も。","sourceUrl":"https://livejapan.com/ja/in-hokkaido/in-pref-hokkaido/in-sapporo_chitose/article-a1000616/","status":"scheduled"},
+{"id":14,"title":"レバンガ北海道 vs 川崎ブレイブサンダース","category":"スポーツ","startDate":"2026-12-20","endDate":"2026-12-20","timeText":"14:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":41,"title":"ユニコーン 2026-2027ツアー 札幌公演","category":"文化・音楽","startDate":"2026-12-20","endDate":"2026-12-20","timeText":null,"venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"ユニコーンの札幌公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":42,"title":"クリスマスオルガン＆コーラス","category":"文化・音楽","startDate":"2026-12-20","endDate":"2026-12-20","timeText":"15:00開演","venue":"札幌コンサートホールKitara（中央区中島公園1-15）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"Kitaraのパイプオルガンと合唱によるクリスマス公演。","sourceUrl":"https://www.concertsquare.jp/hall/detail/105","status":"scheduled"},
+{"id":43,"title":"葉加瀬太郎 コンサートツアー2026 札幌公演","category":"文化・音楽","startDate":"2026-12-24","endDate":"2026-12-25","timeText":null,"venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"クリスマスイブとクリスマスの2日間公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":15,"title":"レバンガ北海道 vs 群馬クレインサンダーズ","category":"スポーツ","startDate":"2026-12-25","endDate":"2026-12-25","timeText":"19:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"クリスマスの夜のホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":44,"title":"札響の第9 〜札響名曲シリーズ","category":"文化・音楽","startDate":"2026-12-26","endDate":"2026-12-27","timeText":"12/26 17:00開演、12/27 13:00開演","venue":"札幌コンサートホールKitara 大ホール（中央区中島公園1-15）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"広上淳一指揮、ベートーヴェン交響曲第9番「合唱付き」ほか。年末恒例の公演です。","sourceUrl":"https://www.sso.or.jp/concerts/2026-2027/","status":"scheduled"},
+{"id":45,"title":"2026-2027 &TEAM CONCERT TOUR 'Mark on You' 札幌公演","category":"文化・音楽","startDate":"2026-12-26","endDate":"2026-12-27","timeText":"12/26 18:00開演、12/27 17:00開演","venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"&TEAMのコンサートツアー札幌公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":16,"title":"レバンガ北海道 vs 群馬クレインサンダーズ","category":"スポーツ","startDate":"2026-12-27","endDate":"2026-12-27","timeText":"14:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":11,"title":"2026 HTBジルベスターコンサート","category":"初詣・年末年始","startDate":"2026-12-31","endDate":"2026-12-31","timeText":"16:00開演","venue":"札幌文化芸術劇場 hitaru","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"大晦日の恒例コンサート。札幌交響楽団が出演します。","sourceUrl":"https://www.sso.or.jp/concerts/2026-2027/","status":"scheduled"},
+{"id":9,"title":"北海道神宮 初詣","category":"初詣・年末年始","startDate":"2027-01-01","endDate":"2027-01-03","timeText":"1/1 0:00〜18:00、1/2〜3 6:30〜18:00（要公式確認）","venue":"北海道神宮（中央区宮ヶ丘474）","ward":"中央区","fee":"参拝無料（祈祷は有料）","booking":"申込不要","description":"北海道の総鎮守。元日0時から新年祈祷が行われます。時間は出典により前年情報の可能性があるため、公式サイトでご確認ください。","sourceUrl":"https://www.jalan.net/event/evt_364171/","status":"scheduled"},
+{"id":17,"title":"レバンガ北海道 vs 宇都宮ブレックス","category":"スポーツ","startDate":"2027-01-02","endDate":"2027-01-02","timeText":"14:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"新年最初のホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":18,"title":"レバンガ北海道 vs 宇都宮ブレックス","category":"スポーツ","startDate":"2027-01-03","endDate":"2027-01-03","timeText":"14:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":26,"title":"チャレンジ！スポーツパーク","category":"子ども・ファミリー","startDate":"2027-01-05","endDate":"2027-01-05","timeText":null,"venue":"大和ハウス プレミストドーム（豊平区羊ケ丘1）","ward":"豊平区","fee":null,"booking":null,"description":"冬休みにドームでスポーツを体験できるイベント。詳細は公式サイトでご確認ください。","sourceUrl":"https://www.sapporo-dome.co.jp/","status":"scheduled"},
+{"id":57,"title":"開拓の村 冬の生活体験","category":"子ども・ファミリー","startDate":"2027-01-05","endDate":"2027-03-22","timeText":"9:00〜16:30","venue":"北海道開拓の村 入口広場（厚別区厚別町小野幌）","ward":"厚別区","fee":"無料（入村料のみ）","booking":"申込不要","description":"荷ぞりや竹スキーなど開拓当時の冬遊びを体験できます。積雪不足の場合は一部体験できない場合あり。","sourceUrl":"https://www.kaitaku.or.jp/event/%E5%86%AC%E3%81%AE%E7%94%9F%E6%B4%BB%E4%BD%93%E9%A8%93-2/","status":"scheduled"},
+{"id":7,"title":"さっぽろホワイトイルミネーション 中島公園会場《SNOWFISH》","category":"イルミネーション","startDate":"2027-01-09","endDate":"2027-01-28","timeText":"10:00〜20:00","venue":"中島公園 南9条広場","ward":"中央区","fee":"無料","booking":"申込不要","description":"2026年から新たに加わった会場。札幌国際芸術祭監修で大型バルーン作品が展示されます。","sourceUrl":"https://www.sapporo.travel/white-illumination/news/detail/1150/?utm_source=chatgpt.com","status":"scheduled"},
+{"id":19,"title":"第69回HBCカップジャンプ競技会","category":"スポーツ","startDate":"2027-01-09","endDate":"2027-01-09","timeText":"競技開始 10:00","venue":"大倉山ジャンプ競技場（中央区宮の森1274）","ward":"中央区","fee":"前売800円・当日1,000円（高校生以上）","booking":"チケット購入が必要","description":"全日本スキー・スノーボード連盟A級公認ラージヒル（HS137）大会。","sourceUrl":"https://www.hbc.co.jp/tv/hbccup2027/","status":"scheduled"},
+{"id":32,"title":"文字とアート −ポップ・アートから書まで","category":"文化・音楽","startDate":"2027-01-09","endDate":"2027-04-11","timeText":"9:30〜17:00","venue":"北海道立近代美術館 展示室B（中央区北1条西17丁目）","ward":"中央区","fee":null,"booking":"申込不要（チケット購入）","description":"函館美術館コレクションによる特別展。月曜休館（1/11を除く）、1/12休館。","sourceUrl":"https://artmuseum.pref.hokkaido.lg.jp/knb/exhibition/program/","status":"scheduled"},
+{"id":33,"title":"近美コレクション 札幌国際芸術祭2027連携「雪々（せつせつ）と」","category":"文化・音楽","startDate":"2027-01-09","endDate":"2027-04-11","timeText":"9:30〜17:00","venue":"北海道立近代美術館 展示室A（中央区北1条西17丁目）","ward":"中央区","fee":null,"booking":"申込不要（チケット購入）","description":"雪をテーマに絵画・浮世絵・ガラス・陶芸作品を展覧。月曜休館（1/11を除く）、1/12休館。","sourceUrl":"https://artmuseum.pref.hokkaido.lg.jp/knb/exhibition/program/","status":"scheduled"},
+{"id":46,"title":"心はずむ Kitaraのニューイヤー 〜幸せがいっぱい〜","category":"文化・音楽","startDate":"2027-01-09","endDate":"2027-01-09","timeText":"15:00〜17:00","venue":"札幌コンサートホールKitara 大ホール（中央区中島公園1-15）","ward":"中央区","fee":"SS席6,500円〜C席3,000円、U25 1,500円","booking":"チケット購入が必要","description":"田中祐子指揮・札幌交響楽団。福川伸陽（ホルン）、小林愛実（ピアノ）が出演し、ラヴェル「ボレロ」などを演奏。小学生以上対象。","sourceUrl":"https://www.city.sapporo.jp/s380/240479.html","status":"scheduled"},
+{"id":47,"title":"Bruno Mars – The Romantic Tour in Japan 札幌公演","category":"文化・音楽","startDate":"2027-01-10","endDate":"2027-01-11","timeText":"16:00開演（開場14:00）","venue":"大和ハウス プレミストドーム（豊平区羊ケ丘1）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"ブルーノ・マーズのドーム公演。駐車場は営業しません。","sourceUrl":"https://www.sapporo-dome.co.jp/","status":"scheduled"},
+{"id":10,"title":"北海道神宮 古神札焼納祭（どんと焼）","category":"初詣・年末年始","startDate":"2027-01-14","endDate":"2027-01-14","timeText":"10:00〜（要公式確認）","venue":"北海道神宮（中央区宮ヶ丘474）","ward":"中央区","fee":"参拝無料","booking":"申込不要","description":"古い御神札やお守りをお焚き上げする行事。日時は出典により前年情報の可能性があるため、公式サイトでご確認ください。","sourceUrl":"https://rurubu.jp/andmore/spot/80000036/hatsumode","status":"scheduled"},
+{"id":20,"title":"第54回HTBカップ国際スキージャンプ競技大会","category":"スポーツ","startDate":"2027-01-16","endDate":"2027-01-16","timeText":"競技開始 11:00（試技10:00）","venue":"大倉山ジャンプ競技場（中央区宮の森1274）","ward":"中央区","fee":"当日1,000円（高校生以上、中学生以下無料）","booking":"チケット購入が必要","description":"国際大会として開催される恒例のジャンプ競技会。","sourceUrl":"https://www.htb.co.jp/event/htbcup/","status":"scheduled"},
+{"id":35,"title":"札幌国際芸術祭2027（SIAF2027）","category":"文化・音楽","startDate":"2027-01-16","endDate":"2027-02-21","timeText":"会場により異なる（市民ギャラリー10:00〜18:00）","venue":"札幌市民ギャラリーほか市内11会場","ward":"中央区","fee":"市民ギャラリー一般1,600円（前売）ほか会場により異なる","booking":"チケット購入が必要な会場あり","description":"テーマは「PLANET SNOW」。青少年科学館会場は1/5から、500m美術館会場は3/24まで。","sourceUrl":"https://www.city.sapporo.jp/s382/240453.html","status":"scheduled"},
+{"id":58,"title":"そらまめカンパニー“まめフェス”presents ふわふわアドベンチャー in プレミストドーム","category":"子ども・ファミリー","startDate":"2027-01-16","endDate":"2027-01-17","timeText":"10:00〜17:00（最終入場16:30）","venue":"大和ハウス プレミストドーム（豊平区羊ケ丘1）","ward":"豊平区","fee":"入場無料（ふわふわ遊具は有料）","booking":"遊具チケット購入が必要","description":"大型エア遊具がドームに大集合。長さ34mのスタジアムスライダーも登場します。","sourceUrl":"https://www.sapporo-dome.co.jp/information/2026/11/24/27802/","status":"scheduled"},
+{"id":48,"title":"ミュージカル『ミス・サイゴン』札幌公演","category":"文化・音楽","startDate":"2027-01-17","endDate":"2027-01-24","timeText":"公演日により異なる","venue":"札幌文化芸術劇場 hitaru（中央区北1条西1丁目）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"ミュージカル『ミス・サイゴン』全国公演の札幌公演。","sourceUrl":"https://l-tike.com/search/?keyword=札幌文化芸術劇場","status":"scheduled"},
+{"id":8,"title":"定山渓・雪灯路2027 〜灯りが紡ぐ静寂散歩〜","category":"イルミネーション","startDate":"2027-01-20","endDate":"2027-02-28","timeText":"18:00〜21:30（最終入場21:15）","venue":"定山渓神社・定山源泉公園・月見橋（南区定山渓温泉）","ward":"南区","fee":"無料（定山渓神社の夜間拝観は宿泊者限定・招待券必要）","booking":"申込不要（神社拝観は宿泊施設の招待券が必要）","description":"スノーキャンドルの演出は2026年で終了し、2027年から新しい光の演出に生まれ変わります。天候により中止・時間短縮の場合あり。","sourceUrl":"https://www.sapporo.travel/news/yukitouro2027/","status":"scheduled"},
+{"id":21,"title":"FISスキージャンプ・ワールドカップ2027 札幌大会","category":"スポーツ","startDate":"2027-01-22","endDate":"2027-01-24","timeText":"1/22女子16:30、1/23ミックス13:30・男子16:15、1/24男子11:00","venue":"大倉山ジャンプ競技場（中央区宮の森1274）","ward":"中央区","fee":"有料（チケット制、中学生以下無料エリアあり）","booking":"チケット購入が必要","description":"男女共催のワールドカップ札幌大会。3日間にわたり女子・ミックスチーム・男子の競技が行われます。","sourceUrl":"https://age.ne.jp/x/sas/jwc2027_english.html","status":"scheduled"},
+{"id":22,"title":"レバンガ北海道 vs 信州ブレイブウォリアーズ","category":"スポーツ","startDate":"2027-01-23","endDate":"2027-01-23","timeText":"13:35開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":34,"title":"札幌美術展 わたしと世界のはかり方 往還する抽象絵画","category":"文化・音楽","startDate":"2027-01-23","endDate":"2027-03-14","timeText":"9:45〜17:00","venue":"札幌芸術の森美術館（南区芸術の森2丁目）","ward":"南区","fee":"一般1,200円","booking":"申込不要（チケット購入）","description":"札幌美術展の新シリーズ。","sourceUrl":"https://www.sapporooh.com/guide/sapporo-art-park/","status":"scheduled"},
+{"id":49,"title":"新進演奏家育成プロジェクト オーケストラ・シリーズ 第92回札幌","category":"文化・音楽","startDate":"2027-01-24","endDate":"2027-01-24","timeText":"15:00開演","venue":"札幌コンサートホールKitara 大ホール（中央区中島公園1-15）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"札幌交響楽団と新進演奏家による公演。","sourceUrl":"https://www.sso.or.jp/concerts/2026-2027/","status":"scheduled"},
+{"id":23,"title":"レバンガ北海道 vs 琉球ゴールデンキングス","category":"スポーツ","startDate":"2027-01-25","endDate":"2027-01-25","timeText":"19:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":24,"title":"レバンガ北海道 vs 島根スサノオマジック","category":"スポーツ","startDate":"2027-01-27","endDate":"2027-01-27","timeText":"19:05開始","venue":"北海きたえーる（豊平区豊平5条11丁目）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"B.LEAGUE PREMIER 2026-27 ホームゲーム。","sourceUrl":"https://www.bleague.jp/arena_detail/?ArenaCD=47","status":"scheduled"},
+{"id":50,"title":"APEX LEGENDS GLOBAL SERIES YEAR 6 CHAMPIONSHIP","category":"祭り・その他","startDate":"2027-01-28","endDate":"2027-01-29","timeText":null,"venue":"大和ハウス プレミストドーム（豊平区羊ケ丘1）","ward":"豊平区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"世界大会の札幌開催。eスポーツの世界選手権です。","sourceUrl":"https://www.sapporo-dome.co.jp/","status":"scheduled"},
+{"id":51,"title":"札幌交響楽団 第683回定期演奏会","category":"文化・音楽","startDate":"2027-01-30","endDate":"2027-01-31","timeText":"1/30 17:00開演、1/31 13:00開演","venue":"札幌コンサートホールKitara 大ホール（中央区中島公園1-15）","ward":"中央区","fee":"有料（チケット制）","booking":"チケット購入が必要","description":"武満徹、ベルク、マーラー交響曲第4番などを演奏。","sourceUrl":"https://www.sso.or.jp/concerts/2026-2027/","status":"scheduled"}];
+// ページ最終更新時刻（JST）。静的ページのためビルド時の自動埋め込みはなく、
+// この定数が唯一の表示元（上部・フッターともここから描画）です。
+// 【再構築・再共有時の確認手順】
+//   1. PAGE_UPDATED_AT を実際のページ更新時刻（JST）に更新する
+//   2. HTML内のフォールバック表示（.page-updated の初期テキスト）も同じ時刻に合わせる
+//   3. データ時点は、掲載データを実際に更新したときだけ変更する
+//      （ページだけの更新でデータ時点を新しくしない）
+// 掲載データの時点（データ時点：2026年12月12日）とは別で、
+// データが新しくなったことを意味しない。
+var PAGE_UPDATED_AT = "2026-12-12T20:41:00+09:00";
+function applyPageUpdated(){
+  var m = PAGE_UPDATED_AT.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if(!m) return;
+  var text = (+m[1]) + "年" + (+m[2]) + "月" + (+m[3]) + "日 " + m[4] + ":" + m[5];
+  Array.prototype.forEach.call(document.querySelectorAll(".page-updated"), function(n){
+    n.textContent = text;
+  });
+}
+var DEFAULT_STATE = { month:"all", cat:"", ward:"", q:"", favOnly:false, hideEnded:false };
+var state = { month:"all", cat:"", ward:"", q:"", favOnly:false, hideEnded:false };
+var WARDS = ["中央区","北区","東区","白石区","厚別区","豊平区","清田区","南区","西区","手稲区"];
+var favorites = {}; // event id -> true; persisted to localStorage on this device only
+var FAV_KEY = "sapporo-events-share:favorites:v1";
+var FILTER_KEY = "sapporo-events-share:filters:v1";
+var favStorageOk = true;
+var filterStorageOk = true;
+
+function loadFilters(){
+  state = { month:DEFAULT_STATE.month, cat:"", ward:"", q:"", favOnly:false, hideEnded:false };
+  var raw = null;
+  try {
+    raw = window.localStorage.getItem(FILTER_KEY);
+  } catch (err) {
+    filterStorageOk = false;
+    return;
+  }
+  if (raw == null || raw === "") return;
+  var parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    try { window.localStorage.removeItem(FILTER_KEY); } catch (e) { filterStorageOk = false; }
+    return;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    try { window.localStorage.removeItem(FILTER_KEY); } catch (e) { filterStorageOk = false; }
+    return;
+  }
+  if (["all","dec","jan"].indexOf(parsed.month) !== -1) state.month = parsed.month;
+  var cats = {};
+  EVENTS.forEach(function(e){ cats[e.category] = true; });
+  if (typeof parsed.cat === "string" && cats[parsed.cat]) state.cat = parsed.cat;
+  if (typeof parsed.ward === "string" && WARDS.indexOf(parsed.ward) !== -1) state.ward = parsed.ward;
+  if (typeof parsed.q === "string") state.q = parsed.q.slice(0, 100);
+  state.favOnly = parsed.favOnly === true;
+  state.hideEnded = parsed.hideEnded === true;
+}
+function saveFilters(){
+  try {
+    window.localStorage.setItem(FILTER_KEY, JSON.stringify(state));
+    filterStorageOk = true;
+    return true;
+  } catch (err) {
+    filterStorageOk = false;
+    return false;
+  }
+}
+function syncControls(){
+  Array.prototype.forEach.call(document.querySelectorAll(".months button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-month") === state.month ? "true" : "false");
+  });
+  var q = document.getElementById("q");
+  if (q && q.value !== state.q) q.value = state.q;
+  var favOnly = document.getElementById("favonly");
+  if (favOnly) favOnly.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  var hideEnded = document.getElementById("hideended");
+  if (hideEnded) hideEnded.setAttribute("aria-pressed", state.hideEnded ? "true" : "false");
+  [["cats", state.cat], ["wards", state.ward]].forEach(function(pair){
+    var box = document.getElementById(pair[0]);
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-value") === pair[1] ? "true" : "false");
+    });
+  });
+}
+
+function favCount(){
+  return Object.keys(favorites).length;
+}
+function loadFavorites(){
+  favorites = {};
+  var raw = null;
+  try {
+    raw = window.localStorage.getItem(FAV_KEY);
+  } catch (err) {
+    favStorageOk = false;
+    return;
+  }
+  if (raw == null || raw === "") return;
+  var parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    // Broken saved data: fall back to the initial state and drop the bad value.
+    try { window.localStorage.removeItem(FAV_KEY); } catch (e) { favStorageOk = false; }
+    return;
+  }
+  if (!Array.isArray(parsed)) {
+    try { window.localStorage.removeItem(FAV_KEY); } catch (e) { favStorageOk = false; }
+    return;
+  }
+  var valid = {};
+  EVENTS.forEach(function(e){ valid[e.id] = true; });
+  parsed.forEach(function(v){
+    var id = (typeof v === "number") ? v : (typeof v === "string" && /^\d+$/.test(v) ? +v : NaN);
+    if (valid[id]) favorites[id] = true;
+  });
+}
+function saveFavorites(){
+  try {
+    window.localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(favorites).map(Number)));
+    favStorageOk = true;
+    return true;
+  } catch (err) {
+    favStorageOk = false;
+    return false;
+  }
+}
+function clearFavorites(){
+  favorites = {};
+  try {
+    window.localStorage.removeItem(FAV_KEY);
+    favStorageOk = true;
+    return true;
+  } catch (err) {
+    favStorageOk = false;
+    return false;
+  }
+}
+function updateFavNotice(message){
+  var status = document.getElementById("favstatus");
+  var clearBtn = document.getElementById("favclear");
+  var toggle = document.getElementById("favonly");
+  var n = favCount();
+  if (toggle) toggle.textContent = "♥ 気になる" + (n > 0 ? "（" + n + "件）" : "");
+  if (clearBtn) clearBtn.disabled = n === 0;
+  if (!status) return;
+  if (message) {
+    status.textContent = message;
+    status.className = "favstatus warn";
+  } else if (!favStorageOk || !filterStorageOk) {
+    status.textContent = "このブラウザでは保存できません（プライベートモードや保存容量の不足など）。♥気になるや絞り込みはこのページを開いている間だけ保持され、閉じると消えます。";
+    status.className = "favstatus warn";
+  } else if (n > 0) {
+    status.textContent = "この端末に保存済み：" + n + "件。次に開いたときも♥が表示されます。";
+    status.className = "favstatus";
+  } else {
+    status.textContent = "保存された「気になる」はまだありません。";
+    status.className = "favstatus";
+  }
+}
+loadFavorites();
+loadFilters();
+applyPageUpdated();
+
+var WD = ["日","月","火","水","木","金","土"];
+function parseDate(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function todayJst(){
+  return new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Tokyo" }).format(new Date());
+}
+function statusOf(e, today){
+  if(e.status==="cancelled") return { label:"中止", color:"#b91c1c" };
+  if(today > e.endDate) return { label:"終了", color:"#6b7280" };
+  if(today >= e.startDate) return { label:"開催中", color:"#15803d" };
+  var days = Math.round(
+    (new Date(e.startDate+"T00:00:00+09:00").getTime() -
+     new Date(today+"T00:00:00+09:00").getTime()) / 86400000);
+  if(days <= 7) return { label:"あと"+days+"日", color:"#b45309" };
+  return { label:"開催予定", color:"#a21caf" };
+}
+function fmtMD(s){ var d=parseDate(s); return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）"; }
+function inMonth(e, month){
+  if(month==="all") return true;
+  if(month==="dec") return e.startDate <= "2026-12-31" && e.endDate >= "2026-12-01";
+  return e.startDate <= "2027-01-31" && e.endDate >= "2027-01-01";
+}
+function el(tag, cls, text){
+  var n=document.createElement(tag);
+  if(cls) n.className=cls;
+  if(text!=null) n.textContent=text;
+  return n;
+}
+
+document.getElementById("c-all").textContent = EVENTS.length + "件";
+document.getElementById("c-dec").textContent = EVENTS.filter(function(e){return inMonth(e,"dec")}).length + "件";
+document.getElementById("c-jan").textContent = EVENTS.filter(function(e){return inMonth(e,"jan")}).length + "件";
+
+function buildChips(containerId, values, key){
+  var box=document.getElementById(containerId);
+  ["すべて"].concat(values).forEach(function(v,i){
+    var b=el("button","chip",v);
+    b.type="button";
+    b.setAttribute("data-value", i===0 ? "" : v);
+    b.setAttribute("aria-pressed", state[key] === (i===0 ? "" : v) ? "true" : "false");
+    b.addEventListener("click", function(){
+      state[key] = i===0 ? "" : v;
+      Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(c){
+        c.setAttribute("aria-pressed", c===b ? "true" : "false");
+      });
+      if(!saveFilters()) updateFavNotice();
+      render();
+    });
+    box.appendChild(b);
+  });
+}
+function uniq(key){
+  var seen={}, out=[];
+  EVENTS.forEach(function(e){ if(!seen[e[key]]){ seen[e[key]]=1; out.push(e[key]); } });
+  return out;
+}
+buildChips("cats", uniq("category"), "cat");
+buildChips("wards", WARDS, "ward");
+
+(function(){
+  var today=todayJst();
+  var ongoing=EVENTS.filter(function(e){
+    return e.status!=="cancelled" && today>=e.startDate && today<=e.endDate;
+  }).length;
+  if(ongoing>0){
+    var line=document.getElementById("todayline");
+    line.textContent="今日開催中 "+ongoing+"件";
+    line.hidden=false;
+  }
+})();
+
+Array.prototype.forEach.call(document.querySelectorAll(".months button"), function(b){
+  b.addEventListener("click", function(){
+    state.month=b.getAttribute("data-month");
+    Array.prototype.forEach.call(document.querySelectorAll(".months button"), function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    if(!saveFilters()) updateFavNotice();
+    render();
+  });
+});
+document.getElementById("q").addEventListener("input", function(e){
+  state.q=e.target.value.trim();
+  if(!saveFilters()) updateFavNotice();
+  render();
+});
+document.getElementById("favonly").addEventListener("click", function(e){
+  state.favOnly=!state.favOnly;
+  e.currentTarget.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  if(!saveFilters()) updateFavNotice();
+  render();
+});
+document.getElementById("favclear").addEventListener("click", function(){
+  var ok = clearFavorites();
+  updateFavNotice(ok ? null : "保存データを消去できませんでした。このブラウザでは保存・消去ができないため、次に開いたときに♥が残る場合があります。ブラウザのサイトデータ削除で消去してください。");
+  render();
+});
+document.getElementById("filterclear").addEventListener("click", function(){
+  state = { month:DEFAULT_STATE.month, cat:"", ward:"", q:"", favOnly:false, hideEnded:false };
+  try {
+    window.localStorage.removeItem(FILTER_KEY);
+    filterStorageOk = true;
+  } catch (err) {
+    filterStorageOk = false;
+  }
+  syncControls();
+  updateFavNotice(filterStorageOk ? null : "絞り込みの保存データを消去できませんでした。次に開いたときに絞り込みが残る場合があります。ブラウザのサイトデータ削除で消去してください。");
+  render();
+});
+window.addEventListener("storage", function(e){
+  if (e.key === FAV_KEY) {
+    loadFavorites();
+  } else if (e.key === FILTER_KEY) {
+    loadFilters();
+    syncControls();
+  } else {
+    return;
+  }
+  updateFavNotice();
+  render();
+});
+document.getElementById("hideended").addEventListener("click", function(e){
+  state.hideEnded=!state.hideEnded;
+  e.currentTarget.setAttribute("aria-pressed", state.hideEnded ? "true" : "false");
+  if(!saveFilters()) updateFavNotice();
+  render();
+});
+syncControls();
+
+function matches(e){
+  if(!inMonth(e,state.month)) return false;
+  if(state.cat && e.category!==state.cat) return false;
+  if(state.ward && e.ward!==state.ward) return false;
+  if(state.favOnly && !favorites[e.id]) return false;
+  if(state.hideEnded && todayJst() > e.endDate) return false;
+  if(state.q){
+    var hay=[e.title,e.venue,e.ward,e.category,e.description].join(" ").toLowerCase();
+    if(hay.indexOf(state.q.toLowerCase())===-1) return false;
+  }
+  return true;
+}
+
+function card(e){
+  var st=statusOf(e, todayJst());
+  var c=el("article","card");
+
+  var badge=el("div","datebadge");
+  var sd=parseDate(e.startDate);
+  badge.appendChild(el("div","m",(sd.getMonth()+1)+"月"));
+  badge.appendChild(el("div","d",String(sd.getDate())));
+  badge.appendChild(el("div","w",WD[sd.getDay()]+"曜"));
+  if(e.endDate!==e.startDate) badge.appendChild(el("div","span","〜"+fmtMD(e.endDate)));
+  c.appendChild(badge);
+
+  var body=el("div","body");
+  body.appendChild(el("h2",null,e.title));
+  var tags=el("div","tags");
+  tags.appendChild(el("span","tag",e.category));
+  var statusTag=el("span","tag status",st.label);
+  statusTag.style.backgroundColor=st.color;
+  tags.appendChild(statusTag);
+  tags.appendChild(el("span","tag ward",e.ward));
+  body.appendChild(tags);
+  if(e.description) body.appendChild(el("p","desc",e.description));
+
+  var dl=document.createElement("dl");
+  function row(k,v){
+    if(!v) return;
+    var d=document.createElement("div");
+    d.appendChild(el("dt",null,k));
+    d.appendChild(el("dd",null,v));
+    dl.appendChild(d);
+  }
+  row("期間", fmtMD(e.startDate) + (e.endDate!==e.startDate ? " 〜 "+fmtMD(e.endDate) : ""));
+  row("時間", e.timeText);
+  row("会場", e.venue);
+  row("料金", e.fee || "出典でご確認ください");
+  row("申込", e.booking || "出典でご確認ください");
+  body.appendChild(dl);
+
+  var foot=el("div","cardfoot");
+  var a=el("a","src","出典・詳細を見る ↗");
+  a.href=e.sourceUrl; a.target="_blank"; a.rel="noopener noreferrer";
+  foot.appendChild(a);
+  var fav=el("button","favbtn",(favorites[e.id]?"♥":"♡")+" 気になる");
+  fav.type="button";
+  fav.setAttribute("aria-pressed", favorites[e.id] ? "true" : "false");
+  fav.addEventListener("click", function(){
+    if(favorites[e.id]) delete favorites[e.id];
+    else favorites[e.id]=true;
+    var saved = saveFavorites();
+    updateFavNotice(saved ? null : "この端末に保存できませんでした（プライベートモードや保存容量の不足など）。♥気になるはこのページを開いている間だけ保持され、閉じると消えます。");
+    if(state.favOnly) render();
+    else{
+      fav.textContent=(favorites[e.id]?"♥":"♡")+" 気になる";
+      fav.setAttribute("aria-pressed", favorites[e.id] ? "true" : "false");
+    }
+  });
+  foot.appendChild(fav);
+  body.appendChild(foot);
+  c.appendChild(body);
+  return c;
+}
+
+function render(){
+  var list=document.getElementById("list");
+  list.innerHTML="";
+  var shown=EVENTS.filter(matches);
+  shown.forEach(function(e){ list.appendChild(card(e)); });
+  document.getElementById("empty").hidden = shown.length>0;
+  var label = state.month==="dec" ? "2026年12月に開催" : state.month==="jan" ? "2027年1月に開催" : "全期間";
+  document.getElementById("count").innerHTML="";
+  var strong=el("strong",null,shown.length+"件");
+  document.getElementById("count").appendChild(strong);
+  document.getElementById("count").appendChild(document.createTextNode("（"+label+"・日付順）"));
+}
+updateFavNotice();
+render();
+</script>
+</body>
+</html>
