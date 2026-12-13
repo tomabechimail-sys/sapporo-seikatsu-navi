@@ -18,24 +18,32 @@
     --gold:#e8c268; --rose-soft:#4a1e33; --open:#5fce96;
   }
 }
-.city-badge{display:inline-block;background:var(--accent);color:var(--on-accent);
-  border-radius:999px;padding:.1875rem .75rem;font-size:.8125rem;font-weight:700;
-  letter-spacing:.08em;margin-bottom:.625rem}
+.app-title{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+  font-size:1.125rem;line-height:1.35;font-weight:700}
+.app-title .app-count{margin-left:.5rem;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,system-ui,sans-serif;
+  font-size:.875rem;font-weight:600;color:var(--accent)}
+.app-meta{margin:.125rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--dim)}
+.caution{margin:.5rem 0 0;border:1px solid var(--border);background:var(--surface-alt);
+  border-radius:.625rem;padding:.375rem .625rem;font-size:.8125rem;line-height:1.45}
+.caution strong{color:var(--accent)}
+.storage-warning{margin:.5rem 0 0;border:1px solid var(--accent);background:var(--rose-soft);
+  border-radius:.625rem;padding:.5rem .625rem;font-size:.8125rem;line-height:1.55;
+  color:var(--accent);font-weight:600}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,system-ui,sans-serif;
   font-size:16px;line-height:1.5}
-main{max-width:48rem;margin:0 auto;padding:1rem 1rem calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main{max-width:48rem;margin:0 auto;padding:.75rem 1rem calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button,select,input{font:inherit;color:inherit}
 button,select{min-height:2.25rem}
 button{cursor:pointer;background:none;border:none}
 a{color:inherit}
 .intro{font-size:.875rem;color:var(--dim);margin:0}
-.snapshot{margin-top:.75rem;border:1px solid var(--border);background:var(--surface-alt);
+.snapshot{margin:0;border:1px solid var(--border);background:var(--surface-alt);
   border-radius:.75rem;padding:.625rem .875rem;font-size:.8125rem;line-height:1.6}
 .snapshot strong{color:var(--accent)}
-.storage-box{margin-top:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;
+.storage-box{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;
   border:1px solid var(--border);background:var(--surface);border-radius:.75rem;
   padding:.625rem .875rem;font-size:.8125rem;line-height:1.6}
 .storage-status{flex:1 1 15rem;margin:0}
@@ -45,7 +53,7 @@ a{color:inherit}
 .storage-note{flex:1 1 100%;margin:0;color:var(--dim)}
 button:focus-visible,select:focus-visible,input:focus-visible{
   outline:2px solid var(--accent);outline-offset:2px}
-.tiles{margin-top:.75rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.tiles{margin-top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(8,1fr)}}
 .tile{display:flex;flex-direction:column;align-items:center;gap:.25rem;border:1px solid var(--border);
   background:var(--surface);border-radius:1rem;padding:.75rem .25rem;min-height:5.25rem}
@@ -53,13 +61,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{
 .tile svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile .tlabel{font-size:.6875rem;font-weight:600;line-height:1.25;text-align:center}
 .tile .tcount{font-size:.6875rem;color:var(--dim)}
-.filters{margin-top:1rem;display:flex;flex-direction:column;gap:.75rem}
+.filters{margin-top:.625rem;display:flex;flex-direction:column;gap:.625rem}
 .search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--border);
   background:var(--surface);border-radius:.75rem;padding:0 .75rem}
 .search svg{width:18px;height:18px;flex-shrink:0;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round}
 .search input{width:100%;border:none;background:transparent;padding:.625rem 0;font-size:1rem;outline:none;color:var(--text)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .row label{display:flex;align-items:center;gap:.25rem;font-size:.875rem;min-width:0;max-width:100%}
+.select-row label{flex:1 1 11rem}
+.select-row label:first-child{flex:1.5 1 13rem}
 .row label span{white-space:nowrap}
 select{min-width:0;flex:1;border:1px solid var(--border);background:var(--surface);
   border-radius:.5rem;padding:.375rem .5rem;font-size:.875rem;max-width:100%}
@@ -70,9 +80,11 @@ select{min-width:0;flex:1;border:1px solid var(--border);background:var(--surfac
 .group-label{color:var(--dim);display:flex;align-items:center}
 .group-label svg{width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .area-note{font-size:.875rem;color:var(--dim);margin:0}
-.status{margin-top:1rem;font-size:1rem;font-weight:600}
+.status-row{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:.375rem .75rem}
+.status{margin:0;font-size:1rem;font-weight:600}
 .notice{margin-top:.5rem;font-size:.875rem;color:var(--accent)}
-ol.cards{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+ol.cards{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
 .card{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem;
   box-shadow:0 1px 2px rgba(43,29,36,.05)}
 .card-head{display:flex;align-items:flex-start;gap:.75rem}
@@ -101,6 +113,7 @@ ol.cards{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:c
 .links{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .linkbtn{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--border);
   border-radius:999px;padding:.375rem .75rem;font-size:.875rem;text-decoration:none;min-height:2.25rem}
+a[href^="tel:"]{touch-action:manipulation}
 .linkbtn.home{border-color:var(--accent);font-weight:600;color:var(--accent)}
 .linkbtn.review{background:var(--accent);border-color:var(--accent);font-weight:600;color:var(--on-accent)}
 .linkbtn.unconfirmed{border-style:dashed;color:var(--dim)}
@@ -112,15 +125,14 @@ ol.cards{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:c
 .more{border:1px solid var(--accent);background:var(--surface);border-radius:999px;
   padding:.625rem 1.5rem;font-weight:600;color:var(--accent);min-height:2.75rem}
 /* イベント前プラン */
-.plan-entry{margin-top:.75rem;width:100%;display:flex;align-items:center;gap:.75rem;text-align:left;
-  border:1px solid var(--accent);background:var(--rose-soft);border-radius:1rem;padding:.875rem 1rem;
+.plan-entry{display:inline-flex;align-items:center;gap:.375rem;
+  border:1px solid var(--accent);background:var(--rose-soft);border-radius:999px;
+  padding:.4375rem .8125rem;min-height:2.5rem;
   box-shadow:0 1px 2px rgba(43,29,36,.06)}
-.plan-entry svg{width:26px;height:26px;flex-shrink:0;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.plan-entry-main{flex:1;min-width:0}
-.plan-entry-title{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
-  font-size:1.125rem;font-weight:700;color:var(--accent);line-height:1.35}
-.plan-entry-sub{display:block;font-size:.875rem;margin-top:.125rem;line-height:1.45}
-.plan-entry .chev{width:20px;height:20px}
+.plan-entry svg{width:18px;height:18px;flex-shrink:0;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plan-entry-title{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+  font-size:.9375rem;font-weight:700;color:var(--accent);line-height:1.3;white-space:nowrap}
+.plan-entry .chev{width:16px;height:16px}
 .plan{margin-top:.75rem;border:1px solid var(--accent);background:var(--surface);border-radius:1rem;
   padding:1rem;box-shadow:0 1px 2px rgba(43,29,36,.05)}
 .plan h2{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:1.25rem;line-height:1.35}
@@ -173,35 +185,88 @@ ol.plan-items{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-dire
   font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 .check-item[aria-pressed="true"]{color:var(--dim)}
 .check-item[aria-pressed="true"]::before{content:"✓";background:var(--accent)}
-footer{margin-top:2rem;font-size:.75rem;line-height:1.7;color:var(--dim);display:flex;flex-direction:column;gap:.25rem}
-footer p{margin:0}
+footer{margin-top:2rem}
+.about{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:0 1rem}
+.about summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+  gap:.75rem;min-height:3rem;padding:.625rem 0;font-weight:700;color:var(--accent)}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"＋";flex-shrink:0;font-weight:700}
+.about[open] summary::after{content:"−"}
+.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.about-body{display:flex;flex-direction:column;gap:.625rem;padding:0 0 1rem;
+  font-size:.8125rem;line-height:1.7;color:var(--dim)}
+.about-body p{margin:0}
+.about-body .intro{font-size:.8125rem}
+@media(max-width:639px){
+  .tile{min-height:4rem;padding:.4375rem .125rem;gap:.125rem}
+  .tile svg{width:18px;height:18px}
+  .tile .tlabel{line-height:1.3}
+  .tile .tcount{line-height:1.3}
+  .select-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .select-row label{gap:.375rem;font-size:.8125rem}
+  .select-row .chip{justify-content:center}
+  .chip-row{display:grid;gap:.5rem}
+  .chip-row .group-label{display:none}
+  #timeChips{grid-template-columns:repeat(4,1fr)}
+  #radiusChips{grid-template-columns:repeat(5,1fr)}
+  .chip-row .chip{padding:.3125rem .125rem;font-size:.75rem;line-height:1.3;
+    min-height:2.25rem;text-align:center}
+}
 </style>
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <main>
-  <section aria-label="目的で探す">
-    <span class="city-badge">札幌</span>
-    <p class="intro">札幌市内の美容のお店を、目的・生活圏（18エリア）・距離・営業時間で比べられます。口コミ・評価の数値は表示せず、出典サービス名と出典ページへのリンクでご案内します。</p>
-    
-    <p class="snapshot"><strong>最終更新：2026年12月12日 20:29</strong>（オンライン利用の注意書きを追加）<br><strong>データ時点：2026年12月12日 09:47</strong>（541店）。共有用ページのため自動更新はされません。気になるお店（ハート）・基準地点・エリア・絞り込み条件・イベント前プランは、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
-    <div class="storage-box">
-      <p class="storage-status" id="storageStatus" role="status">気になるお店・基準地点・エリア・絞り込み条件・イベント前プランは、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
-      <button type="button" class="storage-clear" id="storageClear">保存データを消す</button>
-      <p class="storage-note">保存内容は、気になるお店、目的・キーワード・並び順・基準地点・エリア・営業時間／距離の絞り込み・表示件数、イベント種別・イベント日・ジャンル／エリア選択、生成したプランの候補店、チェックリストの状態です。現在地そのものと「現在地」の選択は保存されません。現在地は距離計算のためこの端末内でのみ使います。消すときは「保存データを消す」ボタン、またはブラウザのサイトデータ削除を使ってください。保存は端末・ブラウザごとで、別の端末やブラウザには引き継がれません。</p>
+  <h1 class="app-title">札幌市 美容検索（共有用）<span class="app-count">541店</span></h1>
+  
+  <p class="app-meta">最終更新 2026/12/13 22:10（電話リンク修正版） ・ データ時点 2026/12/12 09:47</p>
+  <p class="caution"><strong>料金・営業時間・空き状況は各店舗へご確認ください。</strong>自動更新はされません（固定データ）。</p>
+  <p class="storage-warning" id="storageWarning" role="alert" hidden></p>
+
+  <section aria-label="検索と絞り込み" class="filters">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="keyword" type="search" aria-label="キーワードで探す（店名・住所・メニュー）"
+        placeholder="店名・町名・メニューで探す（複数語OK：篠路 ネイル）">
+    </label>
+    <div class="tiles" id="tiles"></div>
+    <div class="row select-row">
+      <label><span>エリア</span>
+        <select id="area" aria-label="エリア（生活圏）"></select>
+      </label>
+      <label><span>距離の基準</span>
+        <select id="base" aria-label="距離の基準地点"></select>
+      </label>
+      <label><span>並び順</span>
+        <select id="sort" aria-label="並び順">
+          <option value="distance">近い順</option>
+          <option value="name">店名順</option>
+        </select>
+      </label>
+      <button type="button" class="chip" id="favOnly" aria-pressed="false">♥ 気になるお店</button>
     </div>
+    <p class="area-note" id="areaNote" role="status" hidden></p>
+    <div class="row chip-row" role="group" aria-label="営業時間で絞る" id="timeChips">
+      <span class="group-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    </div>
+    <div class="row chip-row" role="group" aria-label="距離で絞る" id="radiusChips">
+      <span class="group-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+    </div>
+  </section>
+
+  <div class="status-row">
+    <p class="status" id="status" role="status"></p>
     <button type="button" class="plan-entry" id="planToggle" aria-expanded="false" aria-controls="planBody">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
-      <span class="plan-entry-main">
-        <span class="plan-entry-title">イベント前プラン</span>
-        <span class="plan-entry-sub">結婚式・成人式・卒業式の前に、美容室＋ネイル＋まつげ＋エステを近い店同士で組み合わせ</span>
-      </span>
+      <span class="plan-entry-title">イベント前プラン</span>
       <svg class="chev" id="planChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
-    <div id="planBody" hidden>
+  </div>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <div id="planBody" hidden>
       <section class="plan" aria-label="イベント前プラン">
         <h2>イベント前プラン</h2>
         <p class="plan-intro">結婚式・成人式などの前に、美容室・ネイル・まつげ・エステなどを同じエリア・近い店同士で組み合わせます。ホットペッパービューティー未掲載の店も含めて比べられます。</p>
-        <p class="plan-share-note"><strong>共有用ページのため、データ時点は2026年12月12日 09:47で固定され、自動更新はされません。作ったプラン（選択・候補店・チェックリストの状態）は、この端末内に保存されます。外部には送信されません。</strong>消去はページ上部の「保存データを消す」ボタン、またはブラウザのサイトデータ削除でできます。営業時間・料金はその時点の情報のため、予約や来店の前に各店で最新情報をご確認ください。口コミ・評価は出典先のページでご確認ください。</p>
+        <p class="plan-share-note"><strong>共有用ページのため、データ時点は2026年12月12日 09:47で固定され、自動更新はされません。作ったプラン（選択・候補店・チェックリストの状態）は、この端末内に保存されます。外部には送信されません。</strong>消去はページ末尾の「このアプリについて・更新と出典」内の「保存データを消す」ボタン、またはブラウザのサイトデータ削除でできます。営業時間・料金はその時点の情報のため、予約や来店の前に各店で最新情報をご確認ください。口コミ・評価は出典先のページでご確認ください。</p>
         <div class="plan-chips" id="planEvents" role="group" aria-label="イベント種別"></div>
         <p class="plan-note" id="planEventNote"></p>
         <p class="plan-label">組み合わせるジャンル（追加・除外できます）</p>
@@ -227,58 +292,35 @@ footer p{margin:0}
         </div>
       </section>
     </div>
-    <div class="tiles" id="tiles"></div>
-    <p class="intro" style="margin-top:.5rem">「ボディエステ」等の施術の感じ方や結果には個人差があり、医療行為ではありません。体調に不安がある場合は、事前に店舗や医療機関へご相談ください。</p>
-  </section>
-
-  <section aria-label="絞り込み" class="filters">
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="keyword" type="search" aria-label="キーワードで探す（店名・住所・メニュー）"
-        placeholder="店名・町名・メニューで探す（複数語OK：篠路 ネイル）">
-    </label>
-    <p class="area-note">現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地」の選択は保存されません（再読込後は、保存済みの基準地点に戻ります）。</p>
-    <div class="row">
-      <label><span>並び順</span>
-        <select id="sort" aria-label="並び順">
-          <option value="distance">近い順</option>
-          <option value="name">店名順</option>
-        </select>
-      </label>
-      <label><span>距離の基準</span>
-        <select id="base" aria-label="距離の基準地点"></select>
-      </label>
-      <label><span>エリア（生活圏）</span>
-        <select id="area" aria-label="エリア（生活圏）"></select>
-      </label>
-      <button type="button" class="chip" id="favOnly" aria-pressed="false">♥ 気になるお店</button>
-    </div>
-    <p class="area-note" id="areaNote" role="status" hidden></p>
-    <div class="row" role="group" aria-label="営業時間で絞る" id="timeChips">
-      <span class="group-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-    </div>
-    <div class="row" role="group" aria-label="距離で絞る" id="radiusChips">
-      <span class="group-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-    </div>
-  </section>
-
-  <p class="status" id="status" role="status"></p>
-  <p class="notice" id="notice" role="status" hidden></p>
   <div id="results"></div>
   <div class="more-wrap" id="moreWrap" hidden>
     <button type="button" class="more" id="more"></button>
   </div>
 
   <footer>
-    <p>最終更新：2026年12月12日 20:29（オンライン利用の注意書きを追加）。データ時点：2026年12月12日 09:47のお店情報（541店）をまとめた共有用ページで、自動更新はされません。営業時間などの最新情報は、各お店の公式ホームページや電話でご確認ください。</p>
-    <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
-    <p>エリアは10区ではなく、札幌チラシ一覧と同じ18の生活圏（篠路・あいの里／麻生・新琴似・新川／北24条・北34条・苗穂／栄町・元町・新道東／東苗穂・伏古・丘珠・東雁来／都心・円山・山鼻／琴似・二十四軒・八軒／発寒・宮の沢・西野／手稲・前田・星置／菊水・東札幌・白石／南郷・北郷・川下／大谷地・ひばりが丘／新さっぽろ・厚別・もみじ台／平岸・中の島・美園／月寒・福住・西岡／清田・平岡・里塚／澄川・真駒内／藤野・石山・藻岩）で分けています。お店の生活圏は住所の町名で判定し、区をまたぐ生活圏は分割せず一体で扱います。エリアを選ぶと距離の基準がその生活圏の代表駅・代表地点に切り替わります（札幌駅・大通・すすきの・現在地などへ手動で戻すこともできます）。</p>
-    <p>口コミ・評価の数値は表示しません。代わりに、出典サービス名（Google／ホットペッパービューティー等）と出典ページへのリンクを表示しますので、口コミ・評価はリンク先でご確認ください。並び順は距離・店名によるもので、評価による順位付けは行っていません。</p>
-    <p>掲載店の選定基準：札幌市内で美容室・ネイル・ボディエステ・エステ・フェイシャル・まつげ・眉・脱毛・リラクに該当し、住所や営業時間などの公開情報を確認できたお店を掲載しています（541店）。札幌市内の全店舗を網羅するものではなく、掲載されていないお店もあります。</p>
-    <p>「ボディエステ」等の施術の感じ方や結果には個人差があり、医療行為ではありません。効果を保証するものではありませんので、体調に不安がある場合は事前に店舗や医療機関へご相談ください。</p>
-    <p>「ホームページ」は、確認できたお店の公式ホームページ（お店自身のサイトやチェーン公式の店舗ページ）へ開きます。公式ホームページが確認できていないお店は「ホームページ未確認」と表示します。ホットペッパービューティー、Instagram、LINE、Facebook、ネイルブック等の予約・掲載ページは、その店のものだと確認できた場合だけ、種類ごとに分けてボタンを表示します。口コミと予約が同じホットペッパービューティーのページのお店は、「口コミ・予約（ホットペッパー）」とまとめて表示します。口コミページが未確認のお店は「口コミ・地図」として、地図の店舗ページ（口コミ欄があります）を開きます。営業時間の情報が一部の曜日しか確認できていないお店は「営業時間は要確認」と表示します。距離は基準地点からの直線距離です。</p>
-    <p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・営業時間・空き状況は各店舗の公式情報でご確認ください。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>
-    <p>イベント前プランは、店同士の距離、営業時間の確認状況、気になるお店をもとに、同じエリア・近い店同士を優先して1ジャンル1店で組み合わせます。施術タイミングは一般的な目安で、効果や仕上がりを保証するものではありません。合計料金は、全店のメニュー文に金額が明記されている場合だけ各店の掲載最安料金（クーポン・初回価格を含む場合があります）を合計し、料金未確認の店を含む場合は合計を出しません。予約の空きはこのページでは確認できないため「空きは要確認」と表示します。気になるお店、基準地点・エリア・絞り込み条件、作ったプラン（イベント種別・イベント日・ジャンル／エリア選択、候補店、チェックリストの状態）は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使い、現在地そのものと「現在地」の選択は保存されません。消去はページ上部の「保存データを消す」ボタン、またはブラウザのサイトデータ削除でできます。</p>
+    <details class="about">
+      <summary>このアプリについて・更新と出典</summary>
+      <div class="about-body">
+        <p class="intro">札幌市内の美容のお店を、目的・生活圏（18エリア）・距離・営業時間で比べられます。口コミ・評価の数値は表示せず、出典サービス名と出典ページへのリンクでご案内します。</p>
+        <p class="snapshot"><strong>最終更新：2026年12月13日 22:10</strong>（電話リンク修正版）<br><strong>データ時点：2026年12月12日 09:47</strong>（541店）。共有用ページのため自動更新はされません。気になるお店（ハート）・基準地点・エリア・絞り込み条件・イベント前プランは、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
+        <div class="storage-box">
+          <p class="storage-status" id="storageStatus" role="status">気になるお店・基準地点・エリア・絞り込み条件・イベント前プランは、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
+          <button type="button" class="storage-clear" id="storageClear">保存データを消す</button>
+          <p class="storage-note">保存内容は、気になるお店、目的・キーワード・並び順・基準地点・エリア・営業時間／距離の絞り込み・表示件数、イベント種別・イベント日・ジャンル／エリア選択、生成したプランの候補店、チェックリストの状態です。現在地そのものと「現在地」の選択は保存されません。現在地は距離計算のためこの端末内でのみ使います。消すときは「保存データを消す」ボタン、またはブラウザのサイトデータ削除を使ってください。保存は端末・ブラウザごとで、別の端末やブラウザには引き継がれません。</p>
+        </div>
+        <p class="area-note">現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地」の選択は保存されません（再読込後は、保存済みの基準地点に戻ります）。</p>
+        <p class="intro">「ボディエステ」等の施術の感じ方や結果には個人差があり、医療行為ではありません。体調に不安がある場合は、事前に店舗や医療機関へご相談ください。</p>
+        <p>最終更新：2026年12月13日 22:10（電話リンク修正版）。データ時点：2026年12月12日 09:47のお店情報（541店）をまとめた共有用ページで、自動更新はされません。営業時間などの最新情報は、各お店の公式ホームページや電話でご確認ください。</p>
+        <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+        <p>エリアは10区ではなく、札幌チラシ一覧と同じ18の生活圏（篠路・あいの里／麻生・新琴似・新川／北24条・北34条・苗穂／栄町・元町・新道東／東苗穂・伏古・丘珠・東雁来／都心・円山・山鼻／琴似・二十四軒・八軒／発寒・宮の沢・西野／手稲・前田・星置／菊水・東札幌・白石／南郷・北郷・川下／大谷地・ひばりが丘／新さっぽろ・厚別・もみじ台／平岸・中の島・美園／月寒・福住・西岡／清田・平岡・里塚／澄川・真駒内／藤野・石山・藻岩）で分けています。お店の生活圏は住所の町名で判定し、区をまたぐ生活圏は分割せず一体で扱います。エリアを選ぶと距離の基準がその生活圏の代表駅・代表地点に切り替わります（札幌駅・大通・すすきの・現在地などへ手動で戻すこともできます）。</p>
+        <p>口コミ・評価の数値は表示しません。代わりに、出典サービス名（Google／ホットペッパービューティー等）と出典ページへのリンクを表示しますので、口コミ・評価はリンク先でご確認ください。並び順は距離・店名によるもので、評価による順位付けは行っていません。</p>
+        <p>掲載店の選定基準：札幌市内で美容室・ネイル・ボディエステ・エステ・フェイシャル・まつげ・眉・脱毛・リラクに該当し、住所や営業時間などの公開情報を確認できたお店を掲載しています（541店）。札幌市内の全店舗を網羅するものではなく、掲載されていないお店もあります。</p>
+        <p>「ボディエステ」等の施術の感じ方や結果には個人差があり、医療行為ではありません。効果を保証するものではありませんので、体調に不安がある場合は事前に店舗や医療機関へご相談ください。</p>
+        <p>「ホームページ」は、確認できたお店の公式ホームページ（お店自身のサイトやチェーン公式の店舗ページ）へ開きます。公式ホームページが確認できていないお店は「ホームページ未確認」と表示します。ホットペッパービューティー、Instagram、LINE、Facebook、ネイルブック等の予約・掲載ページは、その店のものだと確認できた場合だけ、種類ごとに分けてボタンを表示します。口コミと予約が同じホットペッパービューティーのページのお店は、「口コミ・予約（ホットペッパー）」とまとめて表示します。口コミページが未確認のお店は「口コミ・地図」として、地図の店舗ページ（口コミ欄があります）を開きます。営業時間の情報が一部の曜日しか確認できていないお店は「営業時間は要確認」と表示します。距離は基準地点からの直線距離です。</p>
+        <p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・営業時間・空き状況は各店舗の公式情報でご確認ください。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>
+        <p>イベント前プランは、店同士の距離、営業時間の確認状況、気になるお店をもとに、同じエリア・近い店同士を優先して1ジャンル1店で組み合わせます。施術タイミングは一般的な目安で、効果や仕上がりを保証するものではありません。合計料金は、全店のメニュー文に金額が明記されている場合だけ各店の掲載最安料金（クーポン・初回価格を含む場合があります）を合計し、料金未確認の店を含む場合は合計を出しません。予約の空きはこのページでは確認できないため「空きは要確認」と表示します。気になるお店、基準地点・エリア・絞り込み条件、作ったプラン（イベント種別・イベント日・ジャンル／エリア選択、候補店、チェックリストの状態）は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使い、現在地そのものと「現在地」の選択は保存されません。消去はページ末尾の「このアプリについて・更新と出典」内の「保存データを消す」ボタン、またはブラウザのサイトデータ削除でできます。</p>
+      </div>
+    </details>
   </footer>
 </main>
 <script>
@@ -374,6 +416,15 @@ var planOpen = false;
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* 電話リンクは素の <a href="tel:..."> のまま使う（JSで横取りしない）。
+   発信先は数字のみの国内形式にそろえる（+81形式の0120・050等が
+   繋がらない場合があるため）。#付き番号は tel:%23 形式にする。 */
+function telHref(phone){
+  var s=String(phone==null?"":phone).trim();
+  var digits=s.replace(/\D/g,"");
+  if(s.indexOf("+81")===0) digits="0"+digits.slice(2);
+  return "tel:"+(s.indexOf("#")===0?"%23":"")+digits;
+}
 function haversineKm(lat1,lng1,lat2,lng2){
   var rad=Math.PI/180,dLat=(lat2-lat1)*rad,dLng=(lng2-lng1)*rad;
   var a=Math.pow(Math.sin(dLat/2),2)+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.pow(Math.sin(dLng/2),2);
@@ -617,7 +668,7 @@ function cardHtml(row,index,now,base){
     h+='<span class="linkbtn unconfirmed">ホームページ未確認</span>';
   }
   if(salon.phone){
-    h+='<a class="linkbtn" href="tel:'+esc(salon.phone.replace(/[^+\d]/g,""))+'" aria-label="'+
+    h+='<a class="linkbtn" href="'+telHref(salon.phone)+'" target="_blank" rel="noopener" aria-label="'+
        esc(salon.name)+'に電話する">☎ '+esc(salon.phone)+"</a>";
   }
   h+='<a class="linkbtn review" href="'+esc(reviewUrl)+'" target="_blank" rel="noreferrer" aria-label="'+
@@ -699,9 +750,18 @@ var STORAGE_KEY="sapporo-beauty-shared:saved-state:v1";
 var storageAvailable=false;
 function setStorageStatus(message,warning){
   var el=document.getElementById("storageStatus");
-  if(!el) return;
-  el.textContent=message;
-  el.className="storage-status"+(warning?" warning":"");
+  if(el){
+    el.textContent=message;
+    el.className="storage-status"+(warning?" warning":"");
+  }
+  /* The detailed storage box lives in the collapsed footer, so a
+     warning (saving unavailable / repaired data) is also shown in
+     the bar near the top where it cannot be missed. */
+  var bar=document.getElementById("storageWarning");
+  if(bar){
+    bar.textContent=warning?message:"";
+    bar.hidden=!warning;
+  }
 }
 function storageUnavailableMessage(){
   return "この環境では保存できません。気になるお店・基準地点・"+
@@ -1312,8 +1372,8 @@ function planItemHtml(genre,salon,now){
   h+="</div>";
   h+='<div class="links">';
   if(salon.phone){
-    h+='<a class="linkbtn" href="tel:'+esc(salon.phone.replace(/[^+\d]/g,""))+
-       '" aria-label="'+esc(salon.name)+'に電話して空きを確認する">☎ '+esc(salon.phone)+"</a>";
+    h+='<a class="linkbtn" href="'+telHref(salon.phone)+
+       '" target="_blank" rel="noopener" aria-label="'+esc(salon.name)+'に電話して空きを確認する">☎ '+esc(salon.phone)+"</a>";
   }
   if(bookingUrl){
     h+='<a class="linkbtn review" href="'+esc(bookingUrl)+'" target="_blank" rel="noreferrer" aria-label="'+

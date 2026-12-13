@@ -13,15 +13,13 @@
   --bg:#e9f4f0; --surface:#ffffff; --text:#12211d; --dim:#435f57;
   --border:#c9ded6; --accent:#0B5F56; --accent-deep:#084a43; --accent-soft:#d9ede6;
   --on-accent:#ffffff; --danger:#b3261e;
-  --header-bg:#0B5F56; --header-text:#ffffff; --header-dim:#d3eae3;
   --shadow:0 1px 3px rgba(11,95,86,.12);
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0a1714; --surface:#13241f; --text:#eef7f3; --dim:#aac6bc;
     --border:#28463e; --accent:#35b59f; --accent-deep:#0B5F56; --accent-soft:#173a33;
     --on-accent:#03211c; --danger:#ff9a8a;
-    --header-bg:#0B5F56; --header-text:#ffffff; --header-dim:#d3eae3;
-    --shadow:0 1px 3px rgba(0,0,0,.4); }
+      --shadow:0 1px 3px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -31,6 +29,8 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:none;min-height:2.25rem}
 input{min-height:2.75rem}
 a{color:var(--accent)}
+a[href^="tel:"]{touch-action:manipulation}
+a.tel-link{font-weight:900;text-decoration:underline;text-underline-offset:.15em;white-space:nowrap;padding:.125rem 0;touch-action:manipulation}
 main{max-width:48rem;margin:0 auto;padding:1rem 1rem 7.5rem}
 .dim{color:var(--dim)} .small{font-size:.8125rem} .bold{font-weight:700} .black{font-weight:900}
 .card{background:var(--surface);border-radius:1.5rem;box-shadow:var(--shadow);padding:1.25rem}
@@ -38,18 +38,17 @@ main{max-width:48rem;margin:0 auto;padding:1rem 1rem 7.5rem}
 h1{font-size:1.125rem;font-weight:900;margin:0}
 h2{font-size:1rem;font-weight:900;margin:0}
 p{margin:0}
-.app-header{background:var(--header-bg);color:var(--header-text);
-  border-radius:1.5rem;padding:1.25rem;box-shadow:var(--shadow)}
-.header-date{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
-  font-size:.875rem;font-weight:700;color:var(--header-dim)}
-.city-badge{flex-shrink:0;border-radius:999px;background:#ffffff;color:#0B5F56;
-  padding:.1875rem .75rem;font-size:.8125rem;font-weight:900;letter-spacing:.08em}
-.share-note{margin-top:.75rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
-  border-radius:1rem;padding:.75rem 1rem;font-size:.8125rem;line-height:1.6;color:var(--header-dim)}
-.share-note strong{color:var(--header-text)}
-.district-banner{margin-top:1rem;width:100%;display:flex;align-items:center;justify-content:space-between;
+.compact-head{padding:.25rem .25rem 0;font-size:.75rem;line-height:1.55;color:var(--dim)}
+.compact-head strong{font-size:.9375rem;font-weight:900;color:var(--text)}
+.compact-head .counts{white-space:nowrap}
+.city-badge{display:inline-block;vertical-align:middle;border-radius:999px;background:var(--accent);
+  color:var(--on-accent);padding:.0625rem .625rem;font-size:.75rem;font-weight:900;letter-spacing:.08em}
+.safety-bar{margin-top:.75rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:1rem;box-shadow:var(--shadow);padding:.625rem .875rem;
+  font-size:.8125rem;font-weight:700;line-height:1.6}
+.district-banner{margin-top:.75rem;width:100%;display:flex;align-items:center;justify-content:space-between;
   gap:.75rem;background:var(--surface);border-radius:1.5rem;box-shadow:var(--shadow);
-  padding:1rem 1.25rem;text-align:left}
+  padding:.875rem 1.25rem;text-align:left}
 .district-banner .cap{display:block;font-size:.75rem;font-weight:700;color:var(--dim)}
 .district-banner .name{display:block;font-size:1.125rem;font-weight:900}
 .district-banner .addr{display:block;margin-top:.125rem;font-size:.75rem;color:var(--dim);line-height:1.5}
@@ -212,9 +211,10 @@ nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);
 .plan-box .cap{font-size:.75rem;font-weight:900;color:var(--dim)}
 .plan-box .big{margin-top:.25rem;font-weight:900}
 .plan-list{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.5rem}
-.plan-list label{display:flex;gap:.75rem;border:1px solid var(--border);border-radius:1rem;
-  padding:.75rem 1rem;cursor:pointer}
-.plan-list label.overdue{outline:1px solid var(--danger);outline-offset:-1px}
+.plan-list li{border:1px solid var(--border);border-radius:1rem;padding:.75rem 1rem}
+.plan-list label{display:flex;gap:.75rem;cursor:pointer}
+.plan-list li.overdue{outline:1px solid var(--danger);outline-offset:-1px}
+.plan-list .plan-detail{display:block;margin:.125rem 0 0 2rem;line-height:1.7}
 .plan-list input{width:1.25rem;height:1.25rem;flex-shrink:0;accent-color:var(--accent);min-height:0;margin-top:.125rem}
 .kind-chip{border-radius:999px;background:var(--accent);color:var(--on-accent);
   padding:.125rem .5rem;font-size:.6875rem;font-weight:900}
@@ -223,9 +223,12 @@ nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);
 details summary{cursor:pointer;font-weight:900;color:var(--accent);font-size:.875rem;margin-top:.75rem}
 .plan-text{max-height:24rem;overflow:auto;white-space:pre-wrap;background:var(--bg);
   border-radius:1rem;padding:1rem;font-size:.75rem;line-height:1.7;margin-top:.5rem}
-.save-box{margin-top:2rem;background:var(--surface);border-radius:1.5rem;box-shadow:var(--shadow);
-  padding:1.25rem;font-size:.875rem;line-height:1.7}
-.save-box ul{margin:.5rem 0 0;padding-left:1.25rem}
+details.about{margin-top:2rem}
+details.about summary{margin-top:0;font-size:1rem;min-height:2.25rem;
+  display:flex;align-items:center}
+.about-body{margin-top:1rem;font-size:.875rem;line-height:1.7}
+.about-body p+p{margin-top:.75rem}
+.about-body ul{margin:.5rem 0 0;padding-left:1.25rem}
 .erase-btn{margin-top:.75rem;border:1px solid var(--danger);color:var(--danger);border-radius:999px;
   padding:.5rem 1.25rem;font-weight:900;background:var(--surface)}
 .updated-line{font-weight:900}
@@ -301,14 +304,14 @@ var OFFICES = [
 /* 最終更新の表示用。再構築・再共有のたびに、PAGE_UPDATED_AT を実際のページ更新時刻へ、
    DATA_AS_OF を掲載データの時点（公式情報を確認した日）へ更新すること。
    データ時点とページ更新時点は別のものとして表示し、古いデータに新しい時刻を付けない。 */
-var PAGE_UPDATED_AT = "2026年12月12日 20:37";
+var PAGE_UPDATED_AT = "2026年12月13日 電話リンク修正版";
 var DATA_AS_OF = "2026年12月12日";
 var state = {
   tab:"home", districtId:null, pickerOpen:false, pickerWard:null, pickerKeyword:"",
   checked:{}, searchQuery:"", searchSubmitted:"", searchError:"",
   calCursor:null, calSelected:null, feeKeyword:"",
   cart:{}, desired:"", moveOut:"", moveIn:"", movingChecked:{}, copyMsg:"",
-  eraseConfirm:false, eraseMsg:""
+  eraseConfirm:false, eraseMsg:"", aboutOpen:false
 };
 var LS_KEY = "sapporo-gomi-share-v1";
 var suppressSaveOnce = false;
@@ -349,6 +352,14 @@ function eraseLocal(){
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+/* 説明文の中の電話番号（0X-XXXX-XXXX形式）を発信リンクにする。
+   FAX番号は発信先ではないため、呼び出し側でこの関数を通さない。 */
+function telLink(num){
+  return '<a class="tel-link" href="tel:'+num.replace(/-/g,"")+'" target="_blank" rel="noopener">'+num+'</a>';
+}
+function linkifyPhones(text){
+  return esc(text).replace(/0\d{1,4}-\d{1,4}-\d{3,4}/g, function(m){ return telLink(m); });
 }
 function todayJst(){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -627,7 +638,7 @@ function itemDetailHtml(row, d){
   var varies = detail.indexOf("種類により異なります")>=0;
   var html = "";
   if(info && !varies) html += '<p class="small bold" style="margin-top:.25rem">'+esc(info.bag)+'</p>';
-  if(detail) html += '<p class="detail">'+esc(detail)+'</p>';
+  if(detail) html += '<p class="detail">'+linkifyPhones(detail)+'</p>';
   if(varies){
     html += '<p class="battery-note">種類で扱いが違います。筒型乾電池は、びん・缶・ペットボトルの日に別袋で出せます。'+
       '充電式電池・ボタン電池は市が収集しないので販売店・回収協力店へ。'+
@@ -664,7 +675,7 @@ function searchHtml(d){
       (res.total>res.results.length ? "（上位"+res.results.length+"件を表示）" : "")+'</p>';
     if(res.results.length===0){
       html += '<div class="card" style="margin-top:.5rem"><p class="black">辞典に見つかりませんでした。</p>'+
-        '<p class="small dim" style="margin-top:.25rem;line-height:1.7">言い方を変えてお試しください。見つからない場合は、札幌市コールセンター（011-222-4894）や公式の分別辞典で確認できます。</p>'+
+        '<p class="small dim" style="margin-top:.25rem;line-height:1.7">言い方を変えてお試しください。見つからない場合は、札幌市コールセンター（<a class="tel-link" href="tel:0112224894" target="_blank" rel="noopener">011-222-4894</a>）や公式の分別辞典で確認できます。</p>'+
         '<a class="ext-link" href="https://www.city.sapporo.jp/kurashi/seiso/gomi/hinmoku/index.html" target="_blank" rel="noreferrer">公式・品目から調べる</a></div>';
     }
     res.results.forEach(function(row){
@@ -1000,7 +1011,7 @@ function oogataHtml(d){
   });
   html += '</ul>';
   if(shown.length===0){
-    html += '<p class="small dim" style="padding:.75rem 0;line-height:1.7">一覧に見つかりません。料金を推測せず、申込時に大型ごみ収集センター（011-281-8153）へ確認してください。インターネット申込は品目検索に載っている品目のみです。</p>';
+    html += '<p class="small dim" style="padding:.75rem 0;line-height:1.7">一覧に見つかりません。料金を推測せず、申込時に大型ごみ収集センター（<a class="tel-link" href="tel:0112818153" target="_blank" rel="noopener">011-281-8153</a>）へ確認してください。インターネット申込は品目検索に載っている品目のみです。</p>';
   }
   html += '<div class="cart-box" aria-live="polite"><p class="black">申込リスト：'+totalQty+'個 ／ 合計 '+
     totalYen.toLocaleString("ja-JP")+'円'+
@@ -1068,14 +1079,14 @@ function oogataHtml(d){
   html += '<section class="card">'+stepHeading(3,"申し込む")+
     '<ol class="steps">'+
     '<li><span class="black">インターネット（24時間）</span>：専用受付サイトでメールアドレスを入力し、届いたURLから氏名・住所・品目・希望日を入力。支払いは電子決済（クレジットカード・PayPay・楽天ペイ）か手数料シール。品目検索に載っていない品目は電話で申し込んでください。</li>'+
-    '<li><span class="black">電話</span>：大型ごみ収集センター <a href="tel:0112818153" class="black">011-281-8153</a>（9:00〜16:30、日曜・年末年始12/29〜1/3を除く。土曜・祝日も受付）。品目の大きさを事前に確認しておくとスムーズです。</li>'+
+    '<li><span class="black">電話</span>：大型ごみ収集センター <a href="tel:0112818153" class="tel-link" target="_blank" rel="noopener">011-281-8153</a>（9:00〜16:30、日曜・年末年始12/29〜1/3を除く。土曜・祝日も受付）。品目の大きさを事前に確認しておくとスムーズです。</li>'+
     '<li><span class="black">FAX</span>：耳や言葉の不自由な方は 011-281-4622。</li>'+
     '<li><span class="black">手数料シールの買い方</span>：市内のスーパー・コンビニ・ドラッグストア・ホームセンターなど、取扱店ステッカーのあるお店で料金分のシールを購入。一度購入したシールは払い戻し・再発行できません。電子決済ならシール購入は不要です。</li>'+
     '<li><span class="black">出し方</span>：収集日当日の朝8時30分までに、申込時に指定した場所へ。4ケタの受付番号をシールか紙（80×85mm〜A4程度）に書いて見やすい場所に貼る（複数出す場合はそれぞれに）。立ち会いは原則不要です。</li></ol>'+
     '<p class="small" style="margin-top:.75rem;line-height:1.7">単品で100kg超・長さ2m超・体積2m³超のもの、テレビ・冷蔵庫・洗濯機・エアコン・パソコンは市では収集しません。まだ使える木製家具・自転車・子ども用遊具は、電話申込で「リユース収集」も選べます（手数料は通常と同じ）。</p>'+
     '<div class="oogata-actions">'+
     '<a class="btn" style="border-radius:1rem" href="https://sapporo-oogatagomi.jp/receipts/home" target="_blank" rel="noreferrer">インターネットで申し込む</a>'+
-    '<a class="btn-outline" href="tel:0112818153">電話 011-281-8153</a></div>'+
+    '<a class="btn-outline" href="tel:0112818153" target="_blank" rel="noopener">電話 011-281-8153</a></div>'+
     '<a class="ext-link small" href="https://www.city.sapporo.jp/s066/18346.html" target="_blank" rel="noreferrer">公式・大型ごみ（申込方法・手数料の支払い方法）</a>'+
     '<p class="src-note">出典：札幌市公式（確認日 2026-12-12）。電話番号・受付時間・期限は公式ページでも最終確認してください。</p></section>';
   return html + '</div>';
@@ -1111,15 +1122,15 @@ function movingHtml(d){
     plan.items.forEach(function(item){
       var checked = !!state.movingChecked[item.id];
       var past = item.date!==null && item.date<today;
-      html += '<li><label'+(past && !checked ? ' class="overdue"' : '')+'>'+
+      html += '<li'+(past && !checked ? ' class="overdue"' : '')+'><label>'+
         '<input type="checkbox" data-moving-check="'+item.id+'"'+(checked?" checked":"")+'>'+
         '<span style="min-width:0"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">'+
         '<span class="black">'+(item.date ? formatDateJaFull(item.date) : '日付未定')+'</span>'+
         '<span class="kind-chip">'+esc(item.kind)+'</span>'+
         (past && !checked ? '<span class="small danger-text">過ぎています</span>' : '')+'</span>'+
         '<span class="bold'+(checked?" done":"")+'" style="display:block;margin-top:.125rem">'+esc(item.title)+'</span>'+
-        '<span class="small dim" style="display:block;margin-top:.125rem;line-height:1.7">'+esc(item.detail)+'</span>'+
-        '</span></label></li>';
+        '</span></label>'+
+        '<span class="small dim plan-detail">'+linkifyPhones(item.detail)+'</span></li>';
     });
     html += '</ul><p class="src-note">転出届・転入届の期限は、14日目が区役所休日（土曜・日曜・国民の祝日・年末年始12月29日〜1月3日）の場合は翌開庁日に繰り下げて表示しています。国民の祝日は2026年・2027年分（振替休日・国民の休日含む）に対応し、2028年以降は土曜・日曜・年末年始のみで判定するため、祝日に当たる場合は窓口・公式ページで確認してください。</p></section>';
     html += '<section class="card"><h2>その他の手続きチェックリスト</h2>'+
@@ -1128,9 +1139,8 @@ function movingHtml(d){
     MOVING_PROCEDURES_NO_DATE.forEach(function(proc){
       var checked = !!state.movingChecked[proc.id];
       html += '<li><label><input type="checkbox" data-moving-check="'+proc.id+'"'+(checked?" checked":"")+'>'+
-        '<span><span class="bold'+(checked?" done":"")+'" style="display:block">'+esc(proc.title)+'</span>'+
-        '<span class="small dim" style="display:block;margin-top:.125rem;line-height:1.7">'+esc(proc.detail)+'</span>'+
-        '</span></label></li>';
+        '<span><span class="bold'+(checked?" done":"")+'" style="display:block">'+esc(proc.title)+'</span></span></label>'+
+        '<span class="small dim plan-detail">'+linkifyPhones(proc.detail)+'</span></li>';
     });
     html += '</ul><div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1rem" class="small">'+
       '<a class="black" href="https://www.city.sapporo.jp/s021/20355.html" target="_blank" rel="noreferrer">公式・転出届</a>'+
@@ -1171,7 +1181,7 @@ function guideHtml(d){
     html += '<article class="card" style="padding:1rem"><div class="guide-cat">'+
       '<span class="dot dot-lg" aria-hidden="true" style="background:'+info.color+'">'+info.short+'</span>'+
       '<div><h2>'+esc(info.label)+'</h2><p class="small bold dim">'+esc(info.frequency)+'・'+esc(info.bag)+'</p></div></div>'+
-      '<p class="small dim" style="margin-top:.5rem;line-height:1.7">'+esc(info.note)+'</p>'+
+      '<p class="small dim" style="margin-top:.5rem;line-height:1.7">'+linkifyPhones(info.note)+'</p>'+
       '<a class="ext-link small" href="'+info.url+'" target="_blank" rel="noreferrer">公式ページで詳しく</a></article>';
   });
   html += '</section><section class="card"><h2>公式ページ</h2><ul class="link-list">'+
@@ -1182,11 +1192,10 @@ function guideHtml(d){
   html += '<section class="card"><h2>問い合わせ先</h2><ul class="office-list">'+
     OFFICES.map(function(o){
       return '<li><span>'+esc(o.name)+'<span class="dim" style="margin-left:.5rem">（'+esc(o.area)+'）</span></span>'+
-        '<a href="tel:'+o.phone.replace(/-/g,"")+'">'+o.phone+'</a></li>';
+        '<a class="tel-link" href="tel:'+o.phone.replace(/-/g,"")+'" target="_blank" rel="noopener">'+o.phone+'</a></li>';
     }).join("")+
     '<li style="border-top:1px solid var(--border);padding-top:.5rem"><span>札幌市コールセンター（年中無休 8:00〜21:00）</span>'+
-    '<a href="tel:0112224894">011-222-4894</a></li></ul>'+
-    '<p class="small dim" style="margin-top:1rem;line-height:1.7">この共有用ページの収集日・分別情報は、'+DATA_AS_OF+'時点の札幌市公式サイトの公開情報を基に表示しています。最終更新：'+PAGE_UPDATED_AT+'（ページ更新）。この共有用ページは自動更新されません（元アプリの自動更新とホーム画面ウィジェットには対応していません）。臨時の変更がある場合があるため、迷ったときは公式ページや清掃事務所で最終確認してください。</p></section>';
+    '<a class="tel-link" href="tel:0112224894" target="_blank" rel="noopener">011-222-4894</a></li></ul></section>';
   return html + '</div>';
 }
 
@@ -1226,25 +1235,37 @@ function pickerHtml(){
 
 function render(){
   if(suppressSaveOnce) suppressSaveOnce = false; else saveLocal();
-  var d = district(), today = todayJst();
-  var html = '<header class="app-header"><p class="header-date"><span class="city-badge">札幌</span><span>'+formatDateJa(today)+'・札幌市（収集日カレンダー '+esc(PERIOD)+'）</span></p>'+
-    '<p class="share-note"><strong>共有用ページ</strong>　<span class="updated-line">最終更新：'+PAGE_UPDATED_AT+'（ページ更新）</span>／データ時点：'+DATA_AS_OF+'。'+
-    'この共有用ページは自動更新されません（元アプリの自動更新とホーム画面ウィジェットには対応していません）。'+
-    '選んだ地区・チェック・大型ごみ申込リストと希望収集日・引っ越し日などは、この端末内に保存されます。外部には送信されません。'+
-    '消去はページ下部の「保存データを消去」からできます。'+
-    '最新の情報は札幌市公式ページで確認してください。</p></header>';
+  var d = district();
+  var shortUpdated = PAGE_UPDATED_AT.replace(/^\d+年/,"").replace("月","/").replace("日","");
+  var shortDataAsOf = DATA_AS_OF.replace(/^\d+年/,"").replace("月","/").replace("日","");
+  var html = '<p class="compact-head"><strong>札幌市 ゴミ分別・収集日ナビ（共有用）</strong><br>'+
+    '<span class="counts">'+DISTRICTS.length+'地区・分別'+ITEMS.length.toLocaleString("ja-JP")+'品目</span>／'+
+    '<span class="updated-line">最終更新'+shortUpdated+'</span>／データ'+shortDataAsOf+'</p>';
   html += '<button type="button" class="district-banner" data-action="open-picker"><span>'+
-    '<span class="cap">お住まいの地区</span>'+
+    '<span class="cap"><span class="city-badge">札幌</span> お住まいの地区</span>'+
     '<span class="name">'+(d ? esc(d.label)+"地区" : "地区を選んでください")+'</span>'+
     (d ? '<span class="addr">'+esc(d.addr.split("\n").join("、"))+'</span>' : "")+
     '</span><span class="pill">'+(d ? "変更" : "選ぶ")+'</span></button>';
+  html += '<p class="safety-bar">別袋で：スプレー缶＝燃やせるごみの日／'+
+    '筒型乾電池＝びん・缶・ペットボトルの日／ライター＝燃やせないごみの日。'+
+    '充電式・ボタン電池は市が収集しません（販売店・回収協力店へ）。</p>';
   if(state.tab==="home") html += homeHtml(d);
   else if(state.tab==="search") html += searchHtml(d);
   else if(state.tab==="calendar") html += calendarHtml(d);
   else if(state.tab==="oogata") html += oogataHtml(d);
   else if(state.tab==="moving") html += movingHtml(d);
   else html += guideHtml(d);
-  html += '<section class="save-box" aria-label="保存されるものと消去方法"><h2>この端末に保存されるもの</h2>'+
+  html += '<details class="card about" aria-label="このアプリについて・更新と出典"'+
+    (state.aboutOpen ? " open" : "")+'><summary>このアプリについて・更新と出典</summary>'+
+    '<div class="about-body">'+
+    '<p>収集カレンダーは'+esc(PERIOD)+'分です。大型ごみ手数料は'+FEES.length+'件を掲載しています。</p>'+
+    '<p><strong>共有用ページ</strong>　<span class="updated-line">最終更新：'+PAGE_UPDATED_AT+'（ページ更新）</span>／データ時点：'+DATA_AS_OF+'。'+
+    'この共有用ページは自動更新されません（元アプリの自動更新とホーム画面ウィジェットには対応していません）。'+
+    '選んだ地区・チェック・大型ごみ申込リストと希望収集日・引っ越し日などは、この端末内に保存されます。外部には送信されません。'+
+    '消去はページ下部の「保存データを消去」からできます。'+
+    '最新の情報は札幌市公式ページで確認してください。</p>'+
+    '<p>この共有用ページの収集日・分別情報は、'+DATA_AS_OF+'時点の札幌市公式サイトの公開情報を基に表示しています。最終更新：'+PAGE_UPDATED_AT+'（ページ更新）。この共有用ページは自動更新されません（元アプリの自動更新とホーム画面ウィジェットには対応していません）。臨時の変更がある場合があるため、迷ったときは公式ページや清掃事務所で最終確認してください。</p>'+
+    '<h2 style="margin-top:1.25rem">この端末に保存されるもの</h2>'+
     '<ul><li>選んだ地区</li><li>出し忘れ防止チェックの状態</li>'+
     '<li>大型ごみ申込リストと希望収集日</li><li>引っ越しの転出日・転入日とチェックの状態</li></ul>'+
     '<p style="margin-top:.5rem">上記はこの端末内に保存されます。外部には送信されません。'+
@@ -1253,9 +1274,13 @@ function render(){
     (state.eraseConfirm ? "本当に消去する（元に戻せません）" : "保存データを消去")+'</button>'+
     (state.eraseConfirm ? '<p class="small dim" style="margin-top:.5rem">もう一度押すと、この端末に保存された地区・チェック・申込リスト・日付がすべて消えます。</p>' : "")+
     (state.eraseMsg ? '<p class="small bold" style="margin-top:.5rem" aria-live="polite">'+esc(state.eraseMsg)+'</p>' : "")+
-    '</section>';
+    '</div></details>';
   html += '<footer class="legal-footer"><p class="updated-line">最終更新：'+PAGE_UPDATED_AT+'（ページ更新）／データ時点：'+DATA_AS_OF+'。この共有用ページは自動更新されません。</p>'+
     '<p>運営：札幌生活ナビ（札幌市等の公的機関とは関係のない非公式ページです）。掲載情報は'+DATA_AS_OF+'時点のもので、分別・収集日は札幌市公式情報をもとにしていますが正確性・網羅性を保証しません。最新の公式情報でご確認ください。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>'+
+    '<button type="button" class="erase-btn" data-action="erase-local">'+
+    (state.eraseConfirm ? "本当に消去する（元に戻せません）" : "保存データを消去")+'</button>'+
+    (state.eraseConfirm ? '<p class="small dim" style="margin-top:.5rem">もう一度押すと、この端末に保存された地区・チェック・申込リスト・日付がすべて消えます。</p>' : "")+
+    (state.eraseMsg ? '<p class="small bold" style="margin-top:.5rem" aria-live="polite">'+esc(state.eraseMsg)+'</p>' : "")+
     '<p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p></footer>';
   document.getElementById("app").innerHTML = html;
   document.getElementById("tabbar").innerHTML = TABS.map(function(t){
@@ -1267,7 +1292,7 @@ function render(){
 
 function bind(){
   document.querySelectorAll("[data-tab]").forEach(function(el){
-    el.addEventListener("click", function(){ state.tab = el.getAttribute("data-tab"); render(); window.scrollTo(0,0); });
+    el.addEventListener("click", function(){ state.tab = el.getAttribute("data-tab"); state.aboutOpen = false; render(); window.scrollTo(0,0); });
   });
   document.querySelectorAll("[data-action='open-picker']").forEach(function(el){
     el.addEventListener("click", function(){ state.pickerOpen = true; render(); });
@@ -1275,6 +1300,10 @@ function bind(){
   document.querySelectorAll("[data-action='close-picker']").forEach(function(el){
     el.addEventListener("click", function(){ state.pickerOpen = false; render(); });
   });
+  var aboutDetails = document.querySelector("details.about");
+  if(aboutDetails){
+    aboutDetails.addEventListener("toggle", function(){ state.aboutOpen = aboutDetails.open; });
+  }
   document.querySelectorAll("[data-action='erase-local']").forEach(function(el){
     el.addEventListener("click", function(){
       if(state.eraseConfirm) eraseLocal();

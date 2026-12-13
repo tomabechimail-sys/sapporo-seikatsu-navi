@@ -28,40 +28,41 @@
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-header{background:linear-gradient(135deg,#701a75,#a21caf);color:#fff;padding:22px 16px 18px}
-.citybadge{display:inline-block;background:#fff;color:#86198f;font-size:.78rem;font-weight:800;
-  letter-spacing:.14em;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+header{background:linear-gradient(135deg,#701a75,#a21caf);color:#fff;padding:14px 16px 12px}
+.citybadge{display:inline-block;background:#fff;color:#86198f;font-size:.72rem;font-weight:800;
+  letter-spacing:.14em;border-radius:999px;padding:2px 10px;margin-right:8px;vertical-align:2px}
 .wrap{max-width:880px;margin:0 auto}
-header h1{margin:0;font-size:1.45rem;line-height:1.35;letter-spacing:.02em}
-header .lead{margin:8px 0 0;font-size:.92rem;opacity:.92;line-height:1.6}
-header .todayline{display:inline-block;margin:10px 0 0;background:#fff;color:#86198f;
-  font-size:.88rem;font-weight:800;border-radius:999px;padding:4px 14px}
-header .meta{margin:12px 0 0;font-size:.8rem;line-height:1.7;background:rgba(255,255,255,.14);
-  border-radius:10px;padding:8px 12px}
-.controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 16px 10px;
+header h1{margin:0;font-size:1.32rem;line-height:1.35;letter-spacing:.02em}
+header .headmeta{margin:5px 0 0;font-size:.82rem;line-height:1.55;opacity:.95}
+header .todayline{display:inline-block;margin-left:8px;background:#fff;color:#86198f;
+  font-size:.8rem;font-weight:800;border-radius:999px;padding:2px 11px;vertical-align:1px}
+.warnbar{background:var(--tag);color:var(--tag-ink);font-size:.78rem;line-height:1.55;
+  padding:7px 16px;border-bottom:1px solid var(--line)}
+.warnbar p{margin:0}
+.controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 16px 8px;
   border-bottom:1px solid var(--line)}
 .months{display:flex;gap:8px}
 .months button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer}
 .months button[aria-pressed="true"]{background:var(--chip-on);color:#fff;border-color:var(--chip-on)}
 .months button small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
-.search{margin-top:10px;display:flex;gap:8px}
+.search{margin-top:8px;display:flex;gap:8px}
 .search input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);padding:0 14px;font-size:1rem;min-width:0}
 .favtoggle{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
   color:var(--ink);font-size:.9rem;font-weight:700;padding:0 14px;cursor:pointer;white-space:nowrap}
 .favtoggle[aria-pressed="true"]{background:var(--fav-bg);border-color:var(--fav-bg);color:#fff}
-.togglerow{margin-top:10px;display:flex}
-.endedtoggle{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
-  color:var(--ink);font-size:.88rem;font-weight:700;padding:4px 16px;cursor:pointer}
+.togglerow{margin-top:8px;display:flex}
+.endedtoggle{min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--ink);font-size:.85rem;font-weight:700;padding:3px 14px;cursor:pointer}
 .endedtoggle[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips .label{font-size:.78rem;color:var(--sub);align-self:center;margin-right:2px}
-.chip{min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--chip);
-  color:var(--ink);font-size:.85rem;padding:4px 13px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chips .label{font-size:.76rem;color:var(--sub);align-self:center;margin-right:2px}
+.chip{min-height:32px;border:1px solid var(--line);border-radius:999px;background:var(--chip);
+  color:var(--ink);font-size:.82rem;padding:3px 11px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-main{padding:14px 16px 8px}
-.count{font-size:.88rem;color:var(--sub);margin:2px 0 12px}
+main{padding:10px 16px 8px}
+.count{font-size:.88rem;color:var(--sub);margin:2px 0 10px}
 .count strong{color:var(--ink);font-size:1.05rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
   box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px;display:flex;gap:14px}
@@ -107,23 +108,33 @@ dd{margin:0;min-width:0}
 .empty{text-align:center;color:var(--sub);padding:44px 16px;font-size:.95rem;line-height:1.8}
 footer{padding:10px 16px 34px;color:var(--sub);font-size:.8rem;line-height:1.8}
 footer .wrap{border-top:1px solid var(--line);padding-top:14px}
+details.about{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:4px 16px;margin-bottom:14px}
+details.about summary{cursor:pointer;font-size:.95rem;font-weight:800;color:var(--ink);
+  padding:12px 0;min-height:44px}
+details.about .aboutbody{padding-bottom:12px}
+details.about .favnotice{box-shadow:none;margin:10px 0}
 @media (max-width:480px){
   .card{gap:10px;padding:12px}
   .datebadge{flex-basis:50px}
-  header h1{font-size:1.28rem}
+  header h1{font-size:1.15rem}
+  .citybadge{display:none}
+  header .headmeta{font-size:.8rem}
 }
 </style>
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <header>
   <div class="wrap">
-    <span class="citybadge">札幌</span>
-    <h1>札幌市イベント一覧<br>2026年12月・2027年1月</h1>
-    <p class="lead">イルミネーション、クリスマス、初詣、コンサート、スポーツなど、札幌市内の冬のイベント全59件を日付順にまとめました。</p>
-    <p class="todayline" id="todayline" hidden></p>
-    <p class="meta"><strong>最終更新（ページ）：<span class="page-updated">2026年12月12日 20:41</span></strong><br>データ時点：2026年12月12日（正確な時刻は確認できないため、日付のみ表示しています。元アプリ「札幌市イベント一覧（12月・1月）」の内容を固定表示しています）。この共有用ページは自動更新されません。日程・料金・申込方法は変更される場合があるため、お出かけ前に各イベントの出典リンクで最新情報をご確認ください。<br>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。<br>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+    <h1><span class="citybadge">札幌</span>札幌市イベント一覧 2026年12月・2027年1月</h1>
+    <p class="headmeta">全59件｜最終更新（ページ）：<span class="page-updated">2026年12月13日 16:57</span>｜データ時点：2026年12月12日<span class="todayline" id="todayline" hidden></span></p>
   </div>
 </header>
+<div class="warnbar">
+  <div class="wrap">
+    <p>⚠ 開催可否・中止／延期は主催者の公式情報でご確認ください。この共有用ページは固定データで自動更新されません。</p>
+  </div>
+</div>
 
 <div class="controls">
   <div class="wrap">
@@ -146,16 +157,6 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 
 <main>
   <div class="wrap">
-    <section class="favnotice" aria-label="気になる・絞り込みの保存について">
-      <p class="favtitle"><span class="heart">♥</span> 気になる・絞り込みの保存について</p>
-      <p>カードの「♥ 気になる」と、月・カテゴリ・区・検索語・「終了したイベントを隠す」などの絞り込みは、この端末内に保存されます。外部には送信されません。次に開いたときも、♥と絞り込みがそのまま表示されます。保存するのは選んだイベントの番号と絞り込みの選択のみです。検索語も保存されるので、個人情報は入力しないでください。保存は端末・ブラウザごとなので、別の端末やブラウザでは表示されません。</p>
-      <p>消すときは、カードの♥をもう一度タップするか、下の「気になるをすべて消去」を押してください。絞り込みは「絞り込みをリセット」で初期状態に戻ります。ブラウザの履歴・サイトデータを削除しても消えます。</p>
-      <div class="favrow">
-        <span class="favstatus" id="favstatus" role="status" aria-live="polite"></span>
-        <button type="button" class="favclear" id="favclear">気になるをすべて消去</button>
-        <button type="button" class="favclear" id="filterclear">絞り込みをリセット</button>
-      </div>
-    </section>
     <p class="count" id="count"></p>
     <div id="list"></div>
     <div class="empty" id="empty" hidden>条件に合うイベントがありません。<br>絞り込みを変えてみてください。</div>
@@ -164,12 +165,29 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 
 <footer>
   <div class="wrap">
-    <p>最終更新（ページ）：<span class="page-updated">2026年12月12日 20:41</span>／データ時点：2026年12月12日（正確な時刻は確認できないため日付のみ）。この共有用ページは自動更新されません。</p>
-    <p>「♥ 気になる」と絞り込みは、この端末内に保存されます。外部には送信されません。消去方法は一覧上部の「気になる・絞り込みの保存について」をご覧ください。</p>
-    <p>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。</p>
-    <p>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+    <details class="about">
+      <summary>このアプリについて・更新と出典</summary>
+      <div class="aboutbody">
+        <p>イルミネーション、クリスマス、初詣、コンサート、スポーツなど、札幌市内の冬のイベント全59件を日付順にまとめました。</p>
+        <p><strong>最終更新（ページ）：<span class="page-updated">2026年12月13日 16:57</span></strong><br>データ時点：2026年12月12日（正確な時刻は確認できないため、日付のみ表示しています。元アプリ「札幌市イベント一覧（12月・1月）」の内容を固定表示しています）。この共有用ページは自動更新されません。日程・料金・申込方法は変更される場合があるため、お出かけ前に各イベントの出典リンクで最新情報をご確認ください。<br>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。<br>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+        <section class="favnotice" aria-label="気になる・絞り込みの保存について">
+          <p class="favtitle"><span class="heart">♥</span> 気になる・絞り込みの保存について</p>
+          <p>カードの「♥ 気になる」と、月・カテゴリ・区・検索語・「終了したイベントを隠す」などの絞り込みは、この端末内に保存されます。外部には送信されません。次に開いたときも、♥と絞り込みがそのまま表示されます。保存するのは選んだイベントの番号と絞り込みの選択のみです。検索語も保存されるので、個人情報は入力しないでください。保存は端末・ブラウザごとなので、別の端末やブラウザでは表示されません。</p>
+          <p>消すときは、カードの♥をもう一度タップするか、下の「気になるをすべて消去」を押してください。絞り込みは「絞り込みをリセット」で初期状態に戻ります。ブラウザの履歴・サイトデータを削除しても消えます。</p>
+          <div class="favrow">
+            <span class="favstatus" id="favstatus" role="status" aria-live="polite"></span>
+            <button type="button" class="favclear" id="favclear">気になるをすべて消去</button>
+            <button type="button" class="favclear" id="filterclear">絞り込みをリセット</button>
+          </div>
+        </section>
+        <p>最終更新（ページ）：<span class="page-updated">2026年12月13日 16:57</span>／データ時点：2026年12月12日（正確な時刻は確認できないため日付のみ）。この共有用ページは自動更新されません。</p>
+        <p>「♥ 気になる」と絞り込みは、この端末内に保存されます。外部には送信されません。消去方法はこの折りたたみ内の「気になる・絞り込みの保存について」をご覧ください。</p>
+        <p>出典が公式でないイベントは、時刻・開催可否を公式サイトでご確認ください。</p>
+        <p>2026年12月・2027年1月分のみの掲載で、期間終了後は更新されません。</p>
+        <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+      </div>
+    </details>
     <p>運営：札幌生活ナビ（札幌市等の公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので、正確性・網羅性を保証しません。開催可否・時刻は各主催者の公式情報でご確認ください。掲載内容の訂正・削除、権利に関するご連絡は、札幌生活ナビのSNSアカウントのDMへお願いします。</p>
-    <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
   </div>
 </footer>
 
@@ -242,7 +260,7 @@ var EVENTS = [{"id":29,"title":"わたしのつくりかた My Ways of Making","
 //      （ページだけの更新でデータ時点を新しくしない）
 // 掲載データの時点（データ時点：2026年12月12日）とは別で、
 // データが新しくなったことを意味しない。
-var PAGE_UPDATED_AT = "2026-12-12T20:41:00+09:00";
+var PAGE_UPDATED_AT = "2026-12-13T16:57:00+09:00";
 function applyPageUpdated(){
   var m = PAGE_UPDATED_AT.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   if(!m) return;

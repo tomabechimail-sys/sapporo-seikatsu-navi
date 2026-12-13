@@ -13,15 +13,24 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input,textarea{font:inherit;color:inherit}
 button,select,input:not([type="checkbox"]){min-height:2.5rem}
-main{max-width:48rem;margin:0 auto;padding:1.25rem 1rem 2.5rem}
-h1{font-size:1.5rem;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+main{max-width:48rem;margin:0 auto;padding:1rem 1rem 2.5rem}
+h1{font-size:1.25rem;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.head-meta{margin:.25rem 0 0;font-size:.75rem;color:var(--dim)}
+.safety-bar{margin-top:.75rem;border:1px solid #dc2626;background:var(--red-bg);border-radius:1rem;padding:.5rem}
+.safety-note{margin:.375rem .25rem 0;font-size:.75rem;font-weight:700;color:var(--red-tx);line-height:1.5}
 .city-badge{border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.125rem .625rem;font-size:.75rem;font-weight:700}
 h2{font-size:1.125rem;margin:0}
 .lead{margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
 .notice{margin-top:.75rem;background:var(--amber-bg);color:var(--amber-tx);border-radius:.75rem;padding:.65rem .8rem;font-size:.8rem;line-height:1.6}
-.em-btn{margin-top:1rem;width:100%;min-height:3rem;border:0;border-radius:1rem;background:#dc2626;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;padding:.6rem}
+.em-btn{width:100%;min-height:2.75rem;border:0;border-radius:.75rem;background:#dc2626;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;padding:.6rem}
 section.panel{margin-top:2rem;background:var(--surface);border-radius:1rem;padding:1rem}
-section.filters{margin-top:1.25rem}
+section.filters{margin-top:1rem;padding:.75rem}
+.filter-grid{margin-top:.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.filter-grid label,.base-label{font-size:.75rem;font-weight:700;color:var(--dim)}
+.filter-grid select,.base-label select{margin-top:.125rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);padding:.4rem .5rem;font-size:.875rem;font-weight:400;color:var(--text)}
+.filter-row{margin-top:.5rem;display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem}
+.base-label{width:7rem;flex-shrink:0}
+.base-label select{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chips+.chips{margin-top:.75rem}
 .chip{min-height:2.5rem;border:0;border-radius:999px;padding:.45rem .8rem;font-size:.875rem;background:var(--chip);cursor:pointer}
@@ -31,8 +40,8 @@ section.filters{margin-top:1.25rem}
 .chip.on-area{background:var(--accent);color:var(--on-accent);font-weight:700}
 .chip.on-toggle{background:var(--accent);color:var(--on-accent);font-weight:700}
 .note-xs{margin:.5rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6}
-.kw{margin-top:.75rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);padding:.5rem .75rem}
-.toggles{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.kw{width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);padding:.5rem .75rem}
+.toggles{display:flex;flex-wrap:wrap;gap:.5rem;flex:1;min-width:min(100%,14rem)}
 .grid2{margin-top:.75rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .grid2 label{font-size:.875rem}
 .grid2 select{margin-top:.25rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);padding:.4rem .5rem}
@@ -58,6 +67,7 @@ dl>div{margin-top:.375rem}
 dt{display:inline;font-weight:700}dd{display:inline;margin:0}
 .dim{color:var(--dim)}
 a{color:var(--accent)}
+a[href^="tel:"]{touch-action:manipulation}
 .links{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem;font-size:.875rem;align-items:center}
 .links a{display:inline-flex;min-height:2.5rem;align-items:center;border-radius:999px;background:var(--chip);padding:.45rem 1rem;font-weight:700;text-decoration:none;color:var(--text)}
 .links a.tel{background:var(--accent);color:var(--on-accent)}
@@ -110,6 +120,12 @@ a{color:var(--accent)}
 .guide ul{margin:.75rem 0 0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem}
 footer{margin-top:2rem;background:var(--surface);border-radius:1rem;padding:1rem;font-size:.75rem;line-height:1.7;color:var(--dim)}
 footer p{margin:0}footer p+p{margin-top:.5rem}
+.about-wrap{margin-top:2rem;background:var(--surface);border-radius:1rem;padding:1rem}
+.about-wrap summary{cursor:pointer;font-size:1rem;font-weight:700;min-height:2.5rem;display:flex;align-items:center}
+.about-intro{margin-top:.75rem;font-size:.75rem;line-height:1.7;color:var(--dim)}
+.about-intro p{margin:0}.about-intro p+p{margin-top:.5rem}
+.about-wrap section.panel{margin-top:1.25rem;background:transparent;padding:0}
+.about-wrap footer{margin-top:1.25rem;background:transparent;padding:0}
 .clear-saved{margin-left:.5rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:.3rem .7rem;font-size:.75rem;font-weight:700;cursor:pointer;min-height:2.5rem}
 .clear-saved.armed{background:#dc2626;color:#fff;border-color:#dc2626}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
@@ -119,22 +135,24 @@ footer p{margin:0}footer p+p{margin-top:.5rem}
 <main>
 <header>
 <h1>札幌市 ペット生活ナビ<span class="city-badge">札幌</span></h1>
-<p class="lead">札幌市内全域（10区＋篠路エリア）の動物病院・トリミング・ペットホテル・ペットシッター・しつけ教室・ドッグランなどを、区・距離・営業時間・料金で比べられます。カードには公式情報・掲載情報で確認できた項目だけを表示し、確認できていない項目は推測で埋めません。</p>
-<p class="notice" id="updateNotice">共有用ページです。<strong>最終更新：2026年12月12日 20:32（ページ更新時点）／データ時点：2026年12月12日</strong>。この共有用ページは自動更新されません。再共有のたびに新しい内容へ置き換わります。お気に入り・ペット手帳・チェックリスト・絞り込み条件はこの端末内に保存されます。外部には送信されません。ホーム画面ウィジェットはありません。</p>
+<p class="head-meta" id="headMeta" role="status">掲載863件・最終更新 2026年12月13日 16:50（2026/12/13 電話リンク修正版）</p>
+<div class="safety-bar">
 <button type="button" id="emBtn" class="em-btn" aria-expanded="false">🚨 緊急・夜間救急はこちら（電話番号）</button>
+<p class="safety-note">ペットの急病はまず動物病院へ電話を。利用前に電話で確認を。人の救急は<a href="tel:119" target="_blank" rel="noopener" aria-label="119に電話する" style="color:inherit;text-decoration:underline">119</a>へ。</p>
+</div>
 <div id="emPanel"></div>
 <div id="dueBanner"></div>
 </header>
 
 <section class="panel filters" aria-label="絞り込み">
-<div class="chips" id="catChips" role="group" aria-label="カテゴリ"></div>
-<div class="chips" id="petChips" role="group" aria-label="ペットの種類"></div>
-<div class="chips" id="areaChips" role="group" aria-label="区・エリア"></div>
-<p class="note-xs">篠路エリアは北区の篠路・拓北・あいの里周辺です（北区を選んでも含まれます）。</p>
 <input class="kw" id="keyword" aria-label="キーワード検索" placeholder="キーワード（施設名・町名・トリミング・うさぎ等）" />
-<div class="toggles" id="toggles"></div>
-<div id="openNote"></div>
-<div class="grid2">
+<div class="filter-grid">
+<label>カテゴリ
+<select id="catSel" aria-label="カテゴリ"></select></label>
+<label>ペットの種類
+<select id="petSel" aria-label="ペットの種類"></select></label>
+<label>区・エリア
+<select id="areaSel" aria-label="区・エリア"></select></label>
 <label>並び順
 <select id="sortSel" aria-label="並び順">
 <option value="distance">距離が近い順</option>
@@ -142,10 +160,13 @@ footer p{margin:0}footer p+p{margin-top:.5rem}
 <option value="rating">評価順（出典付き評価のみ上位）</option>
 <option value="category">カテゴリ順</option>
 </select></label>
-<label>距離の基準
-<select id="baseSel" aria-label="距離の基準"></select></label>
 </div>
-<p class="note-xs" id="saveNote">区・カテゴリ・ペットの種類・キーワード・並び順・距離の基準（現在地を除く）・お気に入りは、この端末内に保存され、再読込後も残ります。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地そのものは保存されません）。<button type="button" class="clear-saved" data-clear-saved>保存データをすべて消去</button></p>
+<div class="filter-row">
+<label class="base-label">距離の基準
+<select id="baseSel" aria-label="距離の基準"></select></label>
+<div class="toggles" id="toggles"></div>
+</div>
+<div id="openNote"></div>
 <div id="locError"></div>
 <div id="sortNote"></div>
 </section>
@@ -159,8 +180,19 @@ footer p{margin:0}footer p+p{margin-top:.5rem}
 <section class="panel" aria-label="ペット手帳" id="notebook"></section>
 <section class="panel" aria-label="迷子・保護・譲渡" id="lost"></section>
 <section class="panel" aria-label="札幌市の公式手続き" id="procedures"></section>
-<section class="panel guide" aria-label="使い方ガイド" id="guide"></section>
+<div class="about-wrap">
+<details id="aboutDetails">
+<summary>このアプリについて・更新と出典</summary>
+<div class="about-intro">
+<p>札幌市内全域（10区＋篠路エリア）の動物病院・トリミング・ペットホテル・ペットシッター・しつけ教室・ドッグランなどを、区・距離・営業時間・料金で比べられます。カードには公式情報・掲載情報で確認できた項目だけを表示し、確認できていない項目は推測で埋めません。</p>
+<p>篠路エリアは北区の篠路・拓北・あいの里周辺です（北区を選んでも含まれます）。</p>
+<p id="updateNotice">共有用ページです。<strong>最終更新：2026年12月13日 16:50（ページ更新時点・2026/12/13 電話リンク修正版）／データ時点：2026年12月12日</strong>。この共有用ページは自動更新されません。再共有のたびに新しい内容へ置き換わります。お気に入り・ペット手帳・チェックリスト・絞り込み条件はこの端末内に保存されます。外部には送信されません。ホーム画面ウィジェットはありません。</p>
+<p id="saveNote">区・カテゴリ・ペットの種類・キーワード・並び順・距離の基準（現在地を除く）・お気に入りは、この端末内に保存され、再読込後も残ります。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地そのものは保存されません）。<button type="button" class="clear-saved" data-clear-saved>保存データをすべて消去</button></p>
+</div>
 <footer id="footer"></footer>
+<section class="panel guide" aria-label="使い方ガイド" id="guide"></section>
+</details>
+</div>
 </main>
 <script>
 "use strict";
@@ -235,14 +267,15 @@ function priceSortKey(f){var cls=priceClass(f);return [cls==="ranked"?0:cls==="r
 function ratingClass(f){if(f.rating==null)return "none";if(!f.ratingSource||/集計元未明示|参考評価|2024年|2023年|出典未記載/.test(f.ratingSource))return "reference";return "ranked";}
 function ratingScore(f){var count=f.ratingCount||0;return (f.rating||0)*(count/(count+20))+3.5*(20/(count+20));}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function telHref(p){return "tel:"+p.replace(/[^0-9+]/g,"");}
+function telHref(p){var s=String(p);return "tel:"+(s.charAt(0)==="#"?"%23"+s.slice(1).replace(/[^0-9]/g,""):s.replace(/[^0-9]/g,""));}
+function linkifyPhones(s){return esc(s).replace(/(0\d{1,4}-\d{1,4}-\d{3,4}|#\d{4})/g,function(m){var d=m.charAt(0)==="#"?"%23"+m.slice(1):m.replace(/-/g,"");return '<a href="tel:'+d+'" target="_blank" rel="noopener" aria-label="'+m+'に電話する" style="font-weight:700">'+m+'</a>';});}
 function officialLinkLabel(url){try{var host=new URL(url).hostname;if(host.slice(-15)==="city.sapporo.jp")return "札幌市公式ページ";if(/(instagram|facebook|twitter|x|threads|youtube|line)\.com$/.test(host)||host.slice(-9)==="ameblo.jp"||host.slice(-8)==="note.com")return "公式SNS・ブログ";if(/yoyaku|reserve|booking/.test(host))return "公式予約ページ";return "公式サイト";}catch(e){return "公式サイト";}}
 
 var state={category:"all",pet:"all",area:"すべて",keyword:"",onlyOpen:false,onlyNightHoliday:false,onlyFav:false,includeUnknownPets:false,sort:"distance",baseKey:"sapporo-st",currentLoc:null,locError:"",visible:60,showEmergency:false,now:new Date()};
 var favorites={};
 var pets=[];var nextPetId=1,nextCareId=1;
 /* 最終更新・データ時点（再構築・再共有のたびに実際の更新時刻へ書き換える。現在時刻を自動表示しない） */
-var PAGE_UPDATED="2026年12月12日 20:32";
+var PAGE_UPDATED="2026年12月13日 16:50（2026/12/13 電話リンク修正版）";
 var DATA_AS_OF="2026年12月12日";
 /* 端末内保存（localStorage）。外部送信はしない。現在地の座標は保存しない。 */
 var STORAGE_KEY="sapporo-pet-navi-share:v1";
@@ -332,6 +365,9 @@ function clearAllSaved(){
 }
 function syncControls(){
   var kw=document.getElementById("keyword");if(kw)kw.value=state.keyword;
+  var cs=document.getElementById("catSel");if(cs&&cs.options.length)cs.value=state.category;
+  var ps=document.getElementById("petSel");if(ps&&ps.options.length)ps.value=state.pet;
+  var as=document.getElementById("areaSel");if(as&&as.options.length)as.value=state.area;
   var ss=document.getElementById("sortSel");if(ss)ss.value=state.sort;
   var bs=document.getElementById("baseSel");if(bs)bs.value=state.baseKey;
 }
@@ -377,9 +413,7 @@ function filtered(){
 }
 function $(id){return document.getElementById(id);}
 function renderChips(){
-  $("catChips").innerHTML=CATEGORIES.map(function(c){return '<button type="button" class="chip'+(state.category===c[0]?" on-cat":"")+'" aria-pressed="'+(state.category===c[0])+'" data-cat="'+c[0]+'">'+esc(c[1])+(c[0]!=="all"?'<span class="n">'+(byCat[c[0]]||0)+'</span>':"")+'</button>';}).join("");
-  $("petChips").innerHTML=PETS.map(function(p){return '<button type="button" class="chip'+(state.pet===p[0]?" on-pet":"")+'" aria-pressed="'+(state.pet===p[0])+'" data-pet="'+p[0]+'">'+esc(p[1])+'</button>';}).join("");
-  $("areaChips").innerHTML=AREAS.map(function(a){return '<button type="button" class="chip'+(state.area===a?" on-area":"")+'" aria-pressed="'+(state.area===a)+'" data-area="'+esc(a)+'">'+esc(a)+'</button>';}).join("");
+  syncControls();
   var t=[["onlyOpen","今営業中"],["onlyNightHoliday","夜間・休日対応（確認済みのみ）"],["onlyFav","★お気に入りのみ"]];
   if(state.pet!=="all")t.push(["includeUnknownPets","対応種別未確認も末尾に表示"]);
   $("toggles").innerHTML=t.map(function(x){return '<button type="button" class="chip'+(state[x[0]]?" on-toggle":"")+'" aria-pressed="'+!!state[x[0]]+'" data-toggle="'+x[0]+'">'+(state[x[0]]?"✓ ":"")+esc(x[1])+'</button>';}).join("");
@@ -404,18 +438,18 @@ function cardHtml(f){
   if(inSeasonWindow(now)&&f.schedule&&seasonClosed(f,now)===null)h+='<span class="badge season">年末年始・お盆の営業は要確認</span>';
   h+='</div><dl>';
   if(f.address)h+='<div><dt>住所: </dt><dd>'+esc(f.address)+(dist!=null?"（"+esc(b.label)+"から約"+dist.toFixed(1)+"km）":"")+'</dd></div>';
-  if(f.phone)h+='<div><dt>電話: </dt><dd><a href="'+telHref(f.phone)+'" aria-label="'+esc(f.name)+'に電話する" style="font-weight:700">'+esc(f.phone)+'</a></dd></div>';
+  if(f.phone)h+='<div><dt>電話: </dt><dd><a href="'+telHref(f.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する" style="font-weight:700">'+esc(f.phone)+'</a></dd></div>';
   else h+='<div><dt>電話: </dt><dd class="dim">未確認（公式サイト・検索でご確認ください）</dd></div>';
-  if(f.hoursText)h+='<div><dt>営業時間: </dt><dd>'+esc(f.hoursText)+'</dd></div>';
-  if(f.holidaySeasonText)h+='<div><dt>年末年始・お盆: </dt><dd>'+esc(f.holidaySeasonText)+'</dd></div>';
-  if(f.priceText)h+='<div><dt>料金: </dt><dd>'+esc(f.priceText)+'</dd></div>';
-  if(f.pets.length>0)h+='<div><dt>対応ペット: </dt><dd>'+esc(f.pets.map(function(p){return PET_LABEL[p]||p;}).join("・"))+(f.petsNote?"（"+esc(f.petsNote)+"）":"")+'</dd></div>';
-  else h+='<div><dt>対応ペット: </dt><dd class="dim">未確認'+(f.petsNote?"（"+esc(f.petsNote)+"）":"")+'</dd></div>';
-  if(f.conditionsText)h+='<div><dt>利用条件: </dt><dd>'+esc(f.conditionsText)+'</dd></div>';
+  if(f.hoursText)h+='<div><dt>営業時間: </dt><dd>'+linkifyPhones(f.hoursText)+'</dd></div>';
+  if(f.holidaySeasonText)h+='<div><dt>年末年始・お盆: </dt><dd>'+linkifyPhones(f.holidaySeasonText)+'</dd></div>';
+  if(f.priceText)h+='<div><dt>料金: </dt><dd>'+linkifyPhones(f.priceText)+'</dd></div>';
+  if(f.pets.length>0)h+='<div><dt>対応ペット: </dt><dd>'+esc(f.pets.map(function(p){return PET_LABEL[p]||p;}).join("・"))+(f.petsNote?"（"+linkifyPhones(f.petsNote)+"）":"")+'</dd></div>';
+  else h+='<div><dt>対応ペット: </dt><dd class="dim">未確認'+(f.petsNote?"（"+linkifyPhones(f.petsNote)+"）":"")+'</dd></div>';
+  if(f.conditionsText)h+='<div><dt>利用条件: </dt><dd>'+linkifyPhones(f.conditionsText)+'</dd></div>';
   if(f.rating!=null)h+='<div><dt>評価: </dt><dd>★'+f.rating.toFixed(1)+(f.ratingCount!=null?"（口コミ"+f.ratingCount+"件）":"")+" "+esc(f.ratingSource||"")+'</dd></div>';
-  if(f.note)h+='<div class="dim">'+esc(f.note)+'</div>';
+  if(f.note)h+='<div class="dim">'+linkifyPhones(f.note)+'</div>';
   h+='</dl><div class="links">';
-  if(f.phone)h+='<a class="tel" href="'+telHref(f.phone)+'" aria-label="'+esc(f.name)+'に電話する">電話する</a>';
+  if(f.phone)h+='<a class="tel" href="'+telHref(f.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">電話する</a>';
   h+='<a href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'" target="_blank" rel="noreferrer">地図</a>';
   if(f.officialUrl)h+='<a href="'+esc(f.officialUrl)+'" target="_blank" rel="noreferrer">'+esc(officialLinkLabel(f.officialUrl))+'</a>';
   if(f.sourceUrl&&f.sourceUrl!==f.officialUrl)h+='<a href="'+esc(f.sourceUrl)+'" target="_blank" rel="noreferrer">出典'+(f.sourceLabel?": "+esc(f.sourceLabel):"")+'</a>';
@@ -447,10 +481,10 @@ function renderEmergency(){
   var emergency=FACILITIES.filter(function(f){return f.nightEmergency;}).sort(function(a,b2){return (distOf(a)==null?999:distOf(a))-(distOf(b2)==null?999:distOf(b2));});
   var h='<section class="em-panel" aria-label="緊急・夜間救急案内"><h2>夜間・救急の動物病院（札幌市内・確認済み）</h2>';
   h+='<p style="font-size:.875rem;line-height:1.7">まず電話してから向かってください。夜間は受け入れ体制が限られ、手術・入院の可否や料金が通常と異なります。このアプリは症状から病気を診断するものではありません。緊急性の判断は、電話で獣医師にご相談ください。</p>';
-  emergency.forEach(function(f){var d=distOf(f);h+='<div class="em-item"><p class="nm">'+esc(f.name)+'</p><p>'+esc(f.hoursText||"")+'</p><p class="dim">'+esc(f.address||"")+(d!=null?"（"+esc(b.label)+"から約"+d.toFixed(1)+"km）":"")+'</p>'+(f.phone?'<a class="em-tel" href="'+telHref(f.phone)+'" aria-label="'+esc(f.name)+'に電話する">☎ '+esc(f.phone)+'</a>':"")+'</div>';});
+  emergency.forEach(function(f){var d=distOf(f);h+='<div class="em-item"><p class="nm">'+esc(f.name)+'</p><p>'+linkifyPhones(f.hoursText||"")+'</p><p class="dim">'+esc(f.address||"")+(d!=null?"（"+esc(b.label)+"から約"+d.toFixed(1)+"km）":"")+'</p>'+(f.phone?'<a class="em-tel" href="'+telHref(f.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">☎ '+esc(f.phone)+'</a>':"")+'</div>';});
   if(emergency.length===0)h+='<p style="font-size:.875rem">夜間救急の登録がまだありません。</p>';
   var withVet=pets.filter(function(p){return p.vetFacilityId;});
-  if(withVet.length){h+='<div style="margin-top:.75rem;font-size:.875rem"><p style="font-weight:700">かかりつけ病院</p>';withVet.forEach(function(p){var vet=null;FACILITIES.forEach(function(f){if(f.id===p.vetFacilityId)vet=f;});if(!vet)return;h+='<p>'+esc(p.name)+": "+esc(vet.name)+(vet.phone?' <a href="'+telHref(vet.phone)+'" aria-label="'+esc(vet.name)+'に電話する" style="font-weight:700">'+esc(vet.phone)+'</a>':"")+'</p>';});h+='</div>';}
+  if(withVet.length){h+='<div style="margin-top:.75rem;font-size:.875rem"><p style="font-weight:700">かかりつけ病院</p>';withVet.forEach(function(p){var vet=null;FACILITIES.forEach(function(f){if(f.id===p.vetFacilityId)vet=f;});if(!vet)return;h+='<p>'+esc(p.name)+": "+esc(vet.name)+(vet.phone?' <a href="'+telHref(vet.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(vet.name)+'に電話する" style="font-weight:700">'+esc(vet.phone)+'</a>':"")+'</p>';});h+='</div>';}
   h+='<div class="checks"><p style="font-weight:700;margin:0">電話前のチェックリスト</p><p class="note-xs">チェック状態はこの端末内に保存されます。外部には送信されません。</p>';
   EM_CHECKS.forEach(function(c,i){h+='<button type="button" class="check'+(emChecked[i]?" on":"")+'" aria-pressed="'+emChecked[i]+'" data-check="'+i+'"><span class="box">'+(emChecked[i]?"✓":"")+'</span>'+esc(c)+'</button>';});
   h+='</div></section>';
@@ -468,6 +502,12 @@ document.addEventListener("click",function(e){
   else if(fav){var id=Number(fav);if(favorites[id])delete favorites[id];else favorites[id]=true;saveSaved();renderList();}
   else if(chk!=null){var i=Number(chk);emChecked[i]=!emChecked[i];saveSaved();renderEmergency();}
 });
+$("catSel").innerHTML=CATEGORIES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+"（"+(c[0]==="all"?counts.total:(byCat[c[0]]||0))+"件）</option>";}).join("");
+$("petSel").innerHTML=PETS.map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+"</option>";}).join("");
+$("areaSel").innerHTML=AREAS.map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+"</option>";}).join("");
+$("catSel").addEventListener("change",function(){state.category=this.value;state.visible=60;saveSaved();renderAll();});
+$("petSel").addEventListener("change",function(){state.pet=this.value;state.visible=60;saveSaved();renderAll();});
+$("areaSel").addEventListener("change",function(){state.area=this.value;state.visible=60;saveSaved();renderAll();});
 $("keyword").addEventListener("input",function(){state.keyword=this.value;state.visible=60;saveSaved();renderList();});
 $("sortSel").addEventListener("change",function(){state.sort=this.value;state.visible=60;saveSaved();renderAll();});
 $("baseSel").innerHTML=BASES.map(function(b){return '<option value="'+b.key+'">'+esc(b.label)+'</option>';}).join("")+'<option value="current">現在地</option>';
@@ -541,8 +581,8 @@ function renderNotebook(){
     if(nb.confirmDelete===p.id)h+='<button type="button" class="danger" style="background:#dc2626;color:#fff;font-weight:700" data-del-pet="'+p.id+'" aria-label="'+esc(p.name)+'の削除を確定">削除する</button>';
     else h+='<button type="button" data-confirm-del="'+p.id+'" aria-label="'+esc(p.name)+'を削除">削除</button>';
     h+='</div></div>';
-    if(vet)h+='<p style="font-size:.875rem;margin:.25rem 0 0">かかりつけ: '+esc(vet.name)+(vet.phone?"（"+esc(vet.phone)+"）":"")+'</p>';
-    if(p.memo)h+='<p style="font-size:.875rem;margin:.25rem 0 0" class="dim">'+esc(p.memo)+'</p>';
+    if(vet)h+='<p style="font-size:.875rem;margin:.25rem 0 0">かかりつけ: '+esc(vet.name)+(vet.phone?'（<a href="'+telHref(vet.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(vet.name)+'に電話する" style="font-weight:700">'+esc(vet.phone)+'</a>）':"")+'</p>';
+    if(p.memo)h+='<p style="font-size:.875rem;margin:.25rem 0 0" class="dim">'+linkifyPhones(p.memo)+'</p>';
     p.careItems.forEach(function(i){var st=dueStatus(i.dueDate);h+='<div class="care-row"><span>'+esc(CARE_LABEL[i.kind]||i.kind)+": "+esc(i.label)+"（"+esc(i.dueDate)+'）</span><span style="display:flex;align-items:center;gap:.25rem"><span class="due-badge '+st.cls+'">'+esc(st.label)+'</span><button type="button" class="care-del" data-del-care="'+p.id+":"+i.id+'" aria-label="'+esc(i.label)+'の期限を削除">削除</button></span></div>';});
     if(nb.carePetId===p.id){
       h+='<form class="form" id="careForm" data-pet="'+p.id+'"><div class="grid2" style="margin-top:0">'
@@ -603,8 +643,8 @@ function renderLost(){
     ["譲渡の案内（あいまる さっぽろ）","https://www.city.sapporo.jp/s049/66986.html","見学は平日10:00-12:15／13:00-16:30、第2・4土曜10:00-15:00"],
     ["動物愛護管理センター（あいまる さっぽろ）","https://www.city.sapporo.jp/inuneko/","中央区北22条西15丁目3-6、8:45-17:15（土日祝・年末年始休）"]
   ];
-  var h='<h2>迷子・保護・譲渡</h2><p style="font-size:.875rem;line-height:1.7">ペットがいなくなったら、業務時間内に<strong>あいまる さっぽろ（<a href="tel:0117366134" aria-label="あいまる さっぽろに電話する" style="font-weight:700">011-736-6134</a>）</strong>へ連絡し、あわせて警察にも届け出てください。所有者不明の犬の夜間・休日の緊急連絡は警備会社 <a href="tel:0118598211" aria-label="夜間緊急連絡先に電話する" style="font-weight:700">011-859-8211</a> です。返還費用は犬6,500円・猫4,300円＋飼育管理費用がかかります。</p>';
-  h+='<ul class="link-list">'+links.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noreferrer">'+esc(l[0])+'</a><span class="sub">'+esc(l[2])+'</span></li>';}).join("")+'</ul>';
+  var h='<h2>迷子・保護・譲渡</h2><p style="font-size:.875rem;line-height:1.7">ペットがいなくなったら、業務時間内に<strong>あいまる さっぽろ（<a href="tel:0117366134" target="_blank" rel="noopener" aria-label="あいまる さっぽろに電話する" style="font-weight:700">011-736-6134</a>）</strong>へ連絡し、あわせて警察にも届け出てください。所有者不明の犬の夜間・休日の緊急連絡は警備会社 <a href="tel:0118598211" target="_blank" rel="noopener" aria-label="夜間緊急連絡先に電話する" style="font-weight:700">011-859-8211</a> です。返還費用は犬6,500円・猫4,300円＋飼育管理費用がかかります。</p>';
+  h+='<ul class="link-list">'+links.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noreferrer">'+esc(l[0])+'</a><span class="sub">'+linkifyPhones(l[2])+'</span></li>';}).join("")+'</ul>';
   h+='<div class="memo-box"><p style="font-weight:700;margin:0">迷子メモを作る</p><p class="note-xs">入力内容はこの端末内に保存されます。外部には送信されません。コピーして届出やSNS投稿に使えます。消したいときは「保存データをすべて消去」を押してください。</p>'
     +'<div class="grid2"><label style="font-size:.875rem;font-weight:700">種類<select id="lostSpecies" aria-label="迷子ペットの種類" style="margin-top:.25rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:.5rem .75rem"><option>犬</option><option>猫</option><option>その他</option></select></label>'
     +'<label style="font-size:.875rem;font-weight:700">名前<input id="lostName" aria-label="迷子ペットの名前" style="margin-top:.25rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:.5rem .75rem"></label></div>'
@@ -644,8 +684,8 @@ function renderProcedures(){
     ["飼育マナー・条例","犬は常時係留し、屋外ではフンを速やかに処理しましょう。猫は室内飼養が努力義務です。秋田犬・土佐犬・シェパード等17犬種は「特定犬」に指定され、堅固な囲いなどが必要です。犬・猫あわせて10頭以上は多頭飼養の届出が必要です。","https://www.city.sapporo.jp/s049/101893.html","札幌市公式 ペットの飼い方と飼育マナー"],
     ["ペットが亡くなったとき","犬の死亡届は30日以内に（電子申請・コールセンター011-222-4894・あいまる さっぽろ）。火葬は市の合同火葬（あいまる さっぽろ、犬・猫6,000円、返骨なし）と、民間の個別火葬・訪問火葬があります。一覧の「ペット葬儀・火葬」カテゴリで比べられます。","https://www.city.sapporo.jp/s049/120167.html","札幌市公式 ペットの火葬"]
   ];
-  var h='<h2>札幌市の公式手続き</h2><div class="proc">'+items.map(function(it){return '<div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><a href="'+it[2]+'" target="_blank" rel="noreferrer">'+esc(it[3])+'</a></div>';}).join("")+'</div>';
-  h+='<p style="margin-top:.75rem;font-size:.875rem;line-height:1.7">問い合わせ: あいまる さっぽろ <a href="tel:0117366134" aria-label="あいまる さっぽろに電話する" style="font-weight:700">011-736-6134</a>（中央区北22条西15丁目3-6、8:45-17:15、土日祝・年末年始休）／札幌市コールセンター <a href="tel:0112224894" aria-label="札幌市コールセンターに電話する" style="font-weight:700">011-222-4894</a></p>';
+  var h='<h2>札幌市の公式手続き</h2><div class="proc">'+items.map(function(it){return '<div><h3>'+esc(it[0])+'</h3><p>'+linkifyPhones(it[1])+'</p><a href="'+it[2]+'" target="_blank" rel="noreferrer">'+esc(it[3])+'</a></div>';}).join("")+'</div>';
+  h+='<p style="margin-top:.75rem;font-size:.875rem;line-height:1.7">問い合わせ: あいまる さっぽろ <a href="tel:0117366134" target="_blank" rel="noopener" aria-label="あいまる さっぽろに電話する" style="font-weight:700">011-736-6134</a>（中央区北22条西15丁目3-6、8:45-17:15、土日祝・年末年始休）／札幌市コールセンター <a href="tel:0112224894" target="_blank" rel="noopener" aria-label="札幌市コールセンターに電話する" style="font-weight:700">011-222-4894</a></p>';
   $("procedures").innerHTML=h;
 }
 function renderGuide(){
@@ -656,15 +696,16 @@ function renderGuide(){
   +'<li><strong>距離</strong>は札幌駅・大通・すすきの・篠路駅・現在地から測れます。現在地は距離計算のためこの端末内でのみ使います。住所の番地まで確認できた施設だけ距離を表示します。</li>'
   +'<li><strong>料金</strong>は条件（サイズ・時間・体重）で大きく変わります。「料金比較」は条件がそろった確認済み料金だけを比べます。未公表の施設が多いため、候補を決めたら電話・公式サイトで最終確認してください。</li>'
   +'<li><strong>冬の散歩</strong>は、凍結路面での滑り・肉球の凍傷・融雪剤の付着に注意し、帰宅後は足を拭いてあげましょう。小型犬・短毛種は防寒着も有効です。</li>'
-  +'<li><strong>お気に入り・ペット手帳・電話前チェックリスト・区などの絞り込み条件</strong>は、この端末内に保存され、再読込後も残ります。外部には送信されません。消したいときは絞り込み欄やペット手帳の「保存データをすべて消去」を押してください。機種変更やブラウザのデータ削除では引き継がれません。現在地は距離計算のためこの端末内でのみ使い、保存されません。</li>'
+  +'<li><strong>お気に入り・ペット手帳・電話前チェックリスト・区などの絞り込み条件</strong>は、この端末内に保存され、再読込後も残ります。外部には送信されません。消したいときはこの「このアプリについて・更新と出典」内やペット手帳の「保存データをすべて消去」を押してください。機種変更やブラウザのデータ削除では引き継がれません。現在地は距離計算のためこの端末内でのみ使い、保存されません。</li>'
   +'</ul>';
 }
 function renderFooter(){
+  $("headMeta").textContent="掲載"+counts.total+"件・最終更新 "+PAGE_UPDATED;
   $("footer").innerHTML='<p>掲載'+counts.total+'件（電話確認済み'+counts.phone+'件・座標'+counts.coords+'件・曜日別営業時間'+counts.schedule+'件・料金確認済み'+counts.price+'件・夜間救急'+counts.night+'件）。施設情報は札幌市公式の第一種動物取扱業登録簿・委託動物病院一覧と、各施設の公式サイト等をもとに2026年12月12日に調査したものです。登録簿のみで収録した施設は電話・営業時間・料金が未確認の場合があります。利用前に必ず各施設へご確認ください。</p>'
   +'<p><strong>最終更新：'+PAGE_UPDATED+'（ページ更新時点）／データ時点：'+DATA_AS_OF+'</strong>。この共有用ページは自動更新されません。再共有のたびに新しい内容へ置き換わります。ホーム画面ウィジェットはありません。</p>'
   +'<p>お気に入り・ペット手帳・チェックリスト・絞り込み条件・迷子メモはこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使い、保存されません。<button type="button" class="clear-saved" data-clear-saved>保存データをすべて消去</button></p>'
   +'<p>出典: 札幌市公式 第一種動物取扱業登録簿（オープンデータ）／札幌市公式 委託動物病院一覧（令和8年度）／各施設公式サイト。座標は国土地理院 住所検索APIによる概算位置です。</p>'
-  +'<p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各施設へ直接ご確認ください。ペットの急病はまず動物病院へ電話し、人の救急は119へ。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>'
+  +'<p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各施設へ直接ご確認ください。ペットの急病はまず動物病院へ電話し、人の救急は<a href="tel:119" target="_blank" rel="noopener" aria-label="119に電話する" style="font-weight:700">119</a>へ。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>'
   +'<p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>';
 }
 syncControls();reflectStorageNote();renderAll();renderPrice();renderNotebook();renderLost();renderProcedures();renderGuide();renderFooter();renderDue();
