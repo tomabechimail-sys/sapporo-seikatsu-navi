@@ -28,31 +28,48 @@
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
   button,select,input{min-height:2.25rem;font:inherit}
-  .hero{background:var(--navy);color:var(--navy-ink);padding:20px 16px 16px}
+  .hero{background:var(--navy);color:var(--navy-ink);padding:12px 16px 10px}
   .hero-inner{max-width:1080px;margin:0 auto}
-  .hero h1{font-size:1.35rem;margin:0 0 6px;letter-spacing:.02em}
+  .hero h1{font-size:1.18rem;margin:0;letter-spacing:.02em}
+  .hero .meta-line{margin:2px 0 0;font-size:.76rem;line-height:1.5;opacity:.95}
   .hero p{margin:0;font-size:.88rem;line-height:1.6;opacity:.92}
   .hero .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
   .hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
     border-radius:999px;padding:3px 10px;font-size:.78rem}
-  main{max-width:1080px;margin:0 auto;padding:14px 12px 28px}
-  .filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-  .filters h2{font-size:.82rem;margin:0 0 8px;color:var(--sub);font-weight:700}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  main{max-width:1080px;margin:0 auto;padding:10px 12px 24px}
+  .caution{background:var(--accent-soft);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:.76rem;line-height:1.5;margin-bottom:8px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .scene-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 12px 8px;margin-bottom:10px}
+  .scene-details summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:8px 0;min-height:34px}
+  .scene-details .scene-grid{margin-top:2px}
+  .about-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:14px}
+  .about-details summary{cursor:pointer;font-weight:700;font-size:.95rem;padding:10px 0;min-height:36px}
+  .about-body{padding:2px 0 12px}
+  .about-body h3{font-size:.95rem;margin:14px 0 4px}
+  .about-body h3:first-child{margin-top:4px}
+  .about-body p{margin:0 0 6px;font-size:.86rem;line-height:1.7}
+  .filter-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:8px}
+  .filter-row label{font-size:.8rem;color:var(--sub);font-weight:700}
+  .filter-row select{border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--ink);padding:5px 6px;min-width:0;flex:1 1 auto;font-size:.84rem}
+  .filter-row .reset,.filter-row .clear-saved{flex:0 0 auto;padding:5px 8px;font-size:.8rem;white-space:nowrap}
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+  .filters h2{font-size:.78rem;margin:10px 0 5px;color:var(--sub);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
   .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);
-    border-radius:999px;padding:6px 13px;font-size:.86rem;cursor:pointer;min-height:36px}
+    border-radius:999px;padding:3px 8px;font-size:.78rem;cursor:pointer;min-height:30px}
   .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on);font-weight:700}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .field label{display:block;font-size:.78rem;color:var(--sub);font-weight:700;margin-bottom:4px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  
+  .field{min-width:0}
+  .field label{display:block;font-size:.74rem;color:var(--sub);font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .field select,.field input{width:100%;border:1px solid var(--line);border-radius:9px;
-    background:var(--input);color:var(--ink);padding:7px 9px;font-size:.92rem}
+    background:var(--input);color:var(--ink);padding:5px 7px;font-size:.85rem;min-width:0}
   .field.wide{grid-column:1/-1}
   .seg{display:flex;flex-wrap:wrap;gap:6px}
   .seg button{border:1px solid var(--line);background:var(--chip);color:var(--ink);
-    border-radius:9px;padding:6px 12px;font-size:.86rem;cursor:pointer;min-height:36px}
+    border-radius:9px;padding:3px 8px;font-size:.78rem;cursor:pointer;min-height:30px}
   .seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on);font-weight:700}
-  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 2px 12px}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 2px 10px}
   .count{font-weight:800;font-size:1.02rem}
   .count small{font-weight:400;color:var(--sub);font-size:.8rem}
   .toolbar .spacer{flex:1}
@@ -87,20 +104,21 @@
   .offerings{font-size:.82rem;color:var(--sub);line-height:1.55}
   .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
   .actions a{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line);
-    border-radius:9px;padding:5px 12px;font-size:.84rem;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+    border-radius:9px;padding:5px 12px;font-size:.84rem;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card);touch-action:manipulation}
+  a[href^="tel:"]{touch-action:manipulation}
   .actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
   @media (prefers-color-scheme: dark){.actions a.primary{background:#b91c1c;border-color:#b91c1c}}
   .about-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
   .about-panel h2{font-size:1.05rem;margin:0 0 6px}
   .about-panel p{margin:0 0 6px;font-size:.86rem;line-height:1.7;color:var(--ink)}
   .about-panel p:last-child{margin-bottom:0}
-  .scene-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-  .scene-panel h2{font-size:1.05rem;margin:0 0 4px}
+  .scene-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+  .scene-panel h2{font-size:.92rem;margin:0 0 6px}
   .scene-panel .scene-lead{margin:0 0 10px;font-size:.8rem;line-height:1.6;color:var(--sub)}
   .scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   @media(min-width:760px){.scene-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
   .scene-btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:11px;
-    padding:9px 3px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;min-width:0}
+    padding:5px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:46px;justify-content:center;min-width:0}
   .scene-btn .s-label{font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere;max-width:100%}
   .scene-btn .s-count{font-size:.76rem;color:var(--sub);line-height:1.2}
   .scene-btn[aria-pressed="true"]{background:#b91c1c;border-color:#b91c1c;color:#fff}
@@ -123,7 +141,7 @@
   .fav-filter{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;
     padding:6px 12px;cursor:pointer;font-size:.86rem}
   .fav-filter[aria-pressed="true"]{background:#b45309;color:#fff;border-color:#b45309;font-weight:700}
-  .clear-saved{margin-top:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);
+  .clear-saved{margin-top:0;border:1px solid var(--accent);background:transparent;color:var(--accent);
     border-radius:9px;padding:7px 14px;cursor:pointer;font-size:.86rem;font-weight:700}
   .update-line{margin-top:10px;font-size:.82rem;line-height:1.6;opacity:.96}
   .scene-reason{font-size:.84rem;line-height:1.55;border-radius:9px;padding:7px 10px;background:var(--bg)}
@@ -141,39 +159,15 @@
 <header class="hero">
   <div class="hero-inner">
     <h1>札幌市 飲食店検索<span class="city-badge">札幌</span></h1>
-    <p>食べたいカテゴリー・距離・時間帯・区などで絞り込んで、基準地点から近い順・区エリア順・店名順で表示します。表示順は店舗の優劣を示すものではありません。</p>
-    <div class="meta">
-      <span id="metaTotal">掲載 255件</span><span>10カテゴリー</span><span>データ時点：2026年12月12日</span><span>自動更新なし</span>
-    </div>
-    <p class="update-line"><strong>最終更新：2026年12月12日 20:31</strong>（このページの更新時刻）／データ時点：2026年12月12日（時刻は未確認のため日付のみ表示）</p>
+    <p class="meta-line"><span id="metaTotal">掲載 255件</span>・10カテゴリー／最終更新：2026年12月13日 15:59／データ時点：2026年12月12日 <small>（2026/12/13 電話リンク修正版）</small></p>
   </div>
 </header>
 <main>
-  <section class="about-panel" aria-label="掲載について">
-    <h2>掲載について</h2>
-    <p>掲載店は、ラーメン・寿司・海鮮・スープカレーなど10カテゴリーについて、札幌市内の店舗情報を収集できた店から選定した255店です。市内の全飲食店を網羅するものではなく、掲載の有無や表示順は店舗の優劣を示しません。</p>
-    <p>数値評価・口コミ数はこのページには掲載せず、各店のカードから出典サービス（Googleマップ・食べログ等）でご確認いただく形にしています。リンクは、店舗の公式サイトと確認できた場合のみ「公式サイト」と表示し、それ以外は「店舗サイト」またはサービス名（食べログ、ホットペッパーグルメ、Instagramなど）で表示します。携帯電話番号は、公式に公開されていると確認できた場合を除き掲載していません。</p>
-  </section>
-
-  <section class="scene-panel" aria-label="シーンで探す">
-    <h2>シーンで探す</h2>
-    <p class="scene-lead">件数は、いまの絞り込み条件での該当数です。「確認済み」は営業時間や公式・店舗情報で確認できた店、「候補」はジャンルからの目安で設備は未確認です。駐車場・テイクアウト・ランチ価格は、確認できた店だけを表示します。</p>
-    <div class="scene-grid" id="sceneGrid" role="group" aria-label="シーン"></div>
-    <div class="scene-active" id="sceneActive">
-      <div class="grow"><strong id="sceneActiveLabel"></strong><span class="desc" id="sceneActiveDesc"></span></div>
-      <button type="button" class="scene-clear" id="sceneClear">解除</button>
-    </div>
-    <p class="share-note">この共有用ページは、2026年12月12日時点の固定データです。店舗情報は自動更新されません。お気に入り・基準地点・区・エリア・検索条件は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。シーンの「確認済み」設備情報は、元アプリで公式・店舗情報から確認した内容を反映しています。</p>
-  </section>
-
+  <p class="caution">営業時間・料金は店舗へ確認を（固定データ・自動更新なし）</p>
   <section class="filters" aria-label="絞り込み">
-    <h2>カテゴリー</h2>
-    <div class="chips" id="catChips"></div>
-    <h2>時間帯（本日）</h2>
-    <div class="seg" id="timeSeg" style="margin-bottom:14px"></div>
     <div class="grid">
       <div class="field wide">
-        <label for="keyword">キーワード（店名・住所・メニュー）</label>
+        <label class="sr-only" for="keyword">キーワード（店名・住所・メニュー）</label>
         <input id="keyword" type="search" placeholder="例：味噌、すすきの、海鮮丼" autocomplete="off" />
       </div>
       <div class="field">
@@ -203,10 +197,30 @@
         </select>
       </div>
     </div>
-    <p class="save-note">お気に入り、カテゴリー、時間帯、キーワード、区・エリア、距離の基準地点、距離、並び順、シーン、お気に入りのみ表示は、この端末内に保存されます。外部には送信されません。保存先はこの端末のブラウザ内（localStorage）です。「現在地」を選んだ場合はその選択だけを保存し、現在地の座標は保存しません（次回開いたときに改めて取得します）。現在地は距離計算のためこの端末内でのみ使います。端末・ブラウザごとに保存されるため、別のブラウザで開いた場合は改めて選択が必要です。</p>
+    <div class="chips" id="catChips" role="group" aria-label="カテゴリー"></div>
+    <div class="seg" id="timeSeg" role="group" aria-label="時間帯（本日）"></div>
+    <div class="filter-row">
+    <label class="sr-only" for="sort">並び順</label>
+    <select id="sort">
+      <option value="distance">基準地点から近い順</option>
+      <option value="area">区・エリア順</option>
+      <option value="name">店名順</option>
+    </select>
+    <button class="reset" id="reset" type="button">リセット</button>
     <button type="button" class="clear-saved" id="clearSaved">保存データを消去</button>
+    </div>
     <p class="save-status" id="saveStatus" role="status"></p>
   </section>
+  <details class="scene-details">
+    <summary>シーンで探す（子連れ・駐車場など）</summary>
+    <div class="scene-grid" id="sceneGrid" role="group" aria-label="シーン"></div>
+    <div class="scene-active" id="sceneActive">
+      <div class="grow"><strong id="sceneActiveLabel"></strong><span class="desc" id="sceneActiveDesc"></span></div>
+      <button type="button" class="scene-clear" id="sceneClear">解除</button>
+    </div>
+  </details>
+
+
 
   <div class="notice" id="notice" role="status"></div>
 
@@ -214,23 +228,31 @@
     <div class="count"><span id="countNum">255</span>件 <small id="countNote">札幌駅から近い順</small></div>
     <div class="spacer"></div>
     <button class="fav-filter" id="favOnly" type="button" aria-pressed="false">★ お気に入りのみ（0件）</button>
-    <label for="sort">並び順</label>
-    <select id="sort">
-      <option value="distance">基準地点から近い順</option>
-      <option value="area">区・エリア順</option>
-      <option value="name">店名順</option>
-    </select>
-    <button class="reset" id="reset" type="button">リセット</button>
   </div>
 
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden></div>
+  <details class="about-details">
+    <summary>このアプリについて・更新と出典</summary>
+    <div class="about-body">
+      <p>食べたいカテゴリー・距離・時間帯・区などで絞り込んで、基準地点から近い順・区エリア順・店名順で表示します。表示順は店舗の優劣を示すものではありません。</p>
+      <h3>掲載について</h3>
+      <p>掲載店は、ラーメン・寿司・海鮮・スープカレーなど10カテゴリーについて、札幌市内の店舗情報を収集できた店から選定した255店です。市内の全飲食店を網羅するものではなく、掲載の有無や表示順は店舗の優劣を示しません。</p>
+      <p>数値評価・口コミ数はこのページには掲載せず、各店のカードから出典サービス（Googleマップ・食べログ等）でご確認いただく形にしています。リンクは、店舗の公式サイトと確認できた場合のみ「公式サイト」と表示し、それ以外は「店舗サイト」またはサービス名（食べログ、ホットペッパーグルメ、Instagramなど）で表示します。携帯電話番号は、公式に公開されていると確認できた場合を除き掲載していません。</p>
+      <h3>シーンで探すについて</h3>
+      <p>件数は、いまの絞り込み条件での該当数です。「確認済み」は営業時間や公式・店舗情報で確認できた店、「候補」はジャンルからの目安で設備は未確認です。駐車場・テイクアウト・ランチ価格は、確認できた店だけを表示します。</p>
+      <p>この共有用ページは、2026年12月12日時点の固定データです。店舗情報は自動更新されません。お気に入り・基準地点・区・エリア・検索条件は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。シーンの「確認済み」設備情報は、元アプリで公式・店舗情報から確認した内容を反映しています。</p>
+      <h3>保存について</h3>
+      <p>お気に入り、カテゴリー、時間帯、キーワード、区・エリア、距離の基準地点、距離、並び順、シーン、お気に入りのみ表示は、この端末内に保存されます。外部には送信されません。保存先はこの端末のブラウザ内（localStorage）です。「現在地」を選んだ場合はその選択だけを保存し、現在地の座標は保存しません（次回開いたときに改めて取得します）。現在地は距離計算のためこの端末内でのみ使います。端末・ブラウザごとに保存されるため、別のブラウザで開いた場合は改めて選択が必要です。</p>
+      <h3>更新と出典・注意事項</h3>
+      <p><strong>最終更新：2026年12月13日 15:59</strong>（このページの更新時刻）／データ時点：2026年12月12日（時刻は未確認のため日付のみ表示）<small>（2026/12/13 電話リンク修正版）</small>。この共有用ページの掲載データは固定データで、自動更新されません。お気に入りと検索条件はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。保存を消すには絞り込み欄の「保存データを消去」を押すか、ブラウザのサイトデータを削除してください。</p>
+      <p>数値評価・口コミ数は掲載していません。評価・口コミは各店カードの出典サービス（Googleマップ・食べログ等）でご確認ください。「営業中」表示は日本時間の現在時刻と掲載の営業時間から判定しています。距離は基準地点からの直線距離の目安です。</p>
+      <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+    </div>
+  </details>
 </main>
 <footer>
   <p>運営：札幌生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。営業時間・料金は各店舗の公式情報でご確認ください。訂正・削除、権利に関するご連絡は札幌生活ナビのSNSアカウントのDMへお願いします。</p>
-  <p><strong>最終更新：2026年12月12日 20:31</strong>（このページの更新時刻）／データ時点：2026年12月12日（時刻は未確認のため日付のみ表示）。この共有用ページの掲載データは固定データで、自動更新されません。お気に入りと検索条件はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います（現在地の座標は保存しません）。保存を消すには絞り込み欄の「保存データを消去」を押すか、ブラウザのサイトデータを削除してください。</p>
-  <p>数値評価・口コミ数は掲載していません。評価・口コミは各店カードの出典サービス（Googleマップ・食べログ等）でご確認ください。「営業中」表示は日本時間の現在時刻と掲載の営業時間から判定しています。距離は基準地点からの直線距離の目安です。</p>
-  <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
 </footer>
 
 <script>
@@ -611,8 +633,10 @@ function render(){
       : (r.sceneNote?'<div class="row"><span class="k">設備・条件（確認済み）</span>'+esc(r.sceneNote)+'</div>':'');
     var distHtml=x.dist!=null
       ? '<div class="row"><span class="k">距離</span>'+esc(bp.label)+'から約'+fmtDist(x.dist)+'</div>' : '';
+    var telNum=r.phone
+      ? String(r.phone).replace(/[^+0-9#]/g,"").replace(/^\+81/,"0").replace(/#/g,"%23") : "";
     var phoneHtml=r.phone
-      ? '<a href="tel:'+esc(String(r.phone).replace(/[^+0-9]/g,""))+'">電話 '+esc(r.phone)+'</a>' : '';
+      ? '<a href="tel:'+telNum+'" target="_blank" rel="noopener">電話 '+esc(r.phone)+'</a>' : '';
     var webHtml=r.website
       ? '<a href="'+esc(r.website)+'" target="_blank" rel="noopener noreferrer">'+esc(siteLabel(r.website))+'</a>' : '';
     var mapUrl="https://www.google.com/maps/search/?api=1&query="+r.lat+","+r.lng;

@@ -24,7 +24,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 
-<meta name="page-updated" content="2026-12-12T20:44+09:00">
+<meta name="page-updated" content="2026-12-13T16:04+09:00">
 <meta name="data-as-of" content="2026-12-12">
 <link rel="icon" href="data:,">
 <title>札幌人気スポット一覧</title>
@@ -292,6 +292,25 @@
   footer li{margin:3px 0}
   footer a{padding:2px 0}
 
+
+  /* ---------- Compact header / caution / about (explanations moved to page end) ---------- */
+  .hero{min-height:0}
+  .hero-inner{padding:20px 20px 16px}
+  .hero h1{font-size:clamp(1.5rem,5vw,2.1rem); margin:0}
+  .hero .updated-line{margin:6px 0 0}
+  .caution-bar{margin:12px 0 0; padding:7px 14px; font-size:.85rem; font-weight:600;
+    background:var(--surface2); border:1px solid var(--line); border-radius:999px; color:var(--ink)}
+  .countline{margin:16px 2px 10px}
+  .about{margin-top:36px; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow)}
+  .about summary{cursor:pointer; font-weight:700; font-size:1rem; padding:16px 20px; min-height:2.75rem}
+  .about-body{padding:0 20px 18px; color:var(--muted); font-size:.92rem}
+  .about-body p{margin:0 0 8px}
+  .about-body ul{margin:6px 0 0; padding-left:1.2em}
+  .about-body li{margin:3px 0}
+  .about-basis{margin:10px 0 14px; box-shadow:none}
+  footer{margin-top:24px}
+
   /* ---------- Home-screen widget ---------- */
   #widget{display:none}
   html[data-hatch-view="widget"] body{height:100dvh; overflow:hidden}
@@ -456,24 +475,15 @@
     <path d="M0 560c180-38 360-52 600-40s420 4 600-24v64Z" fill="rgba(255,255,255,.16)"/>
   </svg>
   <div class="hero-inner">
-    <p class="place">SAPPORO ・ HOKKAIDO<span class="city-badge">札幌</span></p>
-    <h1>札幌人気スポット一覧</h1>
-    <p class="lead">定番の名所16か所に、花火・イルミネーション・雪まつりなど季節限定13件を加えました。誰と行くか・どの季節に行くかで絞り込めます。</p>
-    <div class="hero-stats">
-      <span>全29スポット・イベント</span><span>季節限定13件</span><span>友達同士</span><span>カップル</span><span>夫婦</span><span>ファミリー</span>
-    </div>
-    <p class="updated-line">最終更新：<time class="page-updated-at" datetime="2026-12-12T20:44+09:00">2026年12月12日 20:44</time>（ページ更新）／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time></p>
+    <h1>札幌人気スポット一覧<span class="city-badge">札幌</span></h1>
+    <p class="updated-line">全29件（季節限定13件）｜最終更新：<time class="page-updated-at" datetime="2026-12-13T16:04+09:00">2026年12月13日 16:04</time>／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time></p>
   </div>
 </header>
 
 <div class="wrap">
 
+  <p class="caution-bar">営業時間・料金・開催可否は公式情報で確認を。</p>
 
-  <section class="basis" aria-label="人気スポットの選定について">
-    <h2>「人気スポット」の選定について</h2>
-    <p>本ページの「人気」は、入場者数・口コミ数などによるランキングではありません。札幌観光協会（ようこそさっぽろ）等の公式・観光情報で定番として紹介される名所と、季節の代表的イベントの中から、誰と行くか（友達同士・カップル・夫婦・ファミリー）と季節で選べるよう、札幌生活ナビが選定した一覧です。順位付けは行っていません。</p>
-    <p>写真は掲載していません。各カードの公式・参考リンク先で、写真と最新情報をご確認ください。</p>
-  </section>
 
   <div class="filterbar" role="group" aria-label="カテゴリーで絞り込み">
     <p class="q">誰と行きますか？</p>
@@ -519,39 +529,6 @@
       </button>
     </div>
   </div>
-
-  <section class="cal" aria-label="季節限定カレンダー">
-    <h2>季節限定カレンダー</h2>
-    <p class="intro">札幌は季節ごとに街の顔が変わります。気になる季節をタップすると、その季節限定のイベントに続いて、通年行けるスポットも表示します。</p>
-    <div class="cal-grid">
-      <button type="button" class="cal-card" data-season-jump="spring">
-        <span class="sname">春</span><span class="months">4〜5月</span><span class="now">今の季節</span>
-        <ul><li>円山公園・北海道神宮の桜</li><li>さっぽろライラックまつり</li></ul>
-        <span class="go">春を見る ›</span>
-      </button>
-      <button type="button" class="cal-card" data-season-jump="summer">
-        <span class="sname">夏</span><span class="months">6〜8月</span><span class="now">今の季節</span>
-        <ul><li>YOSAKOIソーラン祭り</li><li>真駒内・豊平川の花火大会</li><li>大通ビアガーデン</li></ul>
-        <span class="go">夏を見る ›</span>
-      </button>
-      <button type="button" class="cal-card" data-season-jump="autumn">
-        <span class="sname">秋</span><span class="months">9〜11月</span><span class="now">今の季節</span>
-        <ul><li>モエレ沼芸術花火</li><li>さっぽろオータムフェスト</li><li>定山渓・中島公園の紅葉</li></ul>
-        <span class="go">秋を見る ›</span>
-      </button>
-      <button type="button" class="cal-card" data-season-jump="winter">
-        <span class="sname">冬</span><span class="months">11〜3月</span><span class="now">今の季節</span>
-        <ul><li>ホワイトイルミネーション</li><li>ミュンヘン・クリスマス市</li><li>定山渓 雪灯路／さっぽろ雪まつり</li></ul>
-        <span class="go">冬を見る ›</span>
-      </button>
-    </div>
-  </section>
-
-  <section class="course" aria-live="polite">
-    <h2 id="courseTitle">まずは定番を押さえる1日コース</h2>
-    <p class="intro" id="courseIntro">札幌が初めてならこの順番。中心部を歩いて回れるので、移動の負担が少なく楽しめます。</p>
-    <ol class="steps" id="courseSteps"></ol>
-  </section>
 
   <p class="countline" id="countline"><strong>29スポット・イベント</strong>を表示中</p>
 
@@ -951,22 +928,65 @@
     <button type="button" id="resetBtn">条件をリセット</button>
   </div>
 
-  <footer>
-    <p>営業時間・料金・休館日は季節や施設により変わります。季節限定イベントの日程は2026年12月時点の公式発表・例年の時期に基づきます。お出かけ前に公式情報をご確認ください。所要時間は目安です。</p>
-    <p>参考・公式情報</p>
-    <ul>
-      <li><a href="https://www.sapporo.travel/spot/" target="_blank" rel="noopener">ようこそさっぽろ（札幌観光協会）観光スポット一覧</a></li>
-      <li><a href="https://www.sapporo.travel/spot/feature/popular-attractions/" target="_blank" rel="noopener">札幌おすすめ定番観光スポット情報まとめ</a></li>
-      <li><a href="https://www.visit-hokkaido.jp/feature/sapporo" target="_blank" rel="noopener">HOKKAIDO LOVE! 札幌観光のおすすめスポット</a></li>
-      <li><a href="https://www.sapporo.travel/white-illumination/about/" target="_blank" rel="noopener">さっぽろホワイトイルミネーション公式</a></li>
-      <li><a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener">さっぽろ雪まつり公式（よくあるご質問）</a></li>
-      <li><a href="https://www.sapporo.travel/news/yukitouro2027/" target="_blank" rel="noopener">定山渓・雪灯路2027（ようこそさっぽろ）</a></li>
-      <li><a href="https://www.sapporo.travel/news/sapporofactory_christmastree2026/" target="_blank" rel="noopener">サッポロファクトリー ジャンボクリスマスツリー2026（ようこそさっぽろ）</a></li>
-    </ul>
+  <section class="cal" aria-label="季節限定カレンダー">
+    <h2>季節限定カレンダー</h2>
+    <p class="intro">札幌は季節ごとに街の顔が変わります。気になる季節をタップすると、その季節限定のイベントに続いて、通年行けるスポットも表示します。</p>
+    <div class="cal-grid">
+      <button type="button" class="cal-card" data-season-jump="spring">
+        <span class="sname">春</span><span class="months">4〜5月</span><span class="now">今の季節</span>
+        <ul><li>円山公園・北海道神宮の桜</li><li>さっぽろライラックまつり</li></ul>
+        <span class="go">春を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="summer">
+        <span class="sname">夏</span><span class="months">6〜8月</span><span class="now">今の季節</span>
+        <ul><li>YOSAKOIソーラン祭り</li><li>真駒内・豊平川の花火大会</li><li>大通ビアガーデン</li></ul>
+        <span class="go">夏を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="autumn">
+        <span class="sname">秋</span><span class="months">9〜11月</span><span class="now">今の季節</span>
+        <ul><li>モエレ沼芸術花火</li><li>さっぽろオータムフェスト</li><li>定山渓・中島公園の紅葉</li></ul>
+        <span class="go">秋を見る ›</span>
+      </button>
+      <button type="button" class="cal-card" data-season-jump="winter">
+        <span class="sname">冬</span><span class="months">11〜3月</span><span class="now">今の季節</span>
+        <ul><li>ホワイトイルミネーション</li><li>ミュンヘン・クリスマス市</li><li>定山渓 雪灯路／さっぽろ雪まつり</li></ul>
+        <span class="go">冬を見る ›</span>
+      </button>
+    </div>
+  </section>
+  <section class="course" aria-live="polite">
+    <h2 id="courseTitle">まずは定番を押さえる1日コース</h2>
+    <p class="intro" id="courseIntro">札幌が初めてならこの順番。中心部を歩いて回れるので、移動の負担が少なく楽しめます。</p>
+    <ol class="steps" id="courseSteps"></ol>
+  </section>
 
+  <details class="about">
+    <summary>このアプリについて・更新と出典</summary>
+    <div class="about-body">
+      <p>定番の名所16か所に、花火・イルミネーション・雪まつりなど季節限定13件を加えました。誰と行くか・どの季節に行くかで絞り込めます。</p>
+  <section class="basis about-basis" aria-label="人気スポットの選定について">
+    <h2>「人気スポット」の選定について</h2>
+    <p>本ページの「人気」は、入場者数・口コミ数などによるランキングではありません。札幌観光協会（ようこそさっぽろ）等の公式・観光情報で定番として紹介される名所と、季節の代表的イベントの中から、誰と行くか（友達同士・カップル・夫婦・ファミリー）と季節で選べるよう、札幌生活ナビが選定した一覧です。順位付けは行っていません。</p>
+    <p>写真は掲載していません。各カードの公式・参考リンク先で、写真と最新情報をご確認ください。</p>
+  </section>
+          <p>営業時間・料金・休館日は季節や施設により変わります。季節限定イベントの日程は2026年12月時点の公式発表・例年の時期に基づきます。お出かけ前に公式情報をご確認ください。所要時間は目安です。</p>
+          <p>参考・公式情報</p>
+          <ul>
+            <li><a href="https://www.sapporo.travel/spot/" target="_blank" rel="noopener">ようこそさっぽろ（札幌観光協会）観光スポット一覧</a></li>
+            <li><a href="https://www.sapporo.travel/spot/feature/popular-attractions/" target="_blank" rel="noopener">札幌おすすめ定番観光スポット情報まとめ</a></li>
+            <li><a href="https://www.visit-hokkaido.jp/feature/sapporo" target="_blank" rel="noopener">HOKKAIDO LOVE! 札幌観光のおすすめスポット</a></li>
+            <li><a href="https://www.sapporo.travel/white-illumination/about/" target="_blank" rel="noopener">さっぽろホワイトイルミネーション公式</a></li>
+            <li><a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener">さっぽろ雪まつり公式（よくあるご質問）</a></li>
+            <li><a href="https://www.sapporo.travel/news/yukitouro2027/" target="_blank" rel="noopener">定山渓・雪灯路2027（ようこそさっぽろ）</a></li>
+            <li><a href="https://www.sapporo.travel/news/sapporofactory_christmastree2026/" target="_blank" rel="noopener">サッポロファクトリー ジャンボクリスマスツリー2026（ようこそさっぽろ）</a></li>
+          </ul>
+    </div>
+  </details>
+
+  <footer>
     <div class="common-footer">
       <p>運営：札幌生活ナビ（札幌市等の公的機関とは関係のない非公式ページです）。</p>
-      <p class="updated-line">最終更新：<time class="page-updated-at" datetime="2026-12-12T20:44+09:00">2026年12月12日 20:44</time>（ページ更新）／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time>（正確な時刻は未確認のため日付のみ）</p>
+      <p class="updated-line">最終更新：<time class="page-updated-at" datetime="2026-12-13T16:04+09:00">2026年12月13日 16:04</time>（ページ更新）／掲載データ時点：<time class="data-as-of" datetime="2026-12-12">2026年12月12日</time>（正確な時刻は未確認のため日付のみ）</p>
       <p>このページは自動更新されません。掲載情報は上記のデータ時点のもので、正確性・網羅性を保証しません。</p>
       <p>営業時間・料金・開催可否などは各施設・主催者の公式情報でご確認ください。</p>
       <p>掲載内容の訂正・削除、権利に関するご連絡は、札幌生活ナビのSNSアカウントのDMへお願いします。</p>
